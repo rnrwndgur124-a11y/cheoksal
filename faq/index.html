@@ -68,7 +68,7 @@
 @media(max-width:860px){.hd{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;gap:8px 16px}.hd .navlinks,.hd .nav{display:flex!important;order:3;flex-basis:100%;margin:0 -8px}.hd .nav a{padding:6px 10px;font-size:14px;flex:none}}@media(max-width:1000px){.art{grid-template-columns:minmax(0,1fr)}.side2{position:static}}
 @media(max-width:600px){.jobhead{grid-template-columns:minmax(0,1fr)}.jobhead img{max-width:260px}.grid2c{grid-template-columns:minmax(0,1fr)}}
 /* ===== ELANCIA THEME: parchment · meadow · wood · gold ===== */
-:root{color-scheme:light;--bg:#f4eedd;--bg2:#ece3cc;--card:#fffbf1;--card2:#f7efdb;--line:#e2d5b3;--line2:#cfbd92;--ink:#2a2416;--sub:#5a5140;--dim:#8a7e63;--gold:#d29b2e;--gold2:#a8761c;--goldtx:#8a5d0e;--jade:#3f7a35;--sky:#2b6ea6;--red:#b43a2c;--forest:#22361d;--forest2:#2f4a28;--cream:#f3ead2;--leaf:#5d8c3e}
+:root{color-scheme:light;--bg:#f4eedd;--bg2:#ece3cc;--card:#fffbf1;--card2:#f7efdb;--line:#e2d5b3;--line2:#cfbd92;--ink:#2a2416;--sub:#5a5140;--dim:#6e6450;--gold:#d29b2e;--gold2:#a8761c;--goldtx:#8a5d0e;--jade:#3f7a35;--sky:#2b6ea6;--red:#b43a2c;--forest:#22361d;--forest2:#2f4a28;--cream:#f3ead2;--leaf:#5d8c3e}
 html{background:var(--bg)}
 body{background:radial-gradient(1200px 500px at 85% -10%,rgb(210 155 46/.10),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgb(93 140 62/.08),transparent 60%),var(--bg);color:var(--ink)}
 ::selection{background:#f1d48f;color:#2a2416}
@@ -183,6 +183,26 @@ footer p,footer li,footer span{color:#b9ae8f}
 .hero .eyebrow{background:rgb(20 30 16/.55)!important;border-color:rgb(240 213 143/.55)!important;color:#ffe3a0!important;font-family:"Galmuri11",var(--font)}
 .hero .eyebrow i{background:#8fd16a!important}
 .hero h1 em,.hero h1 span,.hero h1 b{color:#f2c45a}
+
+/* page hero image */
+.phero.hasimg{position:relative;overflow:hidden}
+.phero.hasimg::after{content:"";position:absolute;right:0;top:0;bottom:0;width:46%;background:var(--pimg) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%);opacity:.75;pointer-events:none}
+.phero.hasimg .wrap{position:relative;z-index:1}
+@media(max-width:760px){.phero.hasimg::after{width:100%;opacity:.22;-webkit-mask-image:none;mask-image:none}.phero.hasimg h1,.phero.hasimg p.sub{text-shadow:0 1px 3px rgb(0 0 0/.6)}}
+/* readable small labels */
+.gd,.tg,.fail,.live,.tag{font-size:12.5px!important}
+/* mobile: tables -> cards */
+@media(max-width:600px){
+ .tbl table.stk,.tbl table.stk tbody,.tbl table.stk tr,.tbl table.stk td{display:block;width:100%}
+ .tbl table.stk thead{display:none}
+ .tbl table.stk tr{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:0 0 8px;padding:6px 10px}
+ .tbl table.stk td{border:0!important;padding:4px 0!important;display:flex;gap:10px;justify-content:space-between;text-align:right;font-size:14.5px}
+ .tbl table.stk td::before{content:attr(data-l);flex:0 0 auto;max-width:42%;text-align:left;font-weight:700;color:var(--sub);font-size:13px}
+ .tbl table.stk td:first-child{font-size:16px;font-weight:800;justify-content:flex-start;text-align:left;border-bottom:1px dashed var(--line)!important;padding-bottom:6px!important;margin-bottom:2px}
+ .tbl table.stk td:first-child::before{display:none}
+
+}
+.dbar .sp{color:#5a5140!important}.sbd .gd,.icd .gd{font-size:12.5px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://elancianote.com/"}, {"@type": "ListItem", "position": 2, "name": "자주 묻는 질문", "item": "https://elancianote.com/faq/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "일랜시아 모바일 출시일은?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 12월 1일 오전 11시예요. 11월 27일부터 사전 다운로드와 캐릭터 사전 생성을 할 수 있어요."}}, {"@type": "Question", "name": "일랜시아M과 일랜시아 모바일은 같은 게임인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. '일랜시아M'이라고 부르는 게임이 게임듀오의 '일랜시아 모바일'이에요."}}, {"@type": "Question", "name": "캐릭터 사전 생성은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "11월 27일 0시부터 모바일에서 게임을 받아 서버를 고르고 캐릭터를 만들면 돼요. 닉네임은 선착순이에요."}}, {"@type": "Question", "name": "PC로도 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 안드로이드, iOS와 함께 PC 런처를 지원해요. 단, 캐릭터 사전 생성은 모바일에서만 돼요."}}, {"@type": "Question", "name": "사전예약을 안 해도 보상을 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "공식 안내에 따르면 출시 후 모든 신규 모험가에게 계정당 1회 우편으로 지급돼요."}}, {"@type": "Question", "name": "직업은 몇 개인가요?", "acceptedAnswer": {"@type": "Answer", "text": "전투 직업 7종과 생활 직업 8종, 모두 15종이에요."}}, {"@type": "Question", "name": "자동 사냥이 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "AI 모드로 게임을 꺼도 최대 24시간 자동 사냥이 이어지고, 절전 모드도 있어요."}}, {"@type": "Question", "name": "쿠폰은 어디서 확인하나요?", "acceptedAnswer": {"@type": "Answer", "text": "공식 확인된 쿠폰이 나오면 일랜시아노트 쿠폰 페이지에 가장 먼저 올려요."}}, {"@type": "Question", "name": "초보에게 추천하는 직업은?", "acceptedAnswer": {"@type": "Answer", "text": "안전하게 싸우는 궁사와 잘 죽지 않는 검사를 추천해요."}}, {"@type": "Question", "name": "원작 PC 일랜시아와 뭐가 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "도트 그래픽과 마을은 그대로이고, 직업 전용 스킬, 파티·길드 던전, 필드 보스, AI 모드가 새로 들어갔어요."}}, {"@type": "Question", "name": "누가 개발했나요?", "acceptedAnswer": {"@type": "Answer", "text": "넥슨의 클래식 IP 개방 프로젝트 '넥슨 리플레이'로 게임듀오가 개발·서비스해요."}}]}</script>
@@ -199,8 +219,8 @@ footer p,footer li,footer span{color:#b9ae8f}
     <a class="hdcta" href="https://play.gameduo.net/el" target="_blank" rel="noopener">게임 받기</a>
   </div>
 </header>
-<div class="dbar"><div class="wrap"><b id="dd">D-4</b><span id="ddt">12월 1일(화) 오전 11시 정식 출시</span><a href="/events/">출시 이벤트 총정리 (출석·패스·상점)</a><span class="sp">최종 업데이트 2026.12.01 12:40</span></div></div>
-<section class="phero"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/faq/">자주 묻는 질문</a></nav><h1>일랜시아 모바일 자주 묻는 질문</h1><p class="sub">가장 많이 궁금해하는 질문을 모았어요.</p></div></section>
+<div class="dbar"><div class="wrap"><b id="dd">D-4</b><span id="ddt">12월 1일(화) 오전 11시 정식 출시</span><a href="/events/">출시 이벤트 총정리 (출석·패스·상점)</a><span class="sp">최종 업데이트 2026.12.01 13:00</span></div></div>
+<section class="phero hasimg" style="--pimg:url(/img/gallery/lorencia.webp)"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/faq/">자주 묻는 질문</a></nav><h1>일랜시아 모바일 자주 묻는 질문</h1><p class="sub">가장 많이 궁금해하는 질문을 모았어요.</p></div></section>
 <div class="wrap art" id="main"><main><div class="faq"><details open><summary>일랜시아 모바일 출시일은?</summary><p>2026년 12월 1일 오전 11시예요. 11월 27일부터 사전 다운로드와 캐릭터 사전 생성을 할 수 있어요.</p></details><details><summary>일랜시아M과 일랜시아 모바일은 같은 게임인가요?</summary><p>네. &#x27;일랜시아M&#x27;이라고 부르는 게임이 게임듀오의 &#x27;일랜시아 모바일&#x27;이에요.</p></details><details><summary>캐릭터 사전 생성은 어떻게 하나요?</summary><p>11월 27일 0시부터 모바일에서 게임을 받아 서버를 고르고 캐릭터를 만들면 돼요. 닉네임은 선착순이에요.</p></details><details><summary>PC로도 할 수 있나요?</summary><p>네. 안드로이드, iOS와 함께 PC 런처를 지원해요. 단, 캐릭터 사전 생성은 모바일에서만 돼요.</p></details><details><summary>사전예약을 안 해도 보상을 받나요?</summary><p>공식 안내에 따르면 출시 후 모든 신규 모험가에게 계정당 1회 우편으로 지급돼요.</p></details><details><summary>직업은 몇 개인가요?</summary><p>전투 직업 7종과 생활 직업 8종, 모두 15종이에요.</p></details><details><summary>자동 사냥이 되나요?</summary><p>AI 모드로 게임을 꺼도 최대 24시간 자동 사냥이 이어지고, 절전 모드도 있어요.</p></details><details><summary>쿠폰은 어디서 확인하나요?</summary><p>공식 확인된 쿠폰이 나오면 일랜시아노트 쿠폰 페이지에 가장 먼저 올려요.</p></details><details><summary>초보에게 추천하는 직업은?</summary><p>안전하게 싸우는 궁사와 잘 죽지 않는 검사를 추천해요.</p></details><details><summary>원작 PC 일랜시아와 뭐가 다른가요?</summary><p>도트 그래픽과 마을은 그대로이고, 직업 전용 스킬, 파티·길드 던전, 필드 보스, AI 모드가 새로 들어갔어요.</p></details><details><summary>누가 개발했나요?</summary><p>넥슨의 클래식 IP 개방 프로젝트 &#x27;넥슨 리플레이&#x27;로 게임듀오가 개발·서비스해요.</p></details></div><div class="share"><span>도움이 됐다면 같이 하는 친구에게 공유해 주세요</span><button type="button" data-share="native">공유하기</button><button type="button" data-share="copy">링크 복사</button></div></main><aside class="side2">
   <div class="cta-box"><b>12월 1일 정식 출시!</b><p>처음이라면 <a href="/ability/" style="color:var(--sky)">전직 방법</a>과 <a href="/events/" style="color:var(--sky)">출석·패스 이벤트</a>부터 챙기세요.</p><a class="btn pri sm" href="https://play.gameduo.net/el" target="_blank" rel="noopener">게임 다운로드 ↗</a></div>
   <div class="panel"><div class="ph"><h3>바로가기</h3></div><div class="pb links">
@@ -233,6 +253,7 @@ footer p,footer li,footer span{color:#b9ae8f}
 var T=new Date("2026-12-01T11:00:00+09:00"),n=new Date(),d=Math.ceil((T-n)/864e5),dd=document.getElementById("dd"),dt=document.getElementById("ddt");
 if(dd){if(n>=T){dd.textContent="출시";dt.textContent="일랜시아 모바일 정식 서비스 중";}else if(d<=1&&T.toDateString()===new Date(n.getTime()).toDateString()){dd.textContent="D-DAY";}else{dd.textContent="D-"+d;}}
 function toast(m){var t=document.getElementById("toast");if(!t)return;t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1600);}
+document.querySelectorAll(".tbl table").forEach(function(t){var h=[].map.call(t.querySelectorAll("thead th"),function(x){return x.textContent.trim()});if(h.length<3)return;t.classList.add("stk");t.querySelectorAll("tbody tr").forEach(function(r){[].forEach.call(r.children,function(c,i){c.setAttribute("data-l",h[i]||"")})})});
 window.elCopy=function(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){toast("복사했어요")},function(){prompt("아래 내용을 복사하세요",s)});};
 document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener("click",function(){var u=location.href.split("#")[0],ti=document.title;if(b.dataset.share==="native"&&navigator.share){navigator.share({title:ti,url:u}).catch(function(){});}else{elCopy(u);}});});
 var p=location.pathname;document.querySelectorAll(".bnav a").forEach(function(a){var h=a.getAttribute("href");if(h==="/"?p==="/":p.indexOf(h)===0)a.classList.add("on");});

@@ -68,7 +68,7 @@
 @media(max-width:860px){.hd{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;gap:8px 16px}.hd .navlinks,.hd .nav{display:flex!important;order:3;flex-basis:100%;margin:0 -8px}.hd .nav a{padding:6px 10px;font-size:14px;flex:none}}@media(max-width:1000px){.art{grid-template-columns:minmax(0,1fr)}.side2{position:static}}
 @media(max-width:600px){.jobhead{grid-template-columns:minmax(0,1fr)}.jobhead img{max-width:260px}.grid2c{grid-template-columns:minmax(0,1fr)}}
 /* ===== ELANCIA THEME: parchment · meadow · wood · gold ===== */
-:root{color-scheme:light;--bg:#f4eedd;--bg2:#ece3cc;--card:#fffbf1;--card2:#f7efdb;--line:#e2d5b3;--line2:#cfbd92;--ink:#2a2416;--sub:#5a5140;--dim:#8a7e63;--gold:#d29b2e;--gold2:#a8761c;--goldtx:#8a5d0e;--jade:#3f7a35;--sky:#2b6ea6;--red:#b43a2c;--forest:#22361d;--forest2:#2f4a28;--cream:#f3ead2;--leaf:#5d8c3e}
+:root{color-scheme:light;--bg:#f4eedd;--bg2:#ece3cc;--card:#fffbf1;--card2:#f7efdb;--line:#e2d5b3;--line2:#cfbd92;--ink:#2a2416;--sub:#5a5140;--dim:#6e6450;--gold:#d29b2e;--gold2:#a8761c;--goldtx:#8a5d0e;--jade:#3f7a35;--sky:#2b6ea6;--red:#b43a2c;--forest:#22361d;--forest2:#2f4a28;--cream:#f3ead2;--leaf:#5d8c3e}
 html{background:var(--bg)}
 body{background:radial-gradient(1200px 500px at 85% -10%,rgb(210 155 46/.10),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgb(93 140 62/.08),transparent 60%),var(--bg);color:var(--ink)}
 ::selection{background:#f1d48f;color:#2a2416}
@@ -183,6 +183,26 @@ footer p,footer li,footer span{color:#b9ae8f}
 .hero .eyebrow{background:rgb(20 30 16/.55)!important;border-color:rgb(240 213 143/.55)!important;color:#ffe3a0!important;font-family:"Galmuri11",var(--font)}
 .hero .eyebrow i{background:#8fd16a!important}
 .hero h1 em,.hero h1 span,.hero h1 b{color:#f2c45a}
+
+/* page hero image */
+.phero.hasimg{position:relative;overflow:hidden}
+.phero.hasimg::after{content:"";position:absolute;right:0;top:0;bottom:0;width:46%;background:var(--pimg) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%);opacity:.75;pointer-events:none}
+.phero.hasimg .wrap{position:relative;z-index:1}
+@media(max-width:760px){.phero.hasimg::after{width:100%;opacity:.22;-webkit-mask-image:none;mask-image:none}.phero.hasimg h1,.phero.hasimg p.sub{text-shadow:0 1px 3px rgb(0 0 0/.6)}}
+/* readable small labels */
+.gd,.tg,.fail,.live,.tag{font-size:12.5px!important}
+/* mobile: tables -> cards */
+@media(max-width:600px){
+ .tbl table.stk,.tbl table.stk tbody,.tbl table.stk tr,.tbl table.stk td{display:block;width:100%}
+ .tbl table.stk thead{display:none}
+ .tbl table.stk tr{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:0 0 8px;padding:6px 10px}
+ .tbl table.stk td{border:0!important;padding:4px 0!important;display:flex;gap:10px;justify-content:space-between;text-align:right;font-size:14.5px}
+ .tbl table.stk td::before{content:attr(data-l);flex:0 0 auto;max-width:42%;text-align:left;font-weight:700;color:var(--sub);font-size:13px}
+ .tbl table.stk td:first-child{font-size:16px;font-weight:800;justify-content:flex-start;text-align:left;border-bottom:1px dashed var(--line)!important;padding-bottom:6px!important;margin-bottom:2px}
+ .tbl table.stk td:first-child::before{display:none}
+
+}
+.dbar .sp{color:#5a5140!important}.sbd .gd,.icd .gd{font-size:12.5px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://elancianote.com/"}, {"@type": "ListItem", "position": 2, "name": "직업 도감", "item": "https://elancianote.com/jobs/"}, {"@type": "ListItem", "position": 3, "name": "광부", "item": "https://elancianote.com/jobs/miner/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "일랜시아 모바일 광부은 무엇을 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "곡괭이 하나로 광산의 보물을 캐는 생활 직업이에요. 구리·철·금 광맥을 캐서 원석과 경험치를 얻어요. 깊은 층으로 내려갈수록 귀한 금광맥이 기다려요."}}, {"@type": "Question", "name": "광부과 함께 키우면 좋은 직업은?", "acceptedAnswer": {"@type": "Answer", "text": "캐낸 원석은 세공사가 보석으로 다듬는 재료가 돼요."}}]}</script>
@@ -199,8 +219,8 @@ footer p,footer li,footer span{color:#b9ae8f}
     <a class="hdcta" href="https://play.gameduo.net/el" target="_blank" rel="noopener">게임 받기</a>
   </div>
 </header>
-<div class="dbar"><div class="wrap"><b id="dd">D-4</b><span id="ddt">12월 1일(화) 오전 11시 정식 출시</span><a href="/events/">출시 이벤트 총정리 (출석·패스·상점)</a><span class="sp">최종 업데이트 2026.12.01 12:40</span></div></div>
-<section class="phero"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/jobs/">직업 도감</a> › <a href="/jobs/miner/">광부</a></nav><h1>일랜시아 모바일 광부</h1><p class="sub">곡괭이 하나로 광산의 보물을 캐는 생활 직업이에요.</p></div></section>
+<div class="dbar"><div class="wrap"><b id="dd">D-4</b><span id="ddt">12월 1일(화) 오전 11시 정식 출시</span><a href="/events/">출시 이벤트 총정리 (출석·패스·상점)</a><span class="sp">최종 업데이트 2026.12.01 13:00</span></div></div>
+<section class="phero hasimg" style="--pimg:url(/img/class/miner.webp)"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/jobs/">직업 도감</a> › <a href="/jobs/miner/">광부</a></nav><h1>일랜시아 모바일 광부</h1><p class="sub">곡괭이 하나로 광산의 보물을 캐는 생활 직업이에요.</p></div></section>
 <div class="wrap art" id="main"><main>
 <div class="jobhead"><img src="/img/class/miner.webp" alt="일랜시아 모바일 광부"><div>
 <dl><dt>분류</dt><dd>생활 직업 · 채광</dd><dt>도구</dt><dd>곡괭이</dd></dl>
@@ -245,6 +265,7 @@ footer p,footer li,footer span{color:#b9ae8f}
 var T=new Date("2026-12-01T11:00:00+09:00"),n=new Date(),d=Math.ceil((T-n)/864e5),dd=document.getElementById("dd"),dt=document.getElementById("ddt");
 if(dd){if(n>=T){dd.textContent="출시";dt.textContent="일랜시아 모바일 정식 서비스 중";}else if(d<=1&&T.toDateString()===new Date(n.getTime()).toDateString()){dd.textContent="D-DAY";}else{dd.textContent="D-"+d;}}
 function toast(m){var t=document.getElementById("toast");if(!t)return;t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1600);}
+document.querySelectorAll(".tbl table").forEach(function(t){var h=[].map.call(t.querySelectorAll("thead th"),function(x){return x.textContent.trim()});if(h.length<3)return;t.classList.add("stk");t.querySelectorAll("tbody tr").forEach(function(r){[].forEach.call(r.children,function(c,i){c.setAttribute("data-l",h[i]||"")})})});
 window.elCopy=function(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){toast("복사했어요")},function(){prompt("아래 내용을 복사하세요",s)});};
 document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener("click",function(){var u=location.href.split("#")[0],ti=document.title;if(b.dataset.share==="native"&&navigator.share){navigator.share({title:ti,url:u}).catch(function(){});}else{elCopy(u);}});});
 var p=location.pathname;document.querySelectorAll(".bnav a").forEach(function(a){var h=a.getAttribute("href");if(h==="/"?p==="/":p.indexOf(h)===0)a.classList.add("on");});

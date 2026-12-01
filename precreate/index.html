@@ -68,7 +68,7 @@
 @media(max-width:860px){.hd{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;gap:8px 16px}.hd .navlinks,.hd .nav{display:flex!important;order:3;flex-basis:100%;margin:0 -8px}.hd .nav a{padding:6px 10px;font-size:14px;flex:none}}@media(max-width:1000px){.art{grid-template-columns:minmax(0,1fr)}.side2{position:static}}
 @media(max-width:600px){.jobhead{grid-template-columns:minmax(0,1fr)}.jobhead img{max-width:260px}.grid2c{grid-template-columns:minmax(0,1fr)}}
 /* ===== ELANCIA THEME: parchment · meadow · wood · gold ===== */
-:root{color-scheme:light;--bg:#f4eedd;--bg2:#ece3cc;--card:#fffbf1;--card2:#f7efdb;--line:#e2d5b3;--line2:#cfbd92;--ink:#2a2416;--sub:#5a5140;--dim:#8a7e63;--gold:#d29b2e;--gold2:#a8761c;--goldtx:#8a5d0e;--jade:#3f7a35;--sky:#2b6ea6;--red:#b43a2c;--forest:#22361d;--forest2:#2f4a28;--cream:#f3ead2;--leaf:#5d8c3e}
+:root{color-scheme:light;--bg:#f4eedd;--bg2:#ece3cc;--card:#fffbf1;--card2:#f7efdb;--line:#e2d5b3;--line2:#cfbd92;--ink:#2a2416;--sub:#5a5140;--dim:#6e6450;--gold:#d29b2e;--gold2:#a8761c;--goldtx:#8a5d0e;--jade:#3f7a35;--sky:#2b6ea6;--red:#b43a2c;--forest:#22361d;--forest2:#2f4a28;--cream:#f3ead2;--leaf:#5d8c3e}
 html{background:var(--bg)}
 body{background:radial-gradient(1200px 500px at 85% -10%,rgb(210 155 46/.10),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgb(93 140 62/.08),transparent 60%),var(--bg);color:var(--ink)}
 ::selection{background:#f1d48f;color:#2a2416}
@@ -183,6 +183,26 @@ footer p,footer li,footer span{color:#b9ae8f}
 .hero .eyebrow{background:rgb(20 30 16/.55)!important;border-color:rgb(240 213 143/.55)!important;color:#ffe3a0!important;font-family:"Galmuri11",var(--font)}
 .hero .eyebrow i{background:#8fd16a!important}
 .hero h1 em,.hero h1 span,.hero h1 b{color:#f2c45a}
+
+/* page hero image */
+.phero.hasimg{position:relative;overflow:hidden}
+.phero.hasimg::after{content:"";position:absolute;right:0;top:0;bottom:0;width:46%;background:var(--pimg) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%);opacity:.75;pointer-events:none}
+.phero.hasimg .wrap{position:relative;z-index:1}
+@media(max-width:760px){.phero.hasimg::after{width:100%;opacity:.22;-webkit-mask-image:none;mask-image:none}.phero.hasimg h1,.phero.hasimg p.sub{text-shadow:0 1px 3px rgb(0 0 0/.6)}}
+/* readable small labels */
+.gd,.tg,.fail,.live,.tag{font-size:12.5px!important}
+/* mobile: tables -> cards */
+@media(max-width:600px){
+ .tbl table.stk,.tbl table.stk tbody,.tbl table.stk tr,.tbl table.stk td{display:block;width:100%}
+ .tbl table.stk thead{display:none}
+ .tbl table.stk tr{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:0 0 8px;padding:6px 10px}
+ .tbl table.stk td{border:0!important;padding:4px 0!important;display:flex;gap:10px;justify-content:space-between;text-align:right;font-size:14.5px}
+ .tbl table.stk td::before{content:attr(data-l);flex:0 0 auto;max-width:42%;text-align:left;font-weight:700;color:var(--sub);font-size:13px}
+ .tbl table.stk td:first-child{font-size:16px;font-weight:800;justify-content:flex-start;text-align:left;border-bottom:1px dashed var(--line)!important;padding-bottom:6px!important;margin-bottom:2px}
+ .tbl table.stk td:first-child::before{display:none}
+
+}
+.dbar .sp{color:#5a5140!important}.sbd .gd,.icd .gd{font-size:12.5px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://elancianote.com/"}, {"@type": "ListItem", "position": 2, "name": "캐릭터 사전 생성", "item": "https://elancianote.com/precreate/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "일랜시아 모바일 캐릭터 사전 생성은 언제부터인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 11월 27일 0시부터 시작했어요. 정식 출시(12월 1일 오전 11시) 전까지 미리 캐릭터를 만들어 둘 수 있어요."}}, {"@type": "Question", "name": "PC로도 사전 생성할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 사전 생성은 모바일(구글 플레이, 앱스토어)에서만 할 수 있어요. PC 런처는 정식 출시 후에 이용할 수 있어요."}}, {"@type": "Question", "name": "닉네임은 어떻게 정해지나요?", "acceptedAnswer": {"@type": "Answer", "text": "선착순이에요. 먼저 만든 사람이 그 이름을 가져가요. 원작에서 쓰던 이름을 다시 쓰고 싶다면 빨리 만드는 게 좋아요."}}, {"@type": "Question", "name": "사전 생성한 캐릭터로 바로 플레이할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "캐릭터는 미리 만들어 두고, 서버가 열리는 12월 1일 오전 11시부터 그 캐릭터로 플레이할 수 있어요."}}, {"@type": "Question", "name": "서버가 꽉 찼다고 나와요. 어떡하나요?", "acceptedAnswer": {"@type": "Answer", "text": "처음 열린 8개 서버는 7시간 24분 만에 모두 마감됐어요. 게임듀오가 슈브-1부터 슈브-4까지 신규 서버 4개를 추가했으니 그쪽에서 만들면 돼요."}}, {"@type": "Question", "name": "사전예약은 아직 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 출시 전까지 공식 사전예약 페이지, 구글 플레이, 앱스토어에서 계속 참여할 수 있어요. 사전예약자는 11월 27일 기준 30만 명을 넘었어요."}}]}</script>
@@ -199,8 +219,8 @@ footer p,footer li,footer span{color:#b9ae8f}
     <a class="hdcta" href="https://play.gameduo.net/el" target="_blank" rel="noopener">게임 받기</a>
   </div>
 </header>
-<div class="dbar"><div class="wrap"><b id="dd">D-4</b><span id="ddt">12월 1일(화) 오전 11시 정식 출시</span><a href="/events/">출시 이벤트 총정리 (출석·패스·상점)</a><span class="sp">최종 업데이트 2026.12.01 12:40</span></div></div>
-<section class="phero"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/precreate/">캐릭터 사전 생성</a></nav><h1>일랜시아 모바일 캐릭터 사전 생성</h1><p class="sub">11월 27일 0시부터 진행 중이에요. 모바일에서만 되고, 닉네임은 선착순이에요.</p></div></section>
+<div class="dbar"><div class="wrap"><b id="dd">D-4</b><span id="ddt">12월 1일(화) 오전 11시 정식 출시</span><a href="/events/">출시 이벤트 총정리 (출석·패스·상점)</a><span class="sp">최종 업데이트 2026.12.01 13:00</span></div></div>
+<section class="phero hasimg" style="--pimg:url(/img/gallery/lorencia.webp)"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › <a href="/precreate/">캐릭터 사전 생성</a></nav><h1>일랜시아 모바일 캐릭터 사전 생성</h1><p class="sub">11월 27일 0시부터 진행 중이에요. 모바일에서만 되고, 닉네임은 선착순이에요.</p></div></section>
 <div class="wrap art" id="main"><main>
 <div class="grid2c"><div class="box"><b>시작</b><p>11월 27일(금) 0시</p></div><div class="box"><b>기기</b><p>모바일 전용 (구글 플레이 · 앱스토어)</p></div><div class="box"><b>닉네임</b><p>선착순 선점</p></div><div class="box"><b>정식 출시</b><p>12월 1일(화) 오전 11시</p></div></div>
 <h2>사전 생성 순서</h2><ol class="steps"><li><b>게임 내려받기</b><p>구글 플레이나 앱스토어에서 '일랜시아 모바일'을 검색해 설치해요. 아래 공식 링크로 바로 갈 수 있어요.</p></li><li><b>접속 후 서버 선택</b><p>게임을 실행해 로그인하고 서버를 골라요. 친구와 함께할 생각이라면 같은 서버를 미리 맞춰 두세요.</p></li><li><b>캐릭터 만들기</b><p>얼굴, 피부색, 머리 모양을 조합해 캐릭터를 꾸며요.</p></li><li><b>닉네임 정하기</b><p>닉네임은 선착순이에요. 쓰고 싶은 이름 후보를 2~3개 정해 두면 막혔을 때 바로 다음 이름을 넣을 수 있어요.</p></li><li><b>12월 1일 오전 11시 접속</b><p>서버가 열리면 만들어 둔 캐릭터로 바로 시작해요. 우편함에서 사전예약 보상부터 받으세요.</p></li></ol>
@@ -246,6 +266,7 @@ footer p,footer li,footer span{color:#b9ae8f}
 var T=new Date("2026-12-01T11:00:00+09:00"),n=new Date(),d=Math.ceil((T-n)/864e5),dd=document.getElementById("dd"),dt=document.getElementById("ddt");
 if(dd){if(n>=T){dd.textContent="출시";dt.textContent="일랜시아 모바일 정식 서비스 중";}else if(d<=1&&T.toDateString()===new Date(n.getTime()).toDateString()){dd.textContent="D-DAY";}else{dd.textContent="D-"+d;}}
 function toast(m){var t=document.getElementById("toast");if(!t)return;t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1600);}
+document.querySelectorAll(".tbl table").forEach(function(t){var h=[].map.call(t.querySelectorAll("thead th"),function(x){return x.textContent.trim()});if(h.length<3)return;t.classList.add("stk");t.querySelectorAll("tbody tr").forEach(function(r){[].forEach.call(r.children,function(c,i){c.setAttribute("data-l",h[i]||"")})})});
 window.elCopy=function(s){(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){toast("복사했어요")},function(){prompt("아래 내용을 복사하세요",s)});};
 document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener("click",function(){var u=location.href.split("#")[0],ti=document.title;if(b.dataset.share==="native"&&navigator.share){navigator.share({title:ti,url:u}).catch(function(){});}else{elCopy(u);}});});
 var p=location.pathname;document.querySelectorAll(".bnav a").forEach(function(a){var h=a.getAttribute("href");if(h==="/"?p==="/":p.indexOf(h)===0)a.classList.add("on");});
