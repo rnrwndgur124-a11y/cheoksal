@@ -2,7 +2,7 @@
    1) 분류 단추로 원하는 칸에 바로 간다  2) 결제가 아직 연결되지 않은 스토어(AndroidPay.soon)에서도 파는 물건을 모두 보여 주고, 누르면 「곧 열려요」만 알린다(돈은 나가지 않는다)
    3) 상점 그림을 미리 받아 둔다 */
 (() => { const W = window, D = document, MV = W.MV; if (!MV || !MV.shopOpen) return; const SOON = !!(W.AndroidPay && W.AndroidPay.soon), H = D.documentElement;
-  const tell = t => { try { W.toast && W.toast(t, 2200); } catch (e) {} };
+  const tell = t => { try { W.pdSay && W.pdSay(t, 2200); } catch (e) {} };
   if (SOON) { H.classList.add('pdsoon'); /* 월간 패스 창을 연 동안만 프리미엄 줄을 켠다(홈의 「매일 곡옥」 단추는 그대로) */
     const p0 = MV.passWin; if (p0) MV.passWin = function () { MV.NOPAY = 0; let r; try { r = p0.apply(this, arguments); } catch (e) {} let n = 0; const t = setInterval(() => { const w = D.getElementById('pdPs'), on = w && w.getBoundingClientRect().height > 10; if (on || ++n < 4) return; clearInterval(t); MV.NOPAY = 1; }, 250); return r; }; }
   const st = D.createElement('style'); st._dk = 1; st._mp = 1; st.textContent = `

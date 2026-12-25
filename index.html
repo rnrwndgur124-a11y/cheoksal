@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head><meta name="robots" content="noindex,nofollow"><script src="one.js"></script>
+<head><meta name="robots" content="noindex,nofollow"><script src="one.js"></script><script src="sav0.js"></script>
 <script>/* 회장님 2026-12-20 18:50 "초기화 안 됐다고": 기록 한 번 지우기를 게임이 저장을 읽기 전에 맨 먼저 한다(새로 고침에 기대지 않는다). v1.93·v1.94에서 a5 표시만 서고 기록이 남았을 수 있어 표시를 bgy_reset_a6 으로 한 번 더 세운다. 이 이름은 다시는 바꾸지 말 것. */
 /* 19:10 "튜토리얼은 나오는데 똑같다": 같은 브라우저에 열려 있던 옛 판 창이 옛 기록을 같은 이름(bgy_save_v1)으로 계속 다시 써 넣고 있었다 → 기록 이름을 bgy_save_v2 로 바꿔 옛 창이 건드리지 못하게 하고, 옛 이름은 켤 때마다 치운다. 이 이름(v2)은 다시는 바꾸지 말 것 */ try { var o9 = ['bgy_save_v1', 'bgy_save_bak', 'bgy_save_bak2', 'bgy_run_v1']; for (var z = 0; z < o9.length; z++) localStorage.removeItem(o9[z]); } catch (e9) {}
 try { var old6 = 0; try { var j6 = localStorage.getItem('bgy_save_v2'); if (j6 && !JSON.parse(j6).r6) old6 = 1; } catch (e6) { old6 = 1; } /* 19:05: 표식(r6)이 없는 기록 = 초기화 전의 옛 기록. 열어 둔 옛 판이 다시 써 넣었더라도 켤 때 지운다 */ if (old6 || !localStorage.getItem('bgy_reset_a7')) { var ks = []; for (var i = 0; i < localStorage.length; i++) ks.push(localStorage.key(i)); var had = ks.indexOf('bgy_save_v2') >= 0 && (old6 || !localStorage.getItem('bgy_reset_a7')); if (had) for (var j = 0; j < ks.length; j++) localStorage.removeItem(ks[j]); var fl = ['bgy_wipe9', 'bgy_reset_a2', 'bgy_reset_a3', 'bgy_reset_a4', 'bgy_reset_a5', 'bgy_reset_a6', 'bgy_reset_a7' /* 2026-12-20 19:18 회장님 "초기화시켜봐 내꺼": 한 번 더. 이 이름도 다시는 바꾸지 말 것 */]; for (var q = 0; q < fl.length; q++) localStorage.setItem(fl[q], '1'); if (had) localStorage.setItem('bgy_csreset', '1'); } } catch (e) {}</script>
@@ -21965,10 +21965,10 @@ img.gi.ki{border-radius:16%;object-fit:contain}img.gi.kult{box-shadow:0 0 0 2px 
 .mcard h4{margin:0 0 2px;font-size:17px}.mcard p{margin:0;font-size:12.5px;color:#5a4a38}.mcard small{display:block;margin-top:3px;font-size:12px;color:#9a3a1a}
 .mrew{text-align:center;margin:6px 0 10px}.mrew b{display:block;color:#ffd84a;font-size:20px}.mrew span{color:#fff;font-size:16px}
 </style>
-<script src="shopx.js"></script>
+<script src="lite.js"></script><script src="shopx.js"></script>
 <script src="boss.js"></script>
 <script src="card.js"></script>
 <script src="away.js"></script>
-<script src="dare.js"></script>
+<script src="dare.js"></script><script src="calm.js"></script><script src="sav.js"></script>
 </body>
 </html>
