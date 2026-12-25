@@ -6,6 +6,6 @@
   const off = () => { const s = SV, c = Math.max(1, (s.idle && s.idle.chal) | 0); if (!s.pdch || typeof s.pdch.o !== 'number') { let b = 1, d = 1e9; if (c > 1) for (let t = 1; t < 4000; t++) { const e = Math.abs(tab(t) - OLD * c); if (e < d) { d = e; b = t; } else if (tab(t) > OLD * c) break; } s.pdch = { o: c > 1 ? c - b : 0 }; } return s.pdch.o; };
   const rec = n => tab(Math.max(1, (n | 0)) - off()) * 1e4; /* 파티 전투력 */
   MV.chalRec = n => rec(n) / 2.3;
-  const w0 = MV.chalRew; MV.chalRew = n => { const r = Object.assign({}, w0(Math.max(1, Math.round(rec(n) / 11500)))); r.gem = Math.max(5, Math.round(r.gem * 3 / 5) * 5); r.gold = Math.round(r.gold * 3); return r; };
+  const w0 = MV.chalRew; MV.chalRew = n => { const r = Object.assign({}, w0(Math.max(1, Math.round(rec(n) / 11500)))); r.gem = Math.max(5, Math.round(r.gem * 3 / 5) * 5); const t = (n | 0) - off(); if (t >= 10) r.gem = Math.min(500, 275 + 25 * (t - 10)); r.gold = Math.round(r.gold * 3); return r; };
   off(); W.__pdch = { rec, off, tab };
 })();
