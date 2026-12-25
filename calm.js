@@ -25,7 +25,8 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not
   const tell = t => { try { pdSay(t, 2600); } catch (e) {} }; let q = [], lt = 0, gx = '';
   /* 가이드 글이 지금 단추 자리와 달라서 바로잡는다 */
   const gb = D.getElementById('pdGd'), fix = () => { const s = gb.querySelector('small'); if (s && /오른쪽 아래 「도전」/.test(s.textContent)) s.textContent = s.textContent.replace('오른쪽 아래 「도전」', '왼쪽 아래 「도전」'); }; if (gb) { fix(); new MutationObserver(fix).observe(gb, { childList: true, subtree: true, characterData: true }); }
-  const fight = () => ['pdArT', 'pdRock', 'pdRkW', 'pdRkT'].some(i => { const e = D.getElementById(i); return e && e.getBoundingClientRect().width > 10 && getComputedStyle(e).visibility !== 'hidden'; }); /* 싸우는 중에는 알림이 보스 이름을 가리므로 끝나고 알린다 */
+  const covered = () => { if (D.body.classList.contains('playing') && !D.body.classList.contains('idle-on')) return true; const e = D.elementFromPoint(innerWidth * .5, innerHeight * .5); return !!e && e.id !== 'gl' && !e.closest('#idleHud,#hud'); }; /* 창이 열려 있거나 백귀야행 중이면 미룬다 */
+  const fight = () => covered() || ['pdArT', 'pdRock', 'pdRkW', 'pdRkT'].some(i => { const e = D.getElementById(i); return e && e.getBoundingClientRect().width > 10 && getComputedStyle(e).visibility !== 'hidden'; }); /* 싸우는 중에는 알림이 보스 이름을 가리므로 끝나고 알린다 */
   const run = quiet => { const o = sv().pdop || (sv().pdop = {}), B = D.body.classList; for (const t of T) { if (!o[t.k] && t.ok()) { o[t.k] = 1; if (!quiet && t.n) q.push(t); } const h = !o[t.k]; if (B.contains('pdop-' + t.k) !== h) B.toggle('pdop-' + t.k, h); }
     D.querySelectorAll('#lineBar .lsk').forEach(e => { const m = /Lv\.(\d+)/.exec(e.dataset.hl || ''), far = e.dataset.h === 'lk' && m && +m[1] > lv(); e.classList.toggle('pdopH', !!far); });
     const c = D.getElementById('clsTab'); if (c) { const one = c.querySelectorAll('[data-c]:not(.pdlk)').length < 2; if (c.classList.contains('pdop1') !== one) c.classList.toggle('pdop1', one); }
