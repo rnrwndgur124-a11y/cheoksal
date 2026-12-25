@@ -1,0 +1,52 @@
+/* 상점 다듬기(원스토어·토스 공통). 게임이 다 뜬 뒤에 불러온다.
+   1) 분류 단추로 원하는 칸에 바로 간다  2) 결제가 아직 연결되지 않은 스토어(AndroidPay.soon)에서도 파는 물건을 모두 보여 주고, 누르면 「곧 열려요」만 알린다(돈은 나가지 않는다)
+   3) 상점 그림을 미리 받아 둔다 */
+(() => { const W = window, D = document, MV = W.MV; if (!MV || !MV.shopOpen) return; const SOON = !!(W.AndroidPay && W.AndroidPay.soon), H = D.documentElement;
+  const tell = t => { try { W.toast && W.toast(t, 2200); } catch (e) {} };
+  if (SOON) { H.classList.add('pdsoon'); /* 월간 패스 창을 연 동안만 프리미엄 줄을 켠다(홈의 「매일 곡옥」 단추는 그대로) */
+    const p0 = MV.passWin; if (p0) MV.passWin = function () { MV.NOPAY = 0; let r; try { r = p0.apply(this, arguments); } catch (e) {} let n = 0; const t = setInterval(() => { const w = D.getElementById('pdPs'), on = w && w.getBoundingClientRect().height > 10; if (on || ++n < 4) return; clearInterval(t); MV.NOPAY = 1; }, 250); return r; }; }
+  const st = D.createElement('style'); st._dk = 1; st._mp = 1; st.textContent = `
+#pdShop .pdhb h2{display:flex!important;align-items:center;gap:10px}
+#pdShop .pdhb h2>em{order:3!important;margin-left:auto!important;position:static!important;transform:none!important}
+#pdShop .pdhb h2>.pdXX{order:9!important;position:static!important;flex:none;margin:0 0 0 4px!important}
+#pdShop .pdhb h2>.pdxT{order:2!important;display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none}
+#pdShop .pdxT::-webkit-scrollbar{display:none}
+#pdShop .pdxT>b{flex:none;padding:7px 13px;border-radius:9px;background:#2b282b;border:1px solid #4a454a;color:#cfc7bd;font-size:15px;font-weight:700;line-height:1.15;cursor:pointer;white-space:nowrap}
+#pdShop .pdxT>b.on{background:linear-gradient(180deg,#ffe9a8,#e9b94c);border-color:#fff0c2;color:#3a2508}
+#pdShop .pdsh .pdxS,#pdPs .pdxS{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:20px;background:#3f5f8a;color:#e9f3ff;font-size:13px;font-weight:700;vertical-align:middle}
+#pdShop .pdsq{height:auto!important;max-width:100%;white-space:normal!important;line-height:1.25!important;padding-top:3px!important;padding-bottom:3px!important}
+html.pdsoon #pdShop .pdsv>.pdgg{display:grid!important}
+html.pdsoon #pdShop .pdsv>.pdsh{display:block!important}
+#pdShop .pdLvR>div{display:flex!important;align-items:center;gap:12px;text-align:left!important;padding:10px 14px!important;font-size:18px!important}
+#pdShop .pdLvR>div>img.pdxI{width:46px;height:46px;object-fit:contain;flex:none;image-rendering:pixelated}
+#pdShop .pdLvR>div>i{margin:0 0 0 auto!important;width:auto!important;flex:none;padding:9px 20px!important;border-radius:22px!important;font-style:normal;font-size:16px!important;font-weight:800}
+html:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) body #pdShop .pdLvR>div.on>i{background:linear-gradient(180deg,#8fd6df,#4c9aa6)!important;color:#0d2a30!important;opacity:1!important}
+#pdShop .pdxG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:9px 0}
+#pdShop .pdxG>div{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border-radius:9px;background:linear-gradient(180deg,#3a3638,#2f2c2e);border:1px solid #56505a;cursor:pointer}
+#pdShop .pdxG>div>s{flex:none;width:54px;height:54px;border-radius:50%;background:#1d1b1e center/cover no-repeat;border:2px solid #d9c48a;text-decoration:none}
+#pdShop .pdxG>div>s.sq{border:0;border-radius:0;background-color:transparent;background-size:contain}
+#pdShop .pdxG>div>span{min-width:0;flex:1;word-break:keep-all}
+#pdShop .pdxG b{display:block;font-size:17px;color:#fff;line-height:1.2}
+#pdShop .pdxG small{display:block;font-size:13px;color:#c9c2bb;line-height:1.3;margin-top:2px}
+#pdShop .pdxG i{flex:none;font-style:normal;font-weight:800;font-size:15px;padding:8px 11px;border-radius:20px;background:linear-gradient(180deg,#ffeaa6,#f0c457);color:#3a2508}
+@media (max-width:880px){#pdShop .pdxG>div{flex-wrap:wrap;gap:6px 9px;padding:9px 10px}#pdShop .pdxG>div>s{width:44px;height:44px}#pdShop .pdxG b{font-size:15.5px}#pdShop .pdxG small{font-size:12.5px}#pdShop .pdxG>div>span{flex:1 1 calc(100% - 60px)}#pdShop .pdxG i{flex:1 1 100%;text-align:center;padding:6px 8px}}
+@media (max-width:760px){#pdShop .pdxT>b{padding:6px 9px;font-size:13px}#pdShop .pdhb h2{gap:6px}}`; D.head.appendChild(st);
+  /* 분류: 구역 제목으로 묶는다 */
+  const G = [['무료', /일일 선물|매일 선물|무료 상점|광고 상점/], ['꾸러미', /광고 제거|꾸러미|월간 패스/], ['뽑기', /뽑기/], ['곡옥', /^곡옥/]], PAY = /광고 제거|꾸러미|^곡옥/; let lock = 0;
+  const fix = () => { const w = D.getElementById('pdShop'), sv = w && w.querySelector('.pdsv'), h = w && w.querySelector('.pdhb h2'); if (!sv || !h) return; const Z = [...sv.children].filter(e => e.classList.contains('pdsh'));
+    if (SOON) { const g = sv.querySelector('.pdgg'); if (g && g.style.display) g.style.removeProperty('display'); for (const z of Z) { const n = z.firstChild && z.firstChild.textContent.trim(); if (/^곡옥/.test(n) && z.style.display) z.style.removeProperty('display'); if (PAY.test(n) && !z.querySelector('.pdxS')) z.insertAdjacentHTML('beforeend', '<span class="pdxS">곧 열려요</span>'); } }
+    /* 월간 패스와 스킨도 상점에서 바로 갈 수 있게 */
+    const pay = SOON || H.classList.contains('pdpay'); if (pay && !sv.querySelector('.pdxG')) { const z = Z.find(e => /특별 꾸러미/.test(e.textContent)); if (z) { const h2 = D.createElement('div'); h2.className = 'pdsh'; h2.innerHTML = '월간 패스 · 스킨' + (SOON ? '<span class="pdxS">곧 열려요</span>' : ''); const g2 = D.createElement('div'); g2.className = 'pdxG'; g2.innerHTML = '<div data-pdx="pass"><s style="background-image:url(a/578e6d8b4ee4.jpg)"></s><span><b>월간 패스</b><small>30일 동안 매일 곡옥을 더 받아요</small></span><i>₩9,900</i></div><div data-pdx="ward"><s style="background-image:url(a/b0af829d217f.webp)"></s><span><b>구미호 스킨 남자</b><small>푸른 여우불</small></span><i>₩9,900</i></div><div data-pdx="ward"><s style="background-image:url(a/bb8ccd018882.webp)"></s><span><b>구미호 스킨 여자</b><small>분홍 여우불</small></span><i>₩9,900</i></div>'; z.nextElementSibling.after(h2, g2); g2.onclick = e => { const b = e.target.closest('[data-pdx]'); if (b) { b.dataset.pdx === 'pass' ? MV.passWin() : MV.wardOpen(); } }; Z.splice(Z.indexOf(z) + 1, 0, h2); } }
+    const r = sv.querySelector('.pdLvR>div'); if (r && !r.querySelector('.pdxI')) { const c = [...h.querySelectorAll('em img')][1]; if (c) { const i = D.createElement('img'); i.className = 'pdxI'; i.src = c.getAttribute('src'); r.prepend(i); } }
+    const seen = e => e.getBoundingClientRect().height > 2, L = G.map(([n, re]) => [n, Z.find(z => seen(z) && re.test(z.textContent.trim()))]).filter(x => x[1]); let t = h.querySelector('.pdxT');
+    if (!t) { t = D.createElement('span'); t.className = 'pdxT'; h.insertBefore(t, h.querySelector('em')); }
+    const key = L.map(x => x[0]).join(); if (t._k !== key) { t._k = key; t.innerHTML = L.map(x => '<b>' + x[0] + '</b>').join(''); }
+    const top = z => z.offsetTop - sv.offsetTop; const mark = () => { const end = sv.scrollTop + sv.clientHeight >= sv.scrollHeight - 4; let k = 0; L.forEach((x, i) => { if (x[1].isConnected && x[1].getBoundingClientRect().top - sv.getBoundingClientRect().top < sv.clientHeight * .4) k = i; }); if (lock) k = lock - 1; else if (end) k = L.length - 1; [...t.children].forEach((b, i) => b.classList.toggle('on', i === k)); };
+    [...t.children].forEach((b, i) => { b.onclick = e => { e.stopPropagation(); const z = L[i][1], d = z.getBoundingClientRect().top - sv.getBoundingClientRect().top; lock = i + 1; const to = sv.scrollTop + d - 4; sv.scrollTo({ top: to, behavior: 'smooth' }); setTimeout(() => { if (z.isConnected) sv.scrollTop += z.getBoundingClientRect().top - sv.getBoundingClientRect().top - 4; }, 480); mark(); clearTimeout(t._t); t._t = setTimeout(() => { lock = 0; }, 900); }; }); sv.onscroll = mark; mark(); };
+  let q = 0; const later = () => { if (q) return; q = 1; requestAnimationFrame(() => { q = 0; ob.disconnect(); try { fix(); } catch (e) {} watch(); }); }, ob = new MutationObserver(later); const watch = () => { const w = D.getElementById('pdShop'); if (w) ob.observe(w, { childList: true, subtree: true }); };
+  const o0 = MV.shopOpen; MV.shopOpen = function () { const r = o0.apply(this, arguments); try { fix(); } catch (e) {} watch(); return r; };
+  /* 결제 준비 중: 사는 단추만 가로챈다(끌어서 넘기기는 그대로) */
+  if (SOON) { const S = '#pdShop [data-w], #pdWard [data-buy], #pdPs [data-buy]'; for (const n of ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click']) W.addEventListener(n, e => { const b = e.target && e.target.closest && e.target.closest(S); if (!b) return; e.stopImmediatePropagation(); if (n === 'click') tell('아직 살 수 없어요. 결제가 곧 열려요'); }, true); }
+  /* 그림 미리 받기: 처음 여는 상점이 빈칸으로 보이지 않게 */
+  const PRE = /*PRE*/["934775ca6c6d", "6cde56420089", "95b272b1ea32", "44048b7d8564", "2c61e2ec0750", "3090ce6b963e", "e12b1e859582", "3cf273ffe39f", "117c7ec389a2", "281537225c0b", "a5f7432b890d", "b30f9419b54d", "b0af829d217f", "bb8ccd018882", "566ee7fb6de6"]/*PRE*/; let k = 0; const nx = () => { if (k >= PRE.length) return; const i = new Image(); i.onload = i.onerror = () => setTimeout(nx, 60); i.src = 'a/' + PRE[k++] + '.webp'; }; setTimeout(nx, 7000);
+})();
