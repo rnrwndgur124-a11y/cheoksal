@@ -25,7 +25,7 @@
   const has = k => { try { return !!(sdk && sdk.ads && sdk.ads.isSupported(k)); } catch (e) { return false; } }; let busy = 0;
   const ads = () => { if (CF.adRewarded && has('rewarded')) try { sdk.ads.loadRewarded({ placementId: CF.adRewarded }); } catch (e) {} };
   W.AndroidAds = { ready: () => true, show: id => { let end = 0; const fin = v => { if (end) return; end = 1; busy = 0; const c = W.__adCb && W.__adCb[id]; if (c) { delete W.__adCb[id]; c(v); } setTimeout(ads, 1500); };
-    if (!IN || !CF.adRewarded || !has('rewarded')) { fin(1); return; } if (busy) return; busy = 1; const requestId = 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    if (!IN || !CF.adRewarded || !has('rewarded')) { tell('지금은 볼 광고가 없어서 그냥 드려요'); fin(1); return; } if (busy) return; busy = 1; const requestId = 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
     (async () => { let r; try { r = await sdk.ads.showRewardedAsync({ placementId: CF.adRewarded, requestId }); } catch (e) { r = { status: 'failed', reason: String((e && e.reason) || e) }; } const s = r && r.status;
       if (s === 'dismissed') { tell('광고를 끝까지 봐야 받을 수 있어요'); fin(0); return; }
       if (s !== 'rewarded') { if (/no_fill|not_supported|opt_out|timeout/.test(String(r && r.reason))) tell('지금은 볼 광고가 없어서 그냥 드려요'); else tell('광고를 불러오지 못해서 그냥 드려요'); fin(1); return; }
