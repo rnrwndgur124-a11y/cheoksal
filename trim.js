@@ -1,0 +1,79 @@
+/* 창 손질(12-26 전체 점검): 글씨체 하나로 · 단추 줄과 체력 막대 띄우기 · 메뉴 숫자 대신 점 · 창을 열면 필살기 화면 숨기기 · 작은 폰에서 겹치고 잘리던 글자 · 틀린 안내 글 · 장비 뽑기 레전드리 2% */
+(() => { 'use strict'; const W = window, D = document; try { if (!W.MV || !SV || W.__trim) return; } catch (e) { return; } const X = W.__trim = { on: 1 }, H = 'html' + ':not(#_)'.repeat(18) + ' body ', FF = 'font-family:PTD,Pretendard,"Noto Sans KR","Apple SD Gothic Neo",sans-serif!important';
+  const OLD = ['#pdSay', '#pdGr', '#pdCg', '#pdCgR', '#pdNb', '#pdSv', '#pdMg', '#pdOdd', '#pdBuyQ', '#pdBTut', '#pdBst', '#pdEvo', '#pdGift', '#pdRS', '#pdPz', '#pdPw'], all = (s, f) => s.map(f).join(',');
+  const P = 'background:#1a181a!important;border:1.5px solid rgba(255,255,255,.16)!important;border-radius:14px!important;box-shadow:0 14px 50px rgba(0,0,0,.7)!important';
+  const YL = 'background:linear-gradient(180deg,#ffe9a8,#e9b94c)!important;color:#3a2508!important;border:1px solid #fff0c2!important;text-shadow:none!important', GR = 'background:linear-gradient(180deg,#4b454b,#353035)!important;color:#f4eee4!important;border:1px solid #857a84!important;text-shadow:none!important', TL = 'background:linear-gradient(180deg,#8fd6df,#4c9aa6)!important;color:#0d2a30!important;border:1px solid #bfeaf0!important;text-shadow:none!important', RD = 'background:linear-gradient(180deg,#d85a48,#a83428)!important;color:#fff!important;border:1px solid #f0a094!important;text-shadow:none!important';
+  const st = D.createElement('style'); st._dk = 1; st._mp = 1; st.textContent = `
+${all(OLD, s => H + s + ',' + H + s + ' *')},${H}.itp::after{${FF}}
+${H}.itp::after{font-weight:600!important;letter-spacing:-.2px}
+${H}#pdRS>div{font-weight:700!important;letter-spacing:-.4px}
+${all(['#pdMg', '#pdOdd', '#pdBTut', '#pdBst', '#pdEvo'], s => H + s)}{font-weight:600!important}
+/* 메뉴: 숫자 대신 빨간 점 */
+${H}#pdMenuBtn em{font-size:0!important;min-width:0!important;width:12px!important;height:12px!important;padding:0!important;border-radius:50%!important;top:-4px!important;right:-4px!important;left:auto!important;background:#ff3b30!important}
+/* 위쪽 막대의 작은 국이연: 윗줄 그림이 조금 비치던 것 */
+${H}.itp .pdwk{clip-path:inset(11px 0 0 0)}
+/* 전사·궁수·법사 줄: 싸움터 체력 막대에 닿지 않게 조금 낮추고 얇게. 누르는 자리는 그대로 넓게 */
+${H}#clsTab{translate:0 7px}
+${H}#clsTab>*{height:27px!important;line-height:26px!important;position:relative}
+${H}#clsTab>*::after{content:"";position:absolute;inset:-7px -2px}
+/* 창이 열려 있으면 필살기 화면이 창을 덮지 않는다 */
+${H}#app.pdwin #pdUltCut,${H.trim()}.pdwin #pdHc{display:none!important}
+/* 합성·분해·확률·구매 확인·백귀야행 창도 다른 창과 같은 모양 */
+${H}#pdMg .bx,${H}#pdOdd .w,${H}#pdBuyQ2,${H}#pdBTut .bx,${H}#pdEvo .bx,${H}#pdBst .pdbx{${P}}
+${H}#pdMg h2,${H}#pdEvo h2{background:linear-gradient(180deg,#272426,#1e1c1e)!important;color:#f5f3ef!important;font-weight:700!important;font-size:20px!important}
+${H}#pdMg h2{padding-top:0!important;padding-bottom:0!important;min-height:46px!important;height:46px!important}${H}#pdMg h2 .pdXX{width:38px!important;height:38px!important}${H}#pdMg .bx>p{margin-top:6px!important;margin-bottom:6px!important}${H}#pdMg .bx{max-height:none!important}${H}#pdMg .ls{max-height:none!important;overflow:visible!important;flex:none!important}
+${H}#pdMg .cf>i{background:#2b282b!important;border:1px solid rgba(255,255,255,.15)!important;color:#beb9b4!important;font-weight:700!important}
+${H}#pdMg .cf>i.on{background:#d8cdb9!important;border-color:#d8cdb9!important;color:#302b27!important}
+${H}#pdMg .r2{background:#242124!important;border:1px solid rgba(255,255,255,.12)!important}
+${H}#pdMg .bt{align-items:center!important}${H}#pdMg .bt .go{margin:0!important;font-weight:800!important}
+${H}#pdMg .bt .go.cl{${GR}}${H}#pdMg .bt .go.al{${TL}}${H}#pdMg .bt .go:not(.cl):not(.al){${YL}}${H}#pdMg .bt .go.red:not(.cl):not(.al){${RD}}
+${H}#pdBuyQ2 h3{color:#f5f3ef!important;font-weight:800!important;text-shadow:none!important}${H}#pdBuyQ2 .bt>i{font-weight:800!important}${H}#pdBuyQ2 .bt>i.n{${GR}}${H}#pdBuyQ2 .bt>i.y{${YL}}
+${H}#pdOdd h3{font-weight:800!important}${H}#pdOdd .w>h3:first-of-type{padding:2px 46px 12px!important;margin:0!important}${H}#pdOdd .ok{${YL};font-weight:800!important}
+${H}#pdOdd .pdOx{position:sticky;top:0;float:right;z-index:3;width:38px;height:38px;margin:-6px -10px -36px 0;border-radius:50%;background:#262326;border:1px solid #857a84;color:#fff;font-size:20px;line-height:36px;text-align:center;font-weight:800;cursor:pointer}
+${H}#pdBst .pdbh{background:linear-gradient(180deg,#272426,#1e1c1e)!important}
+${H}#pdBTut .r,${H}#pdBTut .bx>div{border-color:rgba(255,255,255,.12)}
+/* 글자·그림 자잘한 것 */
+${H}#pdCard h2 .gm::before{display:none!important}
+${H}#pdTal .bt.go img{margin-right:5px!important}
+${H}#pdEvo h2 .pdOrb{display:none!important}${H}#pdEvo h2 em{display:inline-flex!important;align-items:center;gap:6px;font-style:normal}
+/* 도전 창: 보상 줄이 두 줄로 꺾이지 않게 */
+${H}#shopPop .pdHc .rw>*{white-space:nowrap!important;flex:none!important}
+/* 가방 위 단추 줄: 좁은 폰에서 창 밖으로 나가지 않게 */
+${H}#bagPop .pdtabs{max-width:100%}
+${H}#bagPop .pdtabs.pdfit>div{padding-left:9px!important;padding-right:9px!important;font-size:13.5px!important}${H}#bagPop .pdtabs.pdfit{gap:3px!important}
+@media (max-width:860px),(max-aspect-ratio:2/1){
+${H}#pdShop .pdsc{flex-wrap:wrap!important;align-items:center!important;row-gap:8px!important}
+${H}#pdShop .pdsc>img{flex:0 0 auto!important;width:64px!important;height:64px!important}
+${H}#pdShop .pdsc>.pdsx{flex:1 1 calc(100% - 84px)!important;min-width:0!important}
+${H}#pdShop .pdsc>.pdpr{flex:1 1 100%!important;margin:0!important;text-align:center;justify-content:center}
+${H}#pdShop .pdgw .pdHod{right:auto!important;left:12px!important;top:96px!important;bottom:auto!important;padding:3px 9px!important;font-size:13px!important}
+${H}#pdShop .pdgw .pdgt{min-height:126px!important;align-items:flex-start!important}
+${H}#pdShop .pdgw .pdsx>b{font-size:17px!important;white-space:nowrap}
+${H}#pdShop .pdgb{gap:5px!important}${H}#pdShop .pdgb .pdpr{padding-left:0!important;padding-right:0!important;min-width:0!important;flex:1 1 0!important}${H}#pdShop .pdgb .pdpr span{font-size:13px!important;letter-spacing:-.5px;white-space:nowrap}
+}
+@media (max-width:720px){${H}#pdShop .pdgb .pdpr b{font-size:15px!important}${H}#pdShop .pdgb .pdpr span{font-size:11px!important}${H}#pdShop .pdgb .pdpr span img{width:13px!important;height:13px!important;margin-right:1px!important}
+${H}#bagPop .pdtabs.pdfit>div{padding-left:7px!important;padding-right:7px!important;font-size:12.5px!important}}`; D.head.appendChild(st);
+  /* 창이 열렸는지: 화면의 4분의 1을 넘게 덮는 창이 하나라도 켜져 있으면 pdwin */
+  const SKIP = /^(gl|pdHc|pdUltCut|pdHd|pdGd|pdRS|pdHB|idleHud|hud|lineBar|pdPz|pdSay|pdMap|pdNb|pdCb)$/, big = e => { const r = e.getBoundingClientRect(); if (r.width * r.height < innerWidth * innerHeight * .25) return 0; const s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && +s.opacity > .05 && s.pointerEvents !== 'none'; };
+  const win = () => { if (D.body.classList.contains('pdarena') || !D.body.classList.contains('idle-on')) return 0; for (const [x, y] of [[.5, .42], [.8, .3]]) { const e = D.elementFromPoint(innerWidth * x, innerHeight * y); if (!e || e.tagName === 'CANVAS' || e === D.body || e.id === 'app') continue; let a = e; while (a.parentElement && a.parentElement !== D.body && a.parentElement.id !== 'app') a = a.parentElement; if (a.id && !SKIP.test(a.id) && big(a)) return 1; } return 0; };
+  /* 필살기 화면이 뜨는 순간에만 본다(평소에는 일을 하지 않는다) */
+  const flag = v => { const A = D.getElementById('app'); if (D.body.classList.contains('pdwin') !== !!v) D.body.classList.toggle('pdwin', !!v); if (A && A.classList.contains('pdwin') !== !!v) A.classList.toggle('pdwin', !!v); };
+  const cut = () => { const a = D.getElementById('pdHc'), b = D.getElementById('pdUltCut'), on = (a && a.classList.contains('on')) || (b && b.classList.contains('pdsh')); flag(on ? win() : 0); return on; }; X.win = win;
+  let ct = 0; const cutW = () => { try { if (cut() && !ct) ct = setInterval(() => { try { if (!cut()) { clearInterval(ct); ct = 0; } } catch (e) { clearInterval(ct); ct = 0; } }, 140); } catch (e) { X.err = String(e); } };
+  const cs = new WeakSet(), cutSee = () => { for (const id of ['pdHc', 'pdUltCut']) { const e = D.getElementById(id); if (e && !cs.has(e)) { cs.add(e); new MutationObserver(cutW).observe(e, { attributes: true, attributeFilter: ['class'] }); cutW(); } } };
+  /* 틀린 안내 글 고치기: 창이 그려질 때마다 그 창 안의 글자만 본다 */
+  const RP = [['오른쪽 아래 「도전」', '왼쪽 아래 「도전」'], ['거대 보스에게 60초 동안 피해를 넣어요 · 하루 3번', '60초 안에 거대 보스를 쓰러뜨려요 · 보상 티켓 하루 3장'], ['단계 클리어 · 월간 패스 · 7일 출석', '단계 클리어 · 7일 출석'], ['유니크 9%', '유니크 8%'], ['레전드리 1%', '레전드리 2%'], [/ · 치명타 \+0\.0(?!\d)/, ''], [/ · 이동 \+0\.0(?!\d)/, ''],
+    ['전사 장비는 국이연, 궁수 장비는 진량화, 마법사 장비는 문다람만 낄 수 있어요.', '전사 장비는 국이연이, 궁수 장비는 궁수 동료가, 마법사 장비는 마법사 동료가 껴요.'], ['오른쪽 아래 칸(6칸)에 넣은 스킬만 쓰고, 메뉴 「스킬」에서 설명을 볼 수 있어요.', '오른쪽 아래 6칸에 넣은 스킬만 쓰고, 칸을 누르면 스킬을 고르고 설명을 볼 수 있어요.'], ['메뉴 「동료 카드」에서 싸움터에 넣거나 뺄 수 있어요.', '메뉴 「동료 카드」에서 싸움터에 넣거나 뺄 수 있고, 「동료 뽑기」는 하루 한 번 무료예요. 조각을 모으면 동료 카드가 되고, 같은 카드를 모으면 별이 올라 더 강해져요.']];
+  const fixT = root => { const w = D.createTreeWalker(root, 4); let n; while ((n = w.nextNode())) { const t = n.data; if (t.length < 5) continue; let v = t; for (const [a, b] of RP) if (typeof a === 'string' ? v.includes(a) : a.test(v)) v = v.replace(a, b); if (v !== t) n.data = v; } };
+  const seen = new WeakSet(), IDS = ['pdGd', 'pdDQ', 'pdMini', 'pdEvo', 'pdShop', 'pdCard', 'pdHelp', 'bagPop', 'pdOdd', 'shopPop'];
+  const fit = () => { const t = D.querySelector('#bagPop .pdtabs'); if (!t || !t.offsetWidth) return; t.classList.remove('pdfit'); const L = [...t.children].filter(e => e.offsetWidth), z = L[L.length - 1], b = t.closest('.br') || t.parentElement; if (z && b && z.getBoundingClientRect().right > b.getBoundingClientRect().right - 2) t.classList.add('pdfit'); };
+  const odd = e => { const w = e.querySelector('.w'); if (w && !w.querySelector('.pdOx')) { const x = D.createElement('div'); x.className = 'pdOx'; x.textContent = '✕'; w.prepend(x); x.addEventListener('click', v => { v.stopPropagation(); const k = w.querySelector('.ok'); if (k) k.click(); if (D.getElementById('pdOdd') === e && e.offsetWidth) e.click(); if (e.isConnected && e.offsetWidth) e.remove(); }); } };
+  const work = e => { try { fixT(e); if (e.id === 'bagPop') fit(); if (e.id === 'pdOdd') odd(e); } catch (x) { X.err = String(x); } };
+  const watch = e => { if (seen.has(e)) return; seen.add(e); let q = 0; work(e); new MutationObserver(() => { if (q) return; q = 1; Promise.resolve().then(() => { q = 0; work(e); }); }).observe(e, { childList: true, subtree: true, characterData: true }); };
+  const help = () => { for (const e of D.querySelectorAll('#app > [id].on, body > [id].on')) if (!SKIP.test(e.id) && /^도움말/.test((e.textContent || '').trim().slice(0, 6))) watch(e); };
+  const look = () => { cutSee(); for (const id of IDS) { const e = D.getElementById(id); if (e) watch(e); } help(); }; look(); setInterval(look, 500); for (const r of [D.body, D.getElementById('app')]) if (r) new MutationObserver(look).observe(r, { childList: true });
+  addEventListener('resize', () => setTimeout(fit, 300));
+  /* 장비 뽑기: 레전드리 2%(회장님 지시). 원래 유니크 9%·레전드리 1%인 것을, 뽑기 창에서 뽑을 때만 유니크 9개 가운데 1개를 레전드리로 바꿔 유니크 8%·레전드리 2%로 맞춘다 */
+  { const n0 = W.newItem; let dr = 0; if (typeof n0 === 'function') { W.newItem = function (s, r) { if (dr && r === 3 && Math.random() < 1 / 9) { const a = [...arguments]; a[1] = 4; X.up = (X.up || 0) + 1; return n0.apply(this, a); } return n0.apply(this, arguments); };
+      const yes = e => { const b = e.target && e.target.closest && e.target.closest('#pdBuyQ [data-yes]'); if (!b) return; const q = D.getElementById('pdBuyQ2'); if (q && /(장비|무기) 뽑기/.test(q.textContent)) { dr = 1; setTimeout(() => { dr = 0; }, 0); } }; for (const k of ['pointerdown', 'pointerup', 'touchend', 'click']) W.addEventListener(k, yes, true); } }
+})();
