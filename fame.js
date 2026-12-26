@@ -67,7 +67,7 @@
     if (my && mr.p > 0 && lastPush && !A.some(x => x.k === my) && (!c.full || mr[f] >= A[A.length - 1][f])) A.push({ k: my, n: mr.n, p: mr.p, l: mr.l, c: mr.c, f: mr.f, t: Date.now() });
     A.sort((a, b) => (b[f] - a[f]) || (a.t - b.t)); A = A.slice(0, CF.top); return { A, i: my ? A.findIndex(x => x.k === my) : -1, full: c.full }; };
   /* 왼쪽 위 순위 칸·프로필용: 전투력 순위. 전체 인원은 목록이 100명 미만일 때만 정확히 안다 → 그때만 "상위 몇 %" */
-  const setRank = () => { try { const M = merged('p'); if (!M) return; const ri = M.i >= 0 ? { rank: M.i + 1, pct: M.full ? 0 : Math.max(.1, (M.i + 1) / M.A.length * 100) } : (M.full ? { rank: 0, pct: 0, out: CF.top } : null); if (ri) { MV.rankInfo = ri; lset('pd_rkh', { ok: 1, at: Date.now(), ri }); } else lset('pd_rkh', { ok: 1, at: Date.now() }); } catch (e) {} };
+  const setRank = () => { try { const M = merged('p'); if (!M) return; const ri = M.i >= 0 ? { rank: M.i + 1, pct: (M.full || M.A.length < 30) ? 0 : Math.max(.1, (M.i + 1) / M.A.length * 100) /* 사람이 30명이 안 될 때는 "상위 몇 %"를 빼고 순위만(1명일 때 "1위 · 상위 100%"가 되는 것을 막는다) */ } : (M.full ? { rank: 0, pct: 0, out: CF.top } : null); if (ri) { MV.rankInfo = ri; lset('pd_rkh', { ok: 1, at: Date.now(), ri }); } else lset('pd_rkh', { ok: 1, at: Date.now() }); } catch (e) {} };
 
   /* 그리기 */
   { const st = D.createElement('style'); st._dk = 1; st._mp = 1; st.textContent =
