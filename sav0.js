@@ -27,3 +27,5 @@ window.pdSay = (t, ms) => { const D = document; let e = D.getElementById('pdSay'
   /* 다른 기록으로 갈아 끼우기: 넣은 다음 게임이 옛 기록을 덮어쓰지 못하게 막고 다시 켠다 */
   S.swap = p => { put(p); L.setItem(BK, JSON.stringify(p)); lock(); location.reload(); };
 })();
+/* 처음 켤 때: 필살기 영상(2.8MB)은 홈이 뜬 뒤에 받는다. 홈이 먼저 뜨게 하려고. 90초가 지나면 그냥 받는다 */
+(() => { try { const F = window.fetch; if (!F) return; const t0 = Date.now(), ok = () => document.body && document.body.classList.contains('idle-on'); let up = 0; const wait = () => new Promise(r => { const t = setInterval(() => { if (ok() && !up) up = Date.now(); if ((up && Date.now() - up > 4000) || Date.now() - t0 > 90000) { clearInterval(t); r(); } }, 300); }); window.fetch = function (u, o) { try { if (/(^|\/)ult\/[\w-]+\.mp4/.test(typeof u === 'string' ? u : (u && u.url) || '')) { const me = this, a = arguments; return wait().then(() => F.apply(window, a)); } } catch (e) {} return F.apply(window, arguments); }; } catch (e) {} })();
