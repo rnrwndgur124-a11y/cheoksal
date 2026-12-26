@@ -18227,7 +18227,7 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
       if (typeof scene !== 'undefined' && scene === 'play') { let d9 = dt; try { if (MV.SIMCLK !== 0 && MV._capT != null) { if (A._c != null) d9 = Math.min(dt, Math.max(0, MV._capT - A._c)); A._c = MV._capT; } } catch (x) {} A.t -= d9; } e.dmg = 0; e.spd = 0; e.sc = .0001; G._pk = 0; for (const o of G.en.slice()) if (o !== e) { const i = G.en.indexOf(o); if (i >= 0) G.en.splice(i, 1); try { o.g && SC.remove(o.g); } catch (x) {} }
       if (e.hp <= 0 || G.en.indexOf(e) < 0) { /* 16:20 회의(둘 같은 답) "마무리 일격": 쓰러뜨린 순간 0.35초 느리게 + 큰 폭발 + 크게 흔들린 뒤에 결과 창 */ if (MV.ARAUTO !== 0 && MV.ARFIN !== 0) { if (!A.finT) { A.finT = now + 420; try { hitstop(.3); shake(.75); const bx9 = (A.x0 != null ? A.x0 : e.x); MV.bigFx && MV.bigFx('fxm_hit', bx9, (A.size || 4) * .45, e.z, (A.size || 4) * 2.1, .45, {}); MV.bsfx && MV.bsfx('slam', 1); } catch (x) {} } if (now < A.finT) return; } end(1); return; } if (A.t <= 0) { end(A.timeWin ? 1 : 0); return; }
       /* 보스가 때린다: 17:03 회장님 "국이연만 컨트롤 가능" → 바닥에 빨간 경고가 먼저 뜨고(0.9초) 그 자리에 있으면 맞는다. ◀ ▶ 로 피할 수 있다 */ /* 12-22 18:46 회장님 "보스 때리는 모션 · 돌진도 하고 기믹 넣어라": 공격 세 가지 = 내려찍기(국이연 자리 좁게) · 휩쓸기(앞쪽 넓게) · 돌진(보스 앞에서 국이연 뒤까지 길게, 크게 물러나야 피함).
-         기믹: 체력 절반 아래 「분노」(붉어지고 공격 30% 빨라짐), 4분의 1 아래 한 번 「연속 내려찍기」 세 번 */ const r0 = Math.max(0, e.hp / A.hp0); if (!A.enr && r0 < .5) { A.enr = 1; A.iv = (A.iv || 2) * .7; A.hitT = Math.min(A.hitT, .9); try { MV.bsfx('roar', .9); } catch (x) {} try { shake(.35); toast('보스가 분노했어요! 공격이 빨라져요', 1800); } catch (x) {} } if (!A.rage2 && r0 < .25 && !(A.scr && MV.TWPAT !== 0)) { A.rage2 = 1; A.q = ['slam', 'slam', 'slam']; try { toast(MV.ARAUTO === 0 ? '연속 공격이 와요! 빨간 곳을 계속 피하세요' : '보스가 연속으로 내려찍어요!', 1800); } catch (x) {} }
+         기믹: 체력 절반 아래 「분노」(붉어지고 공격 30% 빨라짐), 4분의 1 아래 한 번 「연속 내려찍기」 세 번 */ const r0 = Math.max(0, e.hp / A.hp0); if (!A.enr && !A.phOwn /* 12-27 탑은 층마다 마당이 따로 있다(아래 twph) */ && r0 < .5) { A.enr = 1; A.iv = (A.iv || 2) * .7; A.hitT = Math.min(A.hitT, .9); try { MV.bsfx('roar', .9); } catch (x) {} try { shake(.35); toast('보스가 분노했어요! 공격이 빨라져요', 1800); } catch (x) {} } if (!A.rage2 && r0 < .25 && !(A.scr && MV.TWPAT !== 0)) { A.rage2 = 1; A.q = ['slam', 'slam', 'slam']; try { toast(MV.ARAUTO === 0 ? '연속 공격이 와요! 빨간 곳을 계속 피하세요' : '보스가 연속으로 내려찍어요!', 1800); } catch (x) {} }
       try { if (A.scr && MV.TWPAT !== 0 && MV.twTick) { MV.twTick(A, G, e, dt, SP); if (!AR) return; } } catch (x9) { console.log('twTick ' + x9); }
       A.hitT -= dt; if (A.hitT <= 0 && !A.warn && !A.act) { const bx = (A.x0 != null ? A.x0 : e.x); let k = A.q && A.q.length ? A.q.shift() : null, stp9 = null; /* 12-23 17:50 회장님 "보스마다 공격 다르게": 보스별 공격 순서표가 있으면(MV.twNext) 그 차례대로 */ if (!k && A.scr && MV.TWPAT !== 0 && MV.twNext) { try { stp9 = MV.twNext(A, G, e); } catch (x9) { stp9 = null; console.log('twNext ' + x9); } if (stp9) k = stp9.k; } if (!k) { const rr = Math.random(); k = (MV.ARHARD === 0) ? (rr < .27 ? 'charge' : rr < .57 ? 'wide' : 'slam') : (rr < .22 ? 'charge' : rr < .46 ? 'wide' : rr < .62 ? 'quake' : 'slam'); /* 12-23 11:15 회장님 "패턴이 개좆밥이고 · 국이연도 안 맞고": 새 공격 「땅 울림」(보스 둘레 넓게, 멀리 뛰어야 피함) · 내려찍기 2연타 · 보스 뒤에 서도 휩쓸기·돌진이 그쪽으로 옴(전에는 뒤가 안전지대) · 경고 짧게 · 한 방 세게 */ if (MV.ARHARD !== 0 && k === 'slam' && Math.random() < .4) A.q = ['slam']; try { const cl9 = (MV.ARCMP !== 0) ? ['cmpA', 'cmpM'].filter(q => MV.ptyOn && MV.ptyOn(q) && MV.cHP[q] > 0 && MV._cmpF && MV._cmpF[q] && MV._cmpF[q].x != null) : []; if (MV.ARAUTO === 0 && cl9.length && Math.random() < (MV.ARBOLT == null ? .35 : MV.ARBOLT)) { k = 'bolt'; A.bk = cl9[Math.floor(Math.random() * cl9.length)]; } } catch (x9) {} } A.hitT = (A.q && A.q.length) ? .25 : (A.iv || 2) * (MV.ARHARD === 0 ? 1 : (MV.ARIVK || .8)); const beh9 = MV.ARHARD !== 0 && G.x > bx + .2; let cx, w, t; if (k === 'charge') { const L = beh9 ? bx + .4 : G.x - 3.4, R = beh9 ? G.x + 3.4 : bx - .4; cx = (L + R) / 2; w = Math.max(2.6, R - L); t = MV.arWarnC || 1.45; } else if (k === 'bolt') { const two9 = A.enr && MV._cmpF.cmpA && MV._cmpF.cmpM && MV._cmpF.cmpA.x != null && MV._cmpF.cmpM.x != null; cx = two9 ? (MV._cmpF.cmpA.x + MV._cmpF.cmpM.x) / 2 : MV._cmpF[A.bk].x; w = two9 ? 5 : 2.4; t = 1.1; } else if (k === 'quake') { cx = bx + (A.ox || .9) * .5; w = MV.ARQW || 9.5; t = 1.5; } else if (k === 'wide') { cx = beh9 ? bx + 4.2 : bx - 4.2; w = 7; t = MV.arWarnW || 1.25; } else { cx = G.x; w = 2.6; t = (A.q && A.q.length >= 0 && A.rage2 && A.q.length < 3) ? .75 : (MV.arWarn || (MV.ARHARD === 0 ? .9 : .75)); } if (MV.ARAUTO !== 0) { /* 자동 싸움: 빨간 예고는 셋이 서 있는 곳 전체를 덮는다 */ let L9 = G.x; try { for (const q9 of ['cmpA', 'cmpM']) { const f9 = MV._cmpF && MV._cmpF[q9]; if (f9 && f9.x != null && MV.ptyOn && MV.ptyOn(q9) && MV.cHP[q9] > 0) L9 = Math.min(L9, f9.x); } } catch (x9) {} const R9 = Math.max(bx - .2, G.x + .8); L9 -= .9; cx = (L9 + R9) / 2; w = R9 - L9; t = Math.max(.7, Math.min(t, 1.1)); } A.warn = { cx, w, t, k, beh: beh9 }; if (stp9) { A.warn.s = stp9; if (stp9.w) A.warn.t = stp9.w; if (stp9.gap != null) A.hitT = stp9.gap; else if (A.hasteN > 0) { A.hasteN--; A.hitT *= .6; } try { MV.twWarn && MV.twWarn(A, stp9, G, e); } catch (x9) { console.log('twWarn ' + x9); } } A.warn.T = A.warn.t; /* 넓은 공격은 피할 시간을 더 준다(재 보니 0.9초로는 넓은 칸을 못 벗어남) */ try { MV.arWarnShow && MV.arWarnShow(cx, w, e.z, 1); } catch (x) {} }
       if (A.warn) { A.warn.t -= dt; try { MV.arWarnShow && MV.arWarnShow(A.warn.cx, A.warn.w, e.z, Math.max(.2, A.warn.t / (A.warn.T || .9))); } catch (x) {} if (A.warn.t <= 0) { const W9 = A.warn; A.warn = null; MV._arLastK = W9.k; MV._arLastT = performance.now(); const S9 = W9.s || null, TM9 = S9 && MV.twTg ? MV.twTg(A, S9, G, 0) : null; const PM9 = S9 ? S9.m * (MV.twMul ? MV.twMul(A, S9) : 1) : MV.ARAUTO !== 0 ? ({ slam: 1.3, wide: .9, charge: 1, quake: .8 }[W9.k] || 1) : 1; /* 자동 싸움의 보스 세기: (권장÷내 전투력)² × 보스마다 다른 한 방 크기(느린 보스는 한 방이 크고 빠른 보스는 작다). 토벌 난이도 배수(이지 0.8·하드 2.2)는 피할 수 있을 때 쓰던 값이라 여기서는 안 쓴다(난이도는 권장 전투력으로 갈린다) */ const HK9 = Math.max(.3, Math.min(3, Math.pow(MV._arRC || 1, 2))) * ((A.hf || .025) / .025); try { MV.bsfx(W9.k === 'charge' ? 'charge' : W9.k === 'wide' ? 'sweep' : 'slam', W9.k === 'charge' ? .7 : .85); } catch (x) {} try { /* 12-23 10:35 회장님 "궁수 마법사는 피도 안 달고": 빨간 곳에 서 있는 동료도 맞는다. 동료는 못 피하므로 한 방에 체력의 10%×보스 세기(최대 35%) */ if (MV.ARCMP !== 0) { /* 16:20 회의: 못 피하는 대신 한 방은 작게(국이연 최대 체력의 3% × 방어력, 동료 2.6%). 내려찍기 1.3 · 휩쓸기 0.9 · 돌진 1.0 · 땅 울림 0.8배, 분노하면 1.25배. 권장 = 전투력이면 40초쯤에 국이연 체력이 30~50% 남게 */ const cd9 = MV.ARAUTO !== 0 ? Math.max(S9 ? .001 : .012, Math.min(.2, (MV.ARCPCT || .026 /* 회의 값(동료 2.4~4.2%)의 아래쪽 */) * PM9 * HK9 * (A.enr ? 1.25 : 1))) : Math.max(.06, Math.min(.35, (MV.ARCDMG || .16) * (A.hk || 1))); for (const q of ['cmpA', 'cmpM']) { const f9 = MV._cmpF && MV._cmpF[q]; if (!(MV.ptyOn && MV.ptyOn(q)) || !f9 || f9.x == null || !(MV.cHP[q] > 0)) continue; if (TM9 && !(TM9[q] > 0)) continue; if (MV.ARAUTO !== 0 || Math.abs(f9.x - W9.cx) < W9.w / 2 + .3) { MV.cHP[q] = Math.max(0, MV.cHP[q] - cd9 * (TM9 ? TM9[q] : 1)); A.chit = (A.chit || 0) + 1; if (MV.cHP[q] <= 0) { try { sfx('hurt'); } catch (x8) {} } } } } } catch (x9) {} if (W9.k === 'bolt') W9.k = 'wide'; if (W9.k === 'quake') { W9.k = 'slam'; try { shake(.5); MV.dirt && MV.dirt(W9.cx - 3, e.z, 10, 1.3); MV.dirt && MV.dirt(W9.cx + 3, e.z, 10, 1.3); } catch (x8) {} } A.act = { k: W9.k || 'slam', t: 0, T: W9.k === 'charge' ? .95 : W9.k === 'wide' ? .45 : .38, bx: (A.x0 != null ? A.x0 : e.x), tx: W9.beh ? W9.cx + W9.w / 2 - .6 : W9.cx - W9.w / 2 + .6 }; try { MV.arWarnShow && MV.arWarnShow(0, 0, 0, 0); } catch (x) {} A.flash = .25; try { shake(W9.k === 'slam' ? .3 : .22); } catch (x) {} try { if (S9 && MV.twAfter) MV.twAfter(A, S9, G, e, TM9); } catch (x9) { console.log('twAfter ' + x9); } if (!MV._down && !(TM9 && !(TM9.h > 0)) && (MV.ARAUTO !== 0 || Math.abs(G.x - W9.cx) < W9.w / 2 + .3)) { const mx = (G.S && G.S.maxHp) || 100, arm = (G.S && G.S.arm) || 0, d0 = mx * (A.hf || .03) * 1.8 * (MV.arDmgK || (MV.ARHARD === 0 ? 1.6 : 2.0) /* 12-22 18:59 회장님 "딜 쌔게 해 보스들" */) * (A.hk || 1) * (100 / (100 + arm * .5)), d = MV.ARAUTO !== 0 ? Math.max(mx * (S9 ? .0005 : .008), mx * (MV.ARHPCT || .03) * PM9 * (TM9 ? TM9.h : 1) * HK9 * (A.enr ? 1.25 : 1) * (.6 + .4 * (100 / (100 + arm * .5))) /* 16:35 재 보니 방어력 612인 계정은 예전 식(100÷(100+방어력×0.5))으로 피해가 4분의 1이 돼서 거의 안 닳음 → 방어력은 피해를 최대 40%까지만 줄인다 */) : Math.max(d0, mx * (MV.arMinHit == null ? (MV.ARHARD === 0 ? .06 : .09) : MV.arMinHit)); /* 탑·토벌 보스 한 방은 내가 아무리 세도 최대 체력의 6%는 들어온다 */ G.hp -= d; MV._heroHit = .3; try { sfx('hurt'); } catch (x) {} if (G.hp <= 1) { G.hp = 1; /* 12-23 17:30 회장님 "국이연 죽고 끝나는 게 아니라 궁수 법사 다 죽어야 끝나는 거": 동료가 한 명이라도 서 있으면 국이연은 20초 누웠다 일어나고 싸움은 이어진다. 예전(국이연이 쓰러지면 끝): MV.ALLDIE = 0 */ if (MV.ALLDIE !== 0 && MV.heroDown && ['cmpA', 'cmpM'].some(q => MV.ptyOn && MV.ptyOn(q) && MV.cHP[q] > 0)) MV.heroDown(); else { A.dead = 1; end(A.timeWin ? 1 : 0); return; } } } else if (!MV._down && !TM9) { A.dodge = (A.dodge || 0) + 1; try { MV.idleFx && MV.idleFx.float && MV.idleFx.float('피함!'); } catch (x) {} } } }
@@ -18268,7 +18268,7 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
   const arHp = (rec, cp, sec, old) => { try { /* 12-23 14:25 바위와 같은 까닭·같은 처방(챗지피티·제미나이 둘 다 "탑·토벌도 고정 체력으로 통일"): 보스 체력을 내 화력에 맞춰 늘리던 것(세질수록 보스도 단단해짐)을 층·난이도별 고정값으로. 값은 오늘 아침 맞춘 이어 달리기 계정과 같게(탑 = 권장×7.36, 토벌 = 권장×4.9). 예전 방식: MV.ARFIX = 0 */ if (MV.ARFIX === 1 /* 14:35 기본은 끔(아침 방식 유지) */ && MV.ARHP3 !== 0) return Math.max(100, Math.round(rec * (MV.ARF || .225 /* 14:35 .2726(아침 값 그대로)로 재니 권장 근처 46층이 44.7초(동료를 30%로 낮춘 뒤라 느려짐) → 36초쯤 되게 .225. 탑 = 권장×6.1, 토벌 = 권장×4.05 */) * sec)); if (MV.ARHP3 === 0 || !MV.partyPow) return old; const pw = MV.partyPow(); if (!(pw > 0)) return old; { let v9 = pw * (MV.ROCKC || .15) / .87 * (rec / Math.max(1, cp)) * sec; /* 12-23 14:40 바위와 같은 까닭: 셈한 화력(평타 기준)보다 실제로 훨씬 세게 치는 계정(회장님 계정은 1.5배)은 탑·토벌도 권장보다 높은 곳을 녹인다 → 도전에서 잰 실제 피해 곡선이 있으면 그걸로 셈한 값과 견줘 큰 쪽을 쓴다(약한 계정은 아침 값 그대로). 끄기 MV.ARFIT = 0 */ try { if (MV.ARFIT === 1 /* 14:55 기본 끔: 미달 벌점(MV.recPen)으로 대신한다 */ && MV.rockLearned && MV.rockLearned() && MV.partyCp) { const pc = MV.partyCp(); if (pc > 0) v9 = Math.max(v9, (rec / Math.max(1, cp)) * pc * MV.rockGAt(sec * .93)); } } catch (x) {} /* 14:55 전투력 미달 벌점: 국이연 전투력이 권장보다 낮으면 보스 체력 ÷ (전투력÷권장)³ */ try { if (MV.recPen) v9 /= MV.recPen(cp, rec, MV.ARPOW || 2); } catch (x) {} return Math.max(100, Math.round(v9)); } } catch (e) { return old; } };
   MV.towerGo = (n) => { const rec = twRec(n), cp = CP(); const ok = MV.arenaGo({ tower: 1, img: 'tb_' + n, title: '한계의 탑 ' + n + '층 · ' + TWN[n - 1], intro: n + '층 보스가 나타났어요! 60초 안에 쓰러뜨리세요', hp: arHp(rec, cp, MV.TWSEC || 27, Math.round(rec * (MV.TWHP || 6.5))), iv: 2, hf: .025, hk: Math.min(3, Math.pow(rec / Math.max(1, cp), 2)), size: 4.2 + Math.min(1.8, n * .036), t: 60,
       onEnd: (w) => { if (w) { const T = TW(), first = T.f < n; if (first) { T.f = n; const r = twRew(n); SV.gem = (SV.gem || 0) + r.gem; SV.gold = (SV.gold || 0) + r.gold; try { save(); } catch (e) {} try { sfx('chest'); } catch (e) {}
-            win('pdArW', '<h3>' + n + '층 정복!</h3><p>' + TWN[n - 1] + '을(를) 쓰러뜨렸어요</p><div class="rw"><span>곡옥 <b>+' + r.gem + '</b></span><span>엽전 <b>+' + fmt(r.gold) + '</b></span></div>' + (n < 50 ? '<div class="pdbtn" data-nx="1">' + (n + 1) + '층 도전</div> ' : '') + '<div class="pdbtn" data-cl="1" style="background:linear-gradient(#7a8494,#4a5262);color:#fff">사냥터로</div>', (e, W) => { if (e.target.closest('[data-nx]')) { W.remove(); setTimeout(() => MV.towerGo(n + 1), 300); } }); } }
+            win('pdArW', '<h3>' + n + '층 정복!</h3><p>' + TWN[n - 1] + ((c9 => (c9 >= 0xAC00 && c9 <= 0xD7A3 && (c9 - 0xAC00) % 28) ? '을' : '를')(String(TWN[n - 1]).charCodeAt(String(TWN[n - 1]).length - 1))) + ' 쓰러뜨렸어요</p><div class="rw"><span>곡옥 <b>+' + r.gem + '</b></span><span>엽전 <b>+' + fmt(r.gold) + '</b></span></div>' + (n < 50 ? '<div class="pdbtn" data-nx="1">' + (n + 1) + '층 도전</div> ' : '') + '<div class="pdbtn" data-cl="1" style="background:linear-gradient(#7a8494,#4a5262);color:#fff">사냥터로</div>', (e, W) => { if (e.target.closest('[data-nx]')) { W.remove(); setTimeout(() => MV.towerGo(n + 1), 300); } }); } }
         else { try { toast(n + '층 실패 · 더 강해져서 다시 도전해요', 2400); sfx('hurt'); } catch (e) {} } } }); if (!ok) { try { toast('지금은 도전할 수 없어요 · 두령전이나 다른 도전이 끝난 뒤 해 주세요', 2400); } catch (e) {} } };
   /* ── 보스 토벌 ── */
   const RMAX = () => MV.rdMax || 3;
@@ -18288,7 +18288,7 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
       onEnd: (w, dealt) => { const R = RD(); R.n++; const k = w ? 10 : Math.min(9, Math.floor(dealt / step)); R.best = R.best || {}; const bk = i + '_' + df; R.best[bk] = Math.max(R.best[bk] || 0, k);
         if (!w) { try { save(); toast('토벌 실패 · 보스를 쓰러뜨리지 못해 보상이 없어요 (' + k + '칸 · 오늘 횟수는 쓰였어요)', 3000); sfx('hurt'); } catch (e) {} return; }
         const gem = (MV.RDGEM || 15) * D[1] /* 12-23 11:11 토벌 곡옥 100/200/400 → 15/30/60(하루 최대 180) */, gold = Math.round(rec * 14 * D[1]); SV.gem = (SV.gem || 0) + gem; SV.gold = (SV.gold || 0) + gold; try { save(); sfx('chest'); } catch (e) {}
-        win('pdArW', '<h3>토벌 성공! (' + D[0] + ')</h3><p>' + b.n + '을(를) 쓰러뜨렸어요</p><div class="rw"><span>곡옥 <b>+' + gem + '</b></span><span>엽전 <b>+' + fmt(gold) + '</b></span></div><div class="pdbtn" data-cl="1">확인</div>'); } }); if (!ok) { try { toast('지금은 토벌할 수 없어요 · 두령전이나 다른 도전이 끝난 뒤 해 주세요', 2400); } catch (e) {} } };
+        win('pdArW', '<h3>토벌 성공! (' + D[0] + ')</h3><p>' + b.n + ((c9 => (c9 >= 0xAC00 && c9 <= 0xD7A3 && (c9 - 0xAC00) % 28) ? '을' : '를')(String(b.n).charCodeAt(String(b.n).length - 1))) + ' 쓰러뜨렸어요</p><div class="rw"><span>곡옥 <b>+' + gem + '</b></span><span>엽전 <b>+' + fmt(gold) + '</b></span></div><div class="pdbtn" data-cl="1">확인</div>'); } }); if (!ok) { try { toast('지금은 토벌할 수 없어요 · 두령전이나 다른 도전이 끝난 뒤 해 주세요', 2400); } catch (e) {} } };
 } catch (e) { console.log('arena', e); } })();
 
 /* ═════════ 2026-12-22 16:20 행동 기록(3자 합의 「데이터 기록」): 중요한 행동 10가지를 저장(SV.ev)에 센다. 저장과 함께 클라우드에도 올라간다. 나중에 서버(파이어베이스)를 붙이면 그대로 보낸다 ═════════ */
@@ -21989,6 +21989,172 @@ img.gi.ki{border-radius:16%;object-fit:contain}img.gi.kult{box-shadow:0 0 0 2px 
 <script>
 /* 12-27 결제 단추를 빠르게 두 번 누르면 결제 요청이 두 번 나갔다(시험 pay7) → 요청을 보낸 뒤 2.5초 동안은 다시 보내지 않는다 */
 (function () { try { if (!MV.payBuy || MV.payBuy._once) return; const f0 = MV.payBuy; let last = 0; const f = function (key) { try { if (MV.payOn && MV.payOn()) { const now = Date.now(); if (now - last < 2500) return; last = now; } } catch (e) {} return f0.apply(this, arguments); }; f._once = 1; MV.payBuy = f; } catch (e) {} })();
+</script>
+<!--TWPH--><script>
+/* 12-27 회장님 "50층이 왜 다 비슷하게 흘러가 · 단계 올라갈수록 어렵게 만들고 · 공격도 싹 다 다르게 개성 있게":
+   전에는 50층이 모두 "체력 절반에서 분노(안내 글도 같음) → 끝"으로 똑같이 흘렀다. 이제 층 구간마다 흐름(마당 수)이 다르고, 보스마다 마당이 바뀔 때 뜨는 말과 새 기술이 다르다.
+   1~10층 두 마당 · 11~20층 세 마당 · 21~30층 세 마당 + 중간에 큰 기술 한 번 · 31~40층 세 마당 + 큰 기술(더 길게) · 41~49층 네 마당 · 50층 네 마당 + 마지막 기술.
+   마당마다 초당 피해(k)와 공격 간격(iv)이 정해져 있고, 보스 체력(걸리는 시간 sec)도 구간이 올라갈수록 늘어난다. 체력 막대에 마당이 바뀌는 자리가 흰 금으로 보인다. 끄기: MV.TWPH = 0 */
+(function () { try {
+  const S = MV.TWS; if (!S || !MV.twNext || !MV.twEst || !MV.twTick || !MV.arenaGo || !MV.towerGo || MV.TWPH === 0) return;
+  const T = (k, m, o) => Object.assign({ k, m }, o || {});
+  const sl = (m, o) => T('slam', m, o), wd = (m, o) => T('wide', m, o), ch = (m, o) => T('charge', m, o), qk = (m, o) => T('quake', m, o);
+  const sg = (nm, k, m, o) => T(k, m, Object.assign({ nm, sig: 1 }, o || {}));
+  const roar = (nm, n) => T('wide', 0, { nm, haste: n || 2, w: .7 }), guard = (nm, s) => T('quake', 0, { nm, guard: s || 2, w: .7 });
+  const TIER = n => n >= 50 ? 6 : n > 40 ? 5 : n > 30 ? 4 : n > 20 ? 3 : n > 10 ? 2 : 1;
+  const CF = MV.TWPHCF = Object.assign({
+    at: { 1: [.5], 2: [.45, .22], 3: [.46, .23], 4: [.48, .24], 5: [.5, .34, .17], 6: [.52, .35, .18] } /* 들어가자마자 스킬·필살기로 체력 40%쯤이 3초 만에 빠지므로(재 본 값) 자리를 아래쪽에 둬야 마당마다 시간이 비슷하다 */,
+    /* 마당마다 세지는 모양. 층 전체로 받는 피해는 예전(절반에서 분노 한 번)과 같게 맞추고(g 배), 그 안에서 앞은 순하게 뒤는 세게 나눈다 */
+    shape: { 1: [1, 1.45], 2: [1, 1.3, 1.7], 3: [.95, 1.3, 1.8], 4: [.9, 1.3, 1.9], 5: [.9, 1.15, 1.45, 1.95], 6: [.9, 1.15, 1.45, 2] },
+    g: { 1: .88, 2: .94, 3: 1, 4: 1, 5: 1.03, 6: 1.05 } /* 층 전체 피해: 예전 값의 몇 배인가. 아래층은 조금 순하게, 위층은 조금 세게 */,
+    iv: { 1: [1, .7], 2: [1, .85, .7], 3: [1, .85, .68], 4: [1, .82, .66], 5: [1, .88, .76, .64], 6: [1, .88, .76, .62] },
+    sec: { 1: 26.5, 2: 26, 3: 26, 4: 26, 5: 25.5, 6: 25.5 } /* 새 기술의 은신·묶기 때문에 1~2.5초 길어진 만큼 보스 체력을 조금 줄인다(재 본 값) */, once: { 3: .34, 4: .36, 6: .08 }, hfMax: 1, burst: .38, bt: .08,
+    fk: { 7: .8, 21: .93, 37: .92, 39: .88, 46: .88 } /* 50층을 두 번씩 재서 같은 구간 평균보다 유난히 아픈 층만 낮춘다 */ }, MV.TWPHCF || {});
+  /* 층마다: p = 뒤 마당들 [뜨는 말, 순서표(b = 첫 마당 순서표)], once = 중간에 한 번 쓰는 큰 기술 */
+  const D = {
+    1: { p: [['붉은 도깨비가 방망이를 고쳐 쥐었다!', b => [b[2], b[0], b[2], b[1]]]] },
+    2: { p: [['아홉 꼬리가 모두 곤두섰다!', b => [b[1], b[0], b[1], b[2]]]] },
+    3: { p: [['장산범이 낮게 웅크렸다 · 덮칠 기세다!', b => [b[2], b[1], b[0], b[1]]]] },
+    4: { p: [['이마의 부적이 떨어졌다!', b => [b[1], b[0], b[0]]]] },
+    5: { p: [['물이 발목까지 차올랐다!', b => [b[1], b[0], b[2], b[0]]]] },
+    6: { p: [['칼에 불길이 옮겨붙었다!', b => [b[2], b[0], b[2], b[1]]]] },
+    7: { p: [['그림자가 천장까지 자랐다!', b => [b[2], b[0], b[1]]]] },
+    8: { p: [['두억시니가 날뛰기 시작했다!', b => [b[2], b[0], b[1], b[2]]]] },
+    9: { p: [['손각시의 원한이 사무쳤다!', b => [b[2], b[0], b[2], b[1]]]] },
+    10: { p: [['어둑시니가 빛을 모두 삼켰다!', b => [sg('칠흑의 장막', 'wide', 1.1, { dim: 1, st: 'curse' }), b[2], b[0], b[1]]]] },
+
+    11: { p: [['독주머니가 터졌다!', b => [sg('독침 난사', 'slam', .3, { n: 4, tg: 'rand', gapN: .18, st: 'psn' }), b[1], b[2]]],
+      ['온몸에서 독이 끓어오른다!', b => [sg('맹독 폭발', 'quake', 1.3, { w: 1.4, st: 'psn', stN: 2, dim: 1 }), b[0], sg('독침 난사', 'slam', .3, { n: 5, tg: 'rand', gapN: .15 })]]] },
+    12: { p: [['부러진 창을 버리고 대검을 뽑았다!', b => [sg('대검 가로베기', 'wide', 1.3), b[2], b[3]]],
+      ['해골 군단이 함성을 지른다!', b => [roar('해골 군단의 함성'), sg('백골 군진', 'quake', .4, { n: 4, tg: 'rand', gapN: .2 }), b[3], sg('대검 가로베기', 'wide', 1.3)]]] },
+    13: { p: [['이번엔 궁수를 흉내 낸다!', b => [sg('흉내 내기 · 화살비', 'slam', .3, { n: 5, tg: 'rand', gapN: .16, fx: 'fxm_rain' }), b[0], b[2]]],
+      ['셋을 한꺼번에 흉내 낸다!', b => [sg('흉내 내기 · 삼인조', 'slam', .8, { n: 3, tg: 'seq', gapN: .3 }), b[2], sg('흉내 내기 · 화살비', 'slam', .3, { n: 5, tg: 'rand', gapN: .16, fx: 'fxm_rain' })]]] },
+    14: { p: [['두꺼비가 몸을 잔뜩 부풀렸다!', b => [sg('독 방울 뱉기', 'quake', .35, { n: 4, tg: 'rand', gapN: .22 }), b[1], b[0]]],
+      ['늪 전체가 울린다!', b => [sg('천 근 깔아뭉개기', 'slam', 1.5, { w: 1.4 }), b[2], sg('독 방울 뱉기', 'quake', .35, { n: 4, tg: 'rand', gapN: .22 })]]] },
+    15: { p: [['뿔에 불이 붙었다!', b => [sg('불꽃 뿔 돌진', 'charge', 1.3, { st: 'burn' }), b[0], b[2]]],
+      ['해치의 눈이 죄를 꿰뚫어 본다!', b => [sg('업화 심판', 'quake', 1.4, { w: 1.4, st: ['burn', 'curse'], dim: 1 }), sg('불꽃 뿔 돌진', 'charge', 1.3, { st: 'burn' }), b[2]]]] },
+    16: { p: [['천장에서 새끼 거미가 쏟아진다!', b => [sg('새끼 거미 떼', 'slam', .25, { n: 6, tg: 'rand', gapN: .14, st: 'psn' }), b[0], b[1]]],
+      ['거미줄이 방을 덮었다!', b => [sg('고치 감기', 'wide', .7, { st: 'bind', drain: .006 }), sg('새끼 거미 떼', 'slam', .25, { n: 6, tg: 'rand', gapN: .14 }), b[0]]]] },
+    17: { p: [['목이 두 배로 늘어났다!', b => [sg('목 내리꽂기', 'slam', 1.6, { tg: 'rear' }), b[0], b[2]]],
+      ['머리카락이 바닥을 뒤덮는다!', b => [sg('머리카락 늪', 'quake', .5, { n: 3, tg: 'back', gapN: .35, st: 'bind' }), sg('목 내리꽂기', 'slam', 1.6, { tg: 'rear' }), b[2]]]] },
+    18: { p: [['입김이 서릿발로 변했다!', b => [sg('서릿발', 'wide', .5, { n: 3, gapN: .3, st: 'frz' }), b[1], b[2]]],
+      ['방이 통째로 얼어붙는다!', b => [sg('절대 영도', 'quake', 1.5, { w: 1.5, st: 'frz', dim: 1 }), b[1], sg('서릿발', 'wide', .5, { n: 3, gapN: .3, st: 'frz' })]]] },
+    19: { p: [['방망이에 번개가 감긴다!', b => [sg('번개 방망이', 'slam', .9, { st: 'stun' }), b[0], b[2]]],
+      ['하늘이 갈라진다!', b => [sg('뇌우', 'quake', .35, { n: 6, tg: 'rand', gapN: .15 }), sg('번개 방망이', 'slam', .9, { st: 'stun' }), b[2]]]] },
+    20: { p: [['멧돼지왕이 앞발로 땅을 긁는다!', b => [sg('뿔 받아 올리기', 'slam', 1.7, { tg: 'rand' }), b[1], b[2], b[3]]],
+      ['눈이 뒤집혔다 · 멈추지 않는다!', b => [roar('멧돼지왕의 포효', 3), sg('오연 돌진', 'charge', .7, { n: 5, gapN: .32 }), sg('뿔 받아 올리기', 'slam', 1.7, { tg: 'rand' }), b[3]]]] },
+
+    21: { p: [['바위 껍질이 갈라지기 시작했다!', b => [sg('낙석 사태', 'quake', .4, { n: 6, tg: 'rand', gapN: .2 }), b[0], b[2]]],
+      ['핵이 드러났다 · 마구 휘두른다!', b => [sg('대지 가르기', 'charge', 1.8, { w: 1.5 }), b[1], sl(1.4)]]], once: sg('산 무너뜨리기', 'quake', 2.2, { w: 1.7, dim: 1 }) },
+    22: { p: [['대숲이 미친 듯 흔들린다!', b => [sg('댓잎 칼바람', 'wide', .3, { n: 5, tg: 'rand', gapN: .16 }), b[0], b[2]]],
+      ['죽순이 땅을 뚫고 솟구친다!', b => [sg('천 개의 죽창', 'quake', .3, { n: 7, gapN: .15, st: 'bld' }), b[1], sg('댓잎 칼바람', 'wide', .3, { n: 5, tg: 'rand', gapN: .16 })]]], once: sg('대나무 감옥', 'wide', 1.2, { w: 1.4, st: 'bind', dim: 1 }) },
+    23: { p: [['저승 말이 불을 뿜는다!', b => [sg('저승 말발굽', 'quake', .5, { n: 3, gapN: .3 }), b[0], b[2]]],
+      ['기병대의 환영이 늘어섰다!', b => [sg('망령 기병대 돌격', 'charge', .7, { n: 4, tg: 'seq', gapN: .3, st: 'curse' }), sg('저승 말발굽', 'quake', .5, { n: 3, gapN: .3 }), b[2]]]], once: sg('저승 창 던지기', 'slam', 2.1, { tg: 'rear', w: 1.2 }) },
+    24: { p: [['박쥐 떼로 흩어졌다!', b => [sg('박쥐 떼 습격', 'slam', .22, { n: 7, tg: 'rand', gapN: .12, drain: .002, vanish: .6 }), b[0], b[2]]],
+      ['피 냄새에 취했다!', b => [sg('목덜미 물기', 'slam', 1.6, { tg: 'rand', drain: .01 }), b[2], sg('박쥐 떼 습격', 'slam', .22, { n: 7, tg: 'rand', gapN: .12, drain: .002, vanish: .6 })]]], once: sg('핏빛 소용돌이', 'wide', 1.6, { w: 1.4, drain: .008, dim: 1 }) },
+    25: { p: [['땅이 물렁하게 꺼진다!', b => [sg('모래 구덩이', 'quake', .8, { tg: 'back', st: 'bind' }), b[1], b[2]]],
+      ['굴이 셋으로 늘었다!', b => [sg('세 굴 습격', 'quake', .9, { n: 3, tg: 'seq', gapN: .45, vanish: .6, w: 1 }), sg('모래 구덩이', 'quake', .8, { tg: 'back', st: 'bind' }), b[2]]]], once: sg('통째로 삼키기', 'slam', 2.2, { tg: 'hero', w: 1.3 }) },
+    26: { p: [['탈이 두 개로 늘었다!', b => [b[0], b[1], b[2], sg('쌍탈 춤', 'wide', .5, { n: 2, gapN: .35 })]],
+      ['탈이 세 개 · 무엇이 나올지 모른다!', b => [sg('삼탈 난장', 'quake', .45, { n: 3, gapN: .3 }), sl(1.2), ch(1.1), sg('쌍탈 춤', 'wide', .5, { n: 2, gapN: .35 })]]], once: sg('탈 폭죽', 'quake', 1.9, { w: 1.5, dim: 1 }) },
+    27: { p: [['깃이 모두 뼈칼로 변했다!', b => [sg('뼈 깃 폭우', 'slam', .3, { n: 6, tg: 'rand', gapN: .14, st: 'bld' }), b[0], b[1]]],
+      ['하늘 높이 솟구쳤다!', b => [sg('삼연 급강하', 'slam', 1, { n: 3, tg: 'seq', gapN: .4, vanish: .7, w: 1 }), b[0], sg('뼈 깃 폭우', 'slam', .3, { n: 6, tg: 'rand', gapN: .14, st: 'bld' }), b[2]]]], once: sg('날개 폭풍', 'wide', 1.8, { w: 1.4 }) },
+    28: { p: [['분화구가 끓어오른다!', b => [sg('용암 줄기', 'charge', 1.3, { st: 'burn' }), b[1], b[0]]],
+      ['화산이 터진다!', b => [sg('화산탄 비', 'quake', .35, { n: 7, tg: 'rand', gapN: .15, st: 'burn' }), sg('용암 줄기', 'charge', 1.3, { st: 'burn' }), b[2]]]], once: sg('대분화', 'quake', 2.3, { w: 1.7, st: 'burn', stN: 2, dim: 1 }) },
+    29: { p: [['그림자가 둘로 갈라졌다!', b => [sg('쌍영 베기', 'slam', .9, { n: 2, tg: 'seq', gapN: .25, vanish: .5 }), b[1], b[2]]],
+      ['그림자가 방을 가득 채웠다!', b => [sg('그림자 난무', 'wide', .3, { n: 7, tg: 'rand', gapN: .13 }), b[1], sg('쌍영 베기', 'slam', .9, { n: 2, tg: 'seq', gapN: .25, vanish: .5 })]]], once: sg('급소 찌르기', 'charge', 2.4, { tg: 'rear', vanish: .8, w: 1 }) },
+    30: { p: [['황금 방패를 치켜들었다!', b => [guard('황금 방패', 2), sg('방패 치기', 'slam', 1.4, { tg: 'top', st: 'stun' }), b[2]]],
+      ['갑옷을 벗어 던졌다 · 훨씬 빠르다!', b => [roar('장수의 기합', 3), sg('황금 난무', 'wide', .5, { n: 4, gapN: .22 }), b[2], sl(1.3)]]], once: sg('천금 일섬', 'wide', 2.4, { w: 1.5, dim: 1 }) },
+
+    31: { p: [['가락이 빨라진다!', b => [sg('휘모리 가락', 'wide', .35, { n: 5, gapN: .28 }), b[0], b[1]]],
+      ['줄이 끊어졌다 · 불협화음!', b => [sg('끊어진 줄', 'slam', 1.5, { tg: 'top', st: 'seal' }), sg('천왕의 진노', 'quake', 1.5, { w: 1.4 }), sg('휘모리 가락', 'wide', .35, { n: 5, gapN: .28 })]]], once: sg('진혼 대곡', 'quake', 2.2, { w: 1.6, st: 'seal', dim: 1 }) },
+    32: { p: [['깃이 활활 타오른다!', b => [sg('불 깃 폭풍', 'wide', .3, { n: 6, tg: 'rand', gapN: .15, st: 'burn' }), b[0], b[2]]],
+      ['몸이 통째로 불덩이가 됐다!', b => [sg('화염 급강하', 'slam', 1.7, { st: 'burn', vanish: .7, w: 1 }), sg('불 깃 폭풍', 'wide', .3, { n: 6, tg: 'rand', gapN: .15, st: 'burn' }), b[2]]]], once: sg('불바다', 'quake', 2, { w: 1.6, st: 'burn', stN: 2, dim: 1 }) },
+    33: { p: [['증기가 뿜어져 나온다!', b => [sg('증기 분사', 'wide', 1.1, { st: 'burn' }), b[1], b[2]]],
+      ['철갑이 벌겋게 달아올랐다!', b => [sg('폭주 연타', 'slam', .35, { n: 6, tg: 'rand', gapN: .18 }), sg('쇠망치 내려치기', 'slam', 1.6), b[2]]]], once: sg('철인 낙하', 'quake', 2, { w: 1.3 }) },
+    34: { p: [['무덤이 줄줄이 열린다!', b => [sg('해골 손아귀', 'quake', .5, { n: 3, gapN: .3, st: 'bind' }), b[1], b[2]]],
+      ['귀왕이 왕관을 고쳐 썼다!', b => [sg('귀왕의 칙령', 'wide', 1.4, { st: 'curse', dim: 1 }), sl(1.1, { drain: .008 }), sg('해골 손아귀', 'quake', .5, { n: 3, gapN: .3, st: 'bind' })]]] },
+    35: { p: [['북이 여덟 개로 늘었다!', b => [sg('팔방 번개', 'slam', .4, { n: 8, tg: 'rand', gapN: .12 }), b[0], b[1]]],
+      ['뇌신이 구름을 탔다!', b => [sg('천벌 낙뢰', 'slam', 1.4, { tg: 'chain', st: 'stun', w: 1.2 }), b[0], sg('팔방 번개', 'slam', .4, { n: 8, tg: 'rand', gapN: .12 })]]], once: sg('뇌전 폭풍', 'quake', 2, { w: 1.6, st: 'stun', dim: 1 }) },
+    36: { p: [['늪이 무릎까지 차올랐다!', b => [sg('늪의 손', 'quake', .7, { st: 'bind' }), b[0], b[2]]],
+      ['여왕이 독꽃을 피운다!', b => [sg('독꽃 만개', 'quake', 1.4, { w: 1.5, st: 'psn', stN: 3, dim: 1 }), sg('늪의 손', 'quake', .7, { st: 'bind' }), b[2]]]], once: sg('늪 삼키기', 'slam', 2, { tg: 'hero', drain: .01, w: 1.3 }) },
+    37: { p: [['달을 반쯤 삼켰다!', b => [sg('검은 이빨', 'slam', 1.6, { tg: 'rand', st: 'bld' }), b[0], b[1]]],
+      ['해와 달을 모두 삼켰다!', b => [roar('천구의 울음', 3), sg('개기식', 'quake', 2, { w: 1.6, st: 'curse', dim: 1 }), sg('검은 이빨', 'slam', 1.6, { tg: 'rand', st: 'bld' }), b[0]]]], once: sg('하늘 물어뜯기', 'charge', 2.3, { w: 1.6 }) },
+    38: { p: [['눈발이 굵어진다!', b => [guard('얼음 거울', 2), sg('고드름 창', 'slam', .5, { n: 4, tg: 'seq', gapN: .25, st: 'frz' }), b[2]]],
+      ['여왕이 숨을 깊이 들이쉰다!', b => [sg('빙결의 입맞춤', 'slam', 1.9, { tg: 'rand', st: 'frz', w: 1.2 }), sg('눈사태', 'quake', 1.4, { w: 1.5, st: 'bind' }), sg('고드름 창', 'slam', .5, { n: 4, tg: 'seq', gapN: .25, st: 'frz' })]]], once: sg('만년설', 'quake', 2.2, { w: 1.6, st: 'frz', dim: 1 }) },
+    39: { p: [['늑대 떼가 울음으로 답한다!', b => [sg('늑대 떼 물어뜯기', 'slam', .3, { n: 4, tg: 'rand', gapN: .15 }), b[0], b[2]]],
+      ['보름달이 떴다 · 미쳐 날뛴다!', b => [roar('보름달의 울부짖음', 3), sg('달빛 질주', 'charge', 1, { n: 2, gapN: .3 }), sg('늑대 떼 물어뜯기', 'slam', .3, { n: 4, tg: 'rand', gapN: .15 }), b[2]]]], once: sg('목 물어 흔들기', 'slam', 2, { tg: 'rand', st: 'bld', w: 1.2 }) },
+    40: { p: [['문이 반쯤 열렸다!', b => [sg('저승 손아귀', 'quake', .5, { n: 4, tg: 'rand', gapN: .2, st: 'curse' }), b[0], b[1]]],
+      ['지옥문이 활짝 열렸다!', b => [sg('지옥 화염 방출', 'wide', 1.8, { w: 1.5, st: 'burn', stN: 2, dim: 1 }), sl(1.5), sg('저승 손아귀', 'quake', .5, { n: 4, tg: 'rand', gapN: .2, st: 'curse' })]]], once: sg('문지기의 철퇴', 'slam', 2.5, { tg: 'top', st: 'stun', w: 1.3 }) },
+
+    41: { p: [['팔이 열둘로 늘었다!', b => [sg('열두 팔 연격', 'slam', .2, { n: 12, tg: 'rand', gapN: .08 }), b[1]]],
+      ['세 얼굴이 모두 분노했다!', b => [roar('삼면의 분노', 2), sg('삼면 포효', 'wide', 1.2, { st: 'stun' }), sg('열두 팔 연격', 'slam', .2, { n: 12, tg: 'rand', gapN: .08 })]],
+      ['천 개의 손이 하늘을 덮는다!', b => [sg('천수 천격', 'wide', .2, { n: 14, tg: 'rand', gapN: .07, dim: 1 }), sg('합장 내려치기', 'slam', 1.5, { w: 1.2 }), sg('삼면 포효', 'wide', 1.2, { st: 'stun' })]]] },
+    42: { p: [['해골 용이 날아올랐다!', b => [sg('뼈 날개 돌풍', 'wide', 1.1, { vanish: .6 }), b[1], b[0]]],
+      ['가슴에서 푸른 혼불이 탄다!', b => [sg('혼불 숨결', 'charge', 2, { w: 1.7, st: 'curse' }), sg('뼈 날개 돌풍', 'wide', 1.1, { vanish: .6 }), b[1]]],
+      ['용이 무너지며 덮친다!', b => [sg('백골 낙하', 'quake', 2.4, { w: 1.7, dim: 1 }), sg('꼬리 연타', 'wide', .6, { n: 3, gapN: .3 }), sg('혼불 숨결', 'charge', 2, { w: 1.7, st: 'curse' })]]] },
+    43: { p: [['갈기가 활활 타오른다!', b => [sg('불갈기 휘두르기', 'wide', 1.2, { st: 'burn' }), b[1], b[2]]],
+      ['사자왕이 뛰어올랐다!', b => [sg('사자 덮치기', 'slam', 1.8, { tg: 'rand', st: 'stun', vanish: .5, w: 1 }), sg('불갈기 휘두르기', 'wide', 1.2, { st: 'burn' }), b[1]]],
+      ['왕의 포효에 산이 운다!', b => [roar('대사자후', 3), sg('불사자 난무', 'slam', .5, { n: 5, tg: 'rand', gapN: .18, st: 'burn' }), b[2], sg('사자 덮치기', 'slam', 1.8, { tg: 'rand', st: 'stun', vanish: .5, w: 1 })]]] },
+    44: { p: [['까마귀 떼가 하늘을 덮었다!', b => [sg('까마귀 떼 급습', 'slam', .25, { n: 8, tg: 'rand', gapN: .11 }), b[0], b[2]]],
+      ['칼깃이 비처럼 쏟아진다!', b => [sg('칼깃 소나기', 'quake', .25, { n: 10, tg: 'rand', gapN: .09 }), sg('까마귀 떼 급습', 'slam', .25, { n: 8, tg: 'rand', gapN: .11 }), b[0]]],
+      ['까마귀왕이 직접 내리꽂는다!', b => [sg('검은 유성', 'slam', 2, { tg: 'rear', vanish: .6, w: 1.1, dim: 1 }), sg('칼깃 소나기', 'quake', .25, { n: 10, tg: 'rand', gapN: .09 }), b[1]]]] },
+    45: { p: [['눈이 하나 더 떠졌다!', b => [sg('쌍안의 저주', 'wide', .9, { st: 'curse' }), b[0], b[1]]],
+      ['온몸에 눈이 돋아난다!', b => [sg('백 개의 시선', 'slam', .3, { n: 8, tg: 'rand', gapN: .12 }), sg('쌍안의 저주', 'wide', .9, { st: 'curse' }), b[1]]],
+      ['모든 눈이 한곳을 본다!', b => [sg('멸시의 응시', 'slam', 2.6, { tg: 'top', st: ['curse', 'stun'], w: 1.3, dim: 1 }), sg('백 개의 시선', 'slam', .3, { n: 8, tg: 'rand', gapN: .12 }), wd(1)]]] },
+    46: { p: [['강물이 불어난다!', b => [sg('황천 물결', 'wide', 1.1, { st: 'wet' }), b[1], b[2]]],
+      ['배가 크게 기운다!', b => [sg('삼도천 소용돌이', 'quake', 1.2, { pull: 1, drain: .008 }), sg('황천 물결', 'wide', 1.1, { st: 'wet' }), b[2]]],
+      ['뱃삯을 목숨으로 받겠다!', b => [sg('마지막 뱃삯', 'quake', 1.7, { w: 1.5, drain: .015, dim: 1 }), sg('노 내려찍기', 'slam', 1.6), sg('삼도천 소용돌이', 'quake', 1.2, { pull: 1, drain: .008 })]]] },
+    47: { p: [['달이 더 붉어진다!', b => [sg('핏빛 부채', 'wide', .5, { n: 3, gapN: .3, st: 'bld' }), b[1], b[2]]],
+      ['공주가 달 위에 올라섰다!', b => [sg('달빛 낙하', 'slam', 1.2, { n: 2, tg: 'seq', gapN: .45, vanish: .6, w: 1 }), sg('핏빛 부채', 'wide', .5, { n: 3, gapN: .3, st: 'bld' }), b[1]]],
+      ['월식 · 달이 피를 흘린다!', b => [sg('혈월', 'quake', 1.5, { w: 1.5, moonOn: 1, st: 'bld', stN: 2, dim: 1 }), sg('달빛 낙하', 'slam', 1.2, { n: 2, tg: 'seq', gapN: .45, vanish: .6, w: 1 }), wd(1)]]] },
+    48: { p: [['도포가 검게 물든다!', b => [b[0], b[1], b[2], sg('삼재 · 바람', 'wide', 1, { el: 'blade', st: 'bld' })]],
+      ['금지된 선술을 쓴다!', b => [sg('삼재 합일', 'quake', 1.6, { w: 1.5, st: ['burn', 'frz'], dim: 1 }), b[2], sg('삼재 · 바람', 'wide', 1, { el: 'blade', st: 'bld' })]],
+      ['신선이 요괴가 됐다!', b => [roar('타락의 웃음', 3), sg('천지 역전', 'quake', 2.1, { w: 1.6, el: 'dark', st: 'curse', dim: 1 }), b[0], sg('삼재 합일', 'quake', 1.6, { w: 1.5, st: ['burn', 'frz'], dim: 1 })]]] },
+    49: { p: [['온몸에 금이 번진다!', b => [sg('파편 폭발', 'quake', .4, { n: 6, tg: 'rand', gapN: .15 }), b[0], b[2]]],
+      ['핵이 붉게 뛴다!', b => [sg('흑요석 창', 'charge', 2, { tg: 'rear', w: 1.3 }), sg('파편 폭발', 'quake', .4, { n: 6, tg: 'rand', gapN: .15 }), b[2]]],
+      ['무너지며 폭주한다!', b => [roar('골렘의 굉음', 3), sg('붕괴', 'quake', 2.4, { w: 1.7, dim: 1 }), sl(1.6), b[2]]]] },
+    50: { p: [['둘째 마당 · 도술', (b, o) => o[1].rot],
+      ['셋째 마당 · 분신', b => [sg('마왕의 분신', 'slam', .6, { n: 3, tg: 'seq', gapN: .3, vanish: .6, w: 1 }), sg('어둠 창', 'charge', 1.6, { tg: 'rear' }), wd(1)]],
+      ['마지막 마당 · 광폭', (b, o) => o[2].rot]], once: sg('멸세 · 천지 뒤엎기', 'quake', 2.6, { w: 1.8, dim: 1 }), onceQ: 4 } };
+  for (const key in D) { const n = +key, sc = S[n], d = D[n], t = TIER(n); if (!sc || !d) continue; const o0 = sc.ph ? sc.ph.slice() : null, base = o0 ? o0[0].rot : sc.rot, ph = [{ rot: base }];
+    d.p.forEach((q, i) => ph.push({ at: CF.at[t][i], nm: q[0], rot: q[1](base, o0) })); sc.ph = ph; sc.own = 1; if (d.once && CF.once[t]) sc.once = { at: CF.once[t], st: d.once, q: d.onceQ }; }
+  try { const st = document.createElement('style'); st._dk = 1; st._mp = 1; st.textContent = '#pdArT .hp u.pdphk{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;opacity:.8;box-shadow:0 0 2px #000;text-decoration:none}'; document.head.appendChild(st); } catch (e) {}
+  const ticks = (A) => { try { const hp = document.querySelector('#pdArT .hp'); if (!hp || hp._pk) return; hp._pk = 1; const sc = A.scr; for (let i = 1; i < sc.ph.length; i++) { const u = document.createElement('u'); u.className = 'pdphk'; u.style.left = (sc.ph[i].at * 100) + '%'; hp.appendChild(u); } } catch (x) {} };
+  /* 국이연 한 사람에게 몰리는 정도(순서표에서 셈): 뒤 마당이 첫 마당보다 국이연만 훨씬 더 때리지 않게 한도를 둔다 */
+  const HW = { all: 1, hero: 1, back: 0, one: 0, rear: 0, top: .6 /* 체력이 가장 많은 사람은 대개 국이연 */, seq: 1 / 3, rand: 1 / 3, chain: .3 }, SHW = { all: 1, chain: 1.2, back: .67 };
+  const hf = rot => { let h = 0, t = 0; for (const q of rot) { const u = (q.m || 0) * (q.n || 1), g = q.tg || 'all'; h += u * (HW[g] != null ? HW[g] : 1 / 3); t += u * (SHW[g] || .33); } return t > 0 ? h / t : 1; };
+  const one = (sc, n, rot, iv) => MV.twEst(Object.assign({}, sc, { ph: null, rot, iv }), n);
+  /* 층마다 마당별 초당 피해 배수: 예전 흐름(절반까지 1배, 그 뒤 1.25배 × 30% 빨라짐)과 층 전체 피해가 같게 */
+  /* 보스 체력이 r 일 때까지 걸린 시간의 몫(느린 계정에서 잰 모양: 처음 8% 시간에 체력 38%가 빠지고 그 뒤로는 고르게 준다) */
+  const tOf = r => { const B = CF.burst, b = CF.bt; return r >= 1 - B ? (1 - r) / B * b : b + (1 - b) * ((1 - B) - r) / (1 - B); };
+  const KS = {}; const ks = (sc, n) => { if (KS[n]) return KS[n]; const t = TIER(n), base = sc.ph[0].rot, iv0 = sc.iv || 2; let f2 = 1.44; try { f2 = 1.25 * Math.max(1, Math.min(1.43, one(sc, n, base, iv0) / one(sc, n, base, iv0 * .7))); } catch (x) {}
+    const old = tOf(.5) + (1 - tOf(.5)) * f2, at = sc.ph.slice(1).map(p => p.at).concat([0]), sh = CF.shape[t] || [1]; let sum = 0, t0 = 0; for (let i = 0; i < sc.ph.length; i++) { const t1 = tOf(at[i]); sum += (t1 - t0) * (sh[i] || 1); t0 = t1; }
+    const h0 = hf(base) || 1; return KS[n] = sc.ph.map((p, i) => { let k = (sh[i] || 1) * old * (CF.g[t] || 1) * ((CF.fk || {})[n] || 1) / sum; const r = hf(p.rot) / h0; if (i > 0 && r > CF.hfMax) k *= CF.hfMax / r; return k; }); };
+  MV.twPhK = n => { try { return ks(S[n], n).map(v => +v.toFixed(2)); } catch (e) { return null; } };
+  /* 마당이 바뀔 때: 초당 피해 · 간격 · (마지막 마당이면) 붉어짐 */
+  const phase = (A) => { const sc = A.scr, n = A.twN || 0, t = TIER(n), pi = Math.min(A.pi || 0, sc.ph.length - 1); A.phSet = pi; if (A.iv0 == null) A.iv0 = sc.iv || A.iv || 2;
+    if (pi > 0 && pi === sc.ph.length - 1) A.enr = 1;
+    const ivK = (CF.iv[t] || [])[pi] || 1, k = ks(sc, n)[pi] || 1; A.iv = A.iv0 * ivK;
+    A.nrm = one(sc, n, sc.ph[pi].rot, A.iv0 * ivK) * k / (A.enr ? 1.25 : 1);
+    if (pi > 0) { let r = 0; const nm = sc.ph[pi].nm || '', L = sc.ph.length, two = /마당/.test(nm), lab = two ? nm.split(' · ')[0] : (L === 2 ? '분노' : pi === L - 1 ? '마지막 마당' : ['', '둘째 마당', '셋째 마당', '넷째 마당'][pi] || ''), nar = two ? (nm.split(' · ')[1] || nm) : nm;
+      /* 말하는 보스는 제 목소리로 한마디 하고(boss.js), 화면 가운데에 보스 얼굴과 함께 뜬다. 그게 꺼져 있으면 위쪽 알림 칸에 글만 */
+      try { if (MV.bossPhase) r = MV.bossPhase(pi, nar, lab) || 0; } catch (x) {}
+      if (!(r & 2)) { try { MV.bsfx && MV.bsfx('roar', .9); } catch (x) {} }
+      if (!(r & 1)) { try { if (window.pdSay) window.pdSay((lab ? lab + ' · ' : '') + nar, 2600); } catch (x) {} }
+      try { shake(.35); } catch (x) {} } };
+  const own = (A) => A && A.phOwn && A.scr && A.scr.own && MV.TWPH !== 0;
+  const nx = MV.twNext; MV.twNext = function (A, G, e) {
+    if (own(A)) { try { const sc = A.scr, r = Math.max(0, e.hp / A.hp0); if (sc.once && !A.onceDone && r <= sc.once.at && r > .04) { A.onceDone = 1; try { if (sc.once.q != null && MV.bossPhase) MV.bossPhase(sc.once.q, sc.once.st.nm || '', '마지막 기술'); } catch (x) {} return sc.once.st; } } catch (x) {} }
+    const st = nx.apply(this, arguments);
+    if (own(A)) { try { if (A.phSet !== (A.pi || 0)) phase(A); } catch (x) { console.log('twph ' + x); } }
+    return st; };
+  const tk = MV.twTick; MV.twTick = function (A, G, e) { const r = tk.apply(this, arguments); if (own(A) && !A.phTk) { A.phTk = 1; ticks(A); try { if (A.phSet == null) phase(A); } catch (x) { console.log('twph0 ' + x); } } return r; };
+  const ag = MV.arenaGo; MV.arenaGo = function (o) { try { if (o && o.tower && MV.TWPH !== 0 && MV.TWPAT !== 0) { const n = +String(o.img || '').replace('tb_', ''); if (S[n] && S[n].own) o.phOwn = 1; } } catch (e) {}
+    /* 말하는 보스는 나타날 때 첫 대사를 한다 → 안내 글에도 그 대사를 넣는다(탑·토벌) */
+    try { if (o && MV.bossSayQ && MV.BOSSSAY !== 0) { const k = String(o.img || ''), n = +k.replace('tb_', ''), id = o.tower ? 'tw' + n : (/^rb_/.test(k) ? k : ''), q = id ? MV.bossSayQ(id, 0) : ''; if (q) { const nm = o.tower ? (MV.TWN || [])[n - 1] : String(o.title || '').replace('보스 토벌 · ', ''); o.intro = (nm ? nm + ' ' : '') + '「' + q + '」 · 60초 안에 쓰러뜨리세요'; } } } catch (e) {}
+    return ag.apply(this, arguments); };
+  const tg = MV.towerGo; MV.towerGo = function (n) { const s0 = MV.TWSEC; try { if (MV.TWPH !== 0 && S[n] && S[n].own) MV.TWSEC = (s0 || 27) * ((CF.sec[TIER(n)] || 27) / 27); return tg.apply(this, arguments); } finally { MV.TWSEC = s0; } };
+} catch (e) { console.log('twph ' + e); } })();
 </script>
 </body>
 </html>
