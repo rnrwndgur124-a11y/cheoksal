@@ -7,6 +7,10 @@
   /* ── 도전 권장 전투력: 바위는 그대로 두고, 보여 주는 숫자만 실제로 깨지는 값에 가깝게 ── */
   X.recOf = v => { const z = v * X.rec, d = Math.pow(10, Math.max(0, Math.floor(Math.log10(z)) - 1)); return Math.round(z / d) * d; };
   { const o = MV.chalHtml; if (o) MV.chalHtml = function () { let h = o.apply(this, arguments); if (!X.on || typeof h !== 'string') return h; try { let need = 0; h = h.replace(/(권장 파티 전투력<em>)([\d,]+)(<\/em>)/, (m, a, n, c) => { need = X.recOf(+n.replace(/,/g, '')); return a + need.toLocaleString('en-US') + c; }); if (need && MV.partyPow() < need) h = h.replace(/<span>(내 파티<em>)/, '<span class="no">$1'); } catch (e) { X.err = String(e); } return h; }; }
+  /* ── 동료 레벨: 앞으로 국이연과 똑같이 오른다. 이미 더 높은 동료는 내리지 않고, 국이연이 따라올 때까지 그 레벨에 머문다 ── */
+  { const K = 'pd_clv', L = W.localStorage; let F = null; try { F = JSON.parse(L.getItem(K)); } catch (e) {} if (!F || typeof F !== 'object') F = {};
+    X.clv = () => { if (!X.on) return; const i = SV.idle, c = i && i.cxp; if (!c) return; const me = i.lv || 1; let ch = 0; for (const w of ['cmpA', 'cmpM']) { const q = c[w]; if (!q || typeof q.lv !== 'number') continue; if (typeof F[w] !== 'number') { F[w] = q.lv; ch = 1; } const want = Math.max(F[w], me); if (q.lv !== want) { q.lv = want; q.xp = 0; X.clvN = (X.clvN || 0) + 1; } else if (q.xp) q.xp = 0; } if (ch) try { L.setItem(K, JSON.stringify(F)); } catch (e) {} };
+    setInterval(() => { try { X.clv(); } catch (e) { X.err = String(e); } }, 1000); try { X.clv(); } catch (e) {} }
   /* ── 강화 넘겨받기: 같은 칸의 윗등급 장비로 갈아입을 때 낀 장비 강화의 10분의 6을 옮긴다 ── */
   const inv = id => SV.inv.find(i => i.id === id), eqOf = it => it.c === 'gu' ? (SV.ceq || {}).cmpA : it.c === 'mu' ? (SV.ceq || {}).cmpM : SV.eq;
   X.can = it => { if (!X.on || !it) return null; const m = eqOf(it); if (!m) return null; const cur = inv(m[it.s]); if (!cur || cur.id === it.id || (cur.c || 'sw') !== (it.c || 'sw')) return null; if ((it.r || 0) <= (cur.r || 0)) return null; const lv = 1 + Math.round(((cur.lv || 1) - 1) * X.carry); return lv > (it.lv || 1) ? { cur, lv } : null; };
