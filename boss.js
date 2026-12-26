@@ -16,7 +16,7 @@
   const load = u => { if (buf.has(u)) return buf.get(u); const p = fetch(u).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(a => new Promise((y, n) => { const c = ctx(); if (!c) return n('소리 없음'); c.decodeAudioData(a, y, n); })).catch(() => { buf.delete(u); return null; }); buf.set(u, p); return p; };
   const ply = (u, v = 1, rate = 1, late = 700) => { const g = volNow() * v; if (g <= 0) return; X.tap && X.tap(u, g, rate, performance.now()); const t0 = performance.now(); load(u).then(b => { if (!b || !ac || D.hidden || performance.now() - t0 > late) return; const s = ac.createBufferSource(), k = ac.createGain(); s.buffer = b; s.playbackRate.value = rate; k.gain.value = g; s.connect(k).connect(ac.destination); s.start(); }); };
   const voU = (id, n) => PATH + 'v/' + id + '_' + n + '.mp3'; let voT = 0;
-  const vo = (id, n, v, r) => { if (!SPEC.vo || !SPEC.vo[id]) return 0; voT = performance.now(); ply(voU(id, n), v, r || 1); X.log.push('목소리 ' + id + ' ' + n); return 1; };
+  /* 목소리는 한 번에 하나만: 앞 목소리가 끝나기 전(2.4초)에는 새 목소리를 내지 않는다(겹쳐 들린다는 회장님 지적 12-26) */ const vo = (id, n, v, r) => { if (!SPEC.vo || !SPEC.vo[id]) return 0; if (performance.now() - voT < 2400) return 1; voT = performance.now(); ply(voU(id, n), v, r || 1); X.log.push('목소리 ' + id + ' ' + n); return 1; };
   D.addEventListener('visibilitychange', () => { if (D.hidden && ac && ac.state === 'running') ac.suspend().catch(() => {}); });
 
   /* ── 그림 ── */
