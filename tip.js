@@ -38,8 +38,8 @@
   /* ── 지역 정복 도장 ── */
   const CQ = 'pd_cq'; let cq = +L.getItem(CQ); const name = n => { try { return String(MV.pdTitle(n)).replace(/<small>.*$/, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(' · ')[0]; } catch (e) { return ''; } };
   const nk = v => v >= 1e8 ? (v / 1e8).toFixed(v < 1e9 ? 1 : 0).replace(/\.0$/, '') + '억' : v >= 1e4 ? Math.round(v / 1e4).toLocaleString('ko-KR') + '만' : Math.round(v).toLocaleString('ko-KR');
-  /* 구간 i(1~28)를 처음 정복하면 한 번: 곡옥 50+25i, 엽전 10만×i² */
-  X.cqRew = i => ({ gem: 50 + 25 * i, gold: 100000 * i * i });
+  /* 구간 i(1~28)를 처음 정복하면 한 번: 곡옥 30+20i(28곳 합계 8,960), 엽전 10만×i² */
+  X.cqRew = i => ({ gem: 30 + 20 * i, gold: 100000 * i * i });
   const pay = (from, to) => { let g = 0, c = 0; for (let i = from; i <= to; i++) { const r = X.cqRew(i); g += r.gem; c += r.gold; } if (g || c) { SV.gem = (SV.gem || 0) + g; SV.gold = (SV.gold || 0) + c; try { W.save && save(); } catch (e) {} } return [g, c]; };
   const stamp = (a, b, rw) => { const o = D.getElementById('pdCq'); if (o) o.remove(); const e = D.createElement('div'); e.id = 'pdCq'; e.innerHTML = '<u>' + a + ' 정복!</u>' + (rw ? '<small style="color:#ffe2a0">곡옥 +' + rw[0].toLocaleString('ko-KR') + ' · 엽전 +' + nk(rw[1]) + '</small>' : '') + (b ? '<small>다음은 ' + b + '</small>' : '<small>조선 팔도를 모두 정복했어요</small>'); (D.getElementById('app') || D.body).appendChild(e); const off = () => { e.remove(); D.removeEventListener('pointerdown', off, true); }; setTimeout(() => D.addEventListener('pointerdown', off, true), 300); setTimeout(off, 3200); try { MV.uiPlay && MV.uiPlay('win'); } catch (e) {} };
   X.stamp = stamp;
