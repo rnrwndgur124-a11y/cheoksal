@@ -43,3 +43,5 @@
 })();
 /* 맞을 때 번쩍임: 요괴가 통째로 하얗게 사라지지 않고 모습이 보이게 약하게 한다 */
 (() => { const W = window, V = 1.8; const go = () => { try { const B = W.MV && MV._mobBK; if (!B) return; for (const k in B) { const m = B[k] && B[k].im; if (!m || m.__soft || !m.setColorAt) continue; m.__soft = 1; const o = m.setColorAt; m.setColorAt = function (i, c) { if (c.r > 2.5 && c.g > 2.5 && c.b > 2.5) { const r = c.r, g = c.g, b = c.b; c.setRGB(V, V, V); const z = o.call(this, i, c); c.r = r; c.g = g; c.b = b; return z; } return o.call(this, i, c); }; } } catch (e) {} }; setInterval(go, 1000); })();
+/* 처음 온 사람: 켜질 때 잘못 들어오던 엽전 5만 3천을 뺀다(어떤 사람은 받고 어떤 사람은 못 받던 것) */
+(() => { let n = 0; const t = setInterval(() => { try { const i = SV.idle; if ((i.lv || 1) <= 1 && !(i.st > 0) && SV.gold >= 50000) { SV.gold = Math.max(0, SV.gold - 53000); clearInterval(t); } } catch (e) {} if (++n > 60) clearInterval(t); }, 100); try { const i = SV.idle; if ((i.lv || 1) <= 1 && !(i.st > 0) && SV.gold >= 50000) SV.gold = Math.max(0, SV.gold - 53000); } catch (e) {} })();
