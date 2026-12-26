@@ -12,10 +12,14 @@ ${all(['#pdMg', '#pdOdd', '#pdBTut', '#pdBst', '#pdEvo'], s => H + s)}{font-weig
 ${H}#pdMenuBtn em{font-size:0!important;min-width:0!important;width:12px!important;height:12px!important;padding:0!important;border-radius:50%!important;top:-4px!important;right:-4px!important;left:auto!important;background:#ff3b30!important}
 /* 위쪽 막대의 작은 국이연: 윗줄 그림이 조금 비치던 것 */
 ${H}.itp .pdwk{clip-path:inset(11px 0 0 0)}
-/* 전사·궁수·법사 줄: 싸움터 체력 막대에 닿지 않게 조금 낮추고 얇게. 누르는 자리는 그대로 넓게 */
-${H}#clsTab{translate:0 7px}
-${H}#clsTab>*{height:27px!important;line-height:26px!important;position:relative}
+/* 전사·궁수·법사 줄(회장님 12-26 18:42): 스킬 칸 왼쪽 끝부터 필살기 오른쪽 끝까지 딱 맞추고, 고른 것만 하얗게 튀지 않게 금색 글자와 테두리로만 알린다. 싸움터 체력 막대에도 닿지 않게 조금 낮춘다 */
+${H}#clsTab{translate:0 7px;left:1px!important;right:-93px!important;width:auto!important;max-width:none!important;gap:5px!important;justify-content:flex-end!important}
+${H}#clsTab>*{height:27px!important;line-height:25px!important;position:relative;box-sizing:border-box}
 ${H}#clsTab>*::after{content:"";position:absolute;inset:-7px -2px}
+${H}#clsTab>[data-c]{flex:1 1 0!important;min-width:0!important;padding:0!important;text-align:center;font-size:0!important;font-weight:600!important;color:#cfc9c2!important;background:rgba(18,17,20,.72)!important;border:1.5px solid rgba(255,255,255,.15)!important}
+${H}#clsTab>[data-c]::before{font-size:15.5px!important;${FF};font-weight:700!important}${H}#clsTab>.c0::before{content:"전사"}${H}#clsTab>.c2::before{content:"궁수"}${H}#clsTab>.c1::before{content:"법사"}
+${H}#clsTab>[data-c].on{color:#ffe2a0!important;border-color:#e7c47a!important;background:rgba(46,38,24,.86)!important}
+${H}#clsTab>.pdauto{flex:0 0 auto!important;padding:0 5px 0 9px!important;font-size:14.5px!important;letter-spacing:-.4px;white-space:nowrap}
 /* 창이 열려 있으면 필살기 화면이 창을 덮지 않는다 */
 ${H}#app.pdwin #pdUltCut,${H.trim()}.pdwin #pdHc{display:none!important}
 /* 합성·분해·확률·구매 확인·백귀야행 창도 다른 창과 같은 모양 */
@@ -65,14 +69,21 @@ ${H}#bagPop .pdtabs.pdfit>div{padding-left:7px!important;padding-right:7px!impor
   const RP = [['오른쪽 아래 「도전」', '왼쪽 아래 「도전」'], ['거대 보스에게 60초 동안 피해를 넣어요 · 하루 3번', '60초 안에 거대 보스를 쓰러뜨려요 · 보상 티켓 하루 3장'], ['단계 클리어 · 월간 패스 · 7일 출석', '단계 클리어 · 7일 출석'], ['유니크 9%', '유니크 8%'], ['레전드리 1%', '레전드리 2%'], [/ · 치명타 \+0\.0(?!\d)/, ''], [/ · 이동 \+0\.0(?!\d)/, ''],
     ['전사 장비는 국이연, 궁수 장비는 진량화, 마법사 장비는 문다람만 낄 수 있어요.', '전사 장비는 국이연이, 궁수 장비는 궁수 동료가, 마법사 장비는 마법사 동료가 껴요.'], ['오른쪽 아래 칸(6칸)에 넣은 스킬만 쓰고, 메뉴 「스킬」에서 설명을 볼 수 있어요.', '오른쪽 아래 6칸에 넣은 스킬만 쓰고, 칸을 누르면 스킬을 고르고 설명을 볼 수 있어요.'], ['메뉴 「동료 카드」에서 싸움터에 넣거나 뺄 수 있어요.', '메뉴 「동료 카드」에서 싸움터에 넣거나 뺄 수 있고, 「동료 뽑기」는 하루 한 번 무료예요. 조각을 모으면 동료 카드가 되고, 같은 카드를 모으면 별이 올라 더 강해져요.']];
   const fixT = root => { const w = D.createTreeWalker(root, 4); let n; while ((n = w.nextNode())) { const t = n.data; if (t.length < 5) continue; let v = t; for (const [a, b] of RP) if (typeof a === 'string' ? v.includes(a) : a.test(v)) v = v.replace(a, b); if (v !== t) n.data = v; } };
-  const seen = new WeakSet(), IDS = ['pdGd', 'pdDQ', 'pdMini', 'pdEvo', 'pdShop', 'pdCard', 'pdHelp', 'bagPop', 'pdOdd', 'shopPop'];
+  const seen = new WeakSet(), IDS = ['pdGd', 'pdDQ', 'pdMini', 'pdEvo', 'pdShop', 'pdCard', 'pdHelp', 'bagPop', 'pdOdd', 'shopPop', 'pdEnh2'];
   const fit = () => { const t = D.querySelector('#bagPop .pdtabs'); if (!t || !t.offsetWidth) return; t.classList.remove('pdfit'); const L = [...t.children].filter(e => e.offsetWidth), z = L[L.length - 1], b = t.closest('.br') || t.parentElement; if (z && b && z.getBoundingClientRect().right > b.getBoundingClientRect().right - 2) t.classList.add('pdfit'); };
   const odd = e => { const w = e.querySelector('.w'); if (w && !w.querySelector('.pdOx')) { const x = D.createElement('div'); x.className = 'pdOx'; x.textContent = '✕'; w.prepend(x); x.addEventListener('click', v => { v.stopPropagation(); const k = w.querySelector('.ok'); if (k) k.click(); if (D.getElementById('pdOdd') === e && e.offsetWidth) e.click(); if (e.isConnected && e.offsetWidth) e.remove(); }); } };
-  const work = e => { try { fixT(e); if (e.id === 'bagPop') fit(); if (e.id === 'pdOdd') odd(e); } catch (x) { X.err = String(x); } };
+  /* 강화 창: 「10번 강화」에 적힌 곡옥이 실제로 빠지는 값의 4분의 1로 나오던 것을 바로잡는다. 실제로 빠지는 값(한 번 값 MV.enhCost 의 합)을 그대로 적는다 */
+  const enhFix = w => { if (!MV.enhCost) return; const sm = [...w.querySelectorAll('.rt small')].find(e => e.parentElement && /^10번 강화/.test(e.parentElement.textContent.trim())); if (!sm) return; const row = w.querySelector('.row.on[data-s]'), it = row && SV.inv.find(x => String(x.id) === row.dataset.s); if (!it) return; let sum = 0, n = 0; for (let k = 0; k < 10; k++) { const l = (it.lv || 1) + k; if (l >= 50) break; sum += MV.enhCost(Object.assign({}, it, { lv: l })); n++; } if (!n) return; const t = '곡옥 ' + sum.toLocaleString('ko-KR'); if (sm.textContent !== t) sm.textContent = t; sm.parentElement.style.opacity = (SV.gem || 0) < sum ? '.55' : ''; };
+  /* 곡옥이 모자란데 눌렀을 때 아무 말이 없던 것 */
+  W.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('#pdEnh2 .rt .bt [data-n]'), m = b && /곡옥 ([\d,]+)/.exec(b.textContent); if (!m) return; const need = +m[1].replace(/,/g, '') - (SV.gem || 0); if (need > 0) try { pdSay('곡옥이 ' + need.toLocaleString('ko-KR') + '개 모자라요', 2200); } catch (x) {} }, true);
+  const work = e => { try { fixT(e); if (e.id === 'bagPop') fit(); if (e.id === 'pdOdd') odd(e); if (e.id === 'pdEnh2') enhFix(e); } catch (x) { X.err = String(x); } };
   const watch = e => { if (seen.has(e)) return; seen.add(e); let q = 0; work(e); new MutationObserver(() => { if (q) return; q = 1; Promise.resolve().then(() => { q = 0; work(e); }); }).observe(e, { childList: true, subtree: true, characterData: true }); };
   const help = () => { for (const e of D.querySelectorAll('#app > [id].on, body > [id].on')) if (!SKIP.test(e.id) && /^도움말/.test((e.textContent || '').trim().slice(0, 6))) watch(e); };
   const look = () => { cutSee(); for (const id of IDS) { const e = D.getElementById(id); if (e) watch(e); } help(); }; look(); setInterval(look, 500); for (const r of [D.body, D.getElementById('app')]) if (r) new MutationObserver(look).observe(r, { childList: true });
   addEventListener('resize', () => setTimeout(fit, 300));
+  /* 복주머니: 「눌러서 열어 보세요」 글자나 빈 곳을 눌러도 열린다(예전에는 주머니 그림만 됐다) */
+  const tapEl = e => { const r = e.getBoundingClientRect(), o = { bubbles: true, cancelable: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2, pointerId: 1, isPrimary: true, pointerType: 'touch' }; try { e.dispatchEvent(new PointerEvent('pointerdown', o)); e.dispatchEvent(new PointerEvent('pointerup', o)); } catch (x) {} e.dispatchEvent(new MouseEvent('click', o)); };
+  W.addEventListener('click', e => { const g = e.target && e.target.closest && e.target.closest('#pdGift'), c = g && g.querySelector('.pc'); if (c && !c.contains(e.target) && Date.now() - (X.gt || 0) > 600) { X.gt = Date.now(); setTimeout(() => tapEl(c), 0); } }, true);
   /* 장비 뽑기: 레전드리 2%(회장님 지시). 원래 유니크 9%·레전드리 1%인 것을, 뽑기 창에서 뽑을 때만 유니크 9개 가운데 1개를 레전드리로 바꿔 유니크 8%·레전드리 2%로 맞춘다 */
   { const n0 = W.newItem; let dr = 0; if (typeof n0 === 'function') { W.newItem = function (s, r) { if (dr && r === 3 && Math.random() < 1 / 9) { const a = [...arguments]; a[1] = 4; X.up = (X.up || 0) + 1; return n0.apply(this, a); } return n0.apply(this, arguments); };
       const yes = e => { const b = e.target && e.target.closest && e.target.closest('#pdBuyQ [data-yes]'); if (!b) return; const q = D.getElementById('pdBuyQ2'); if (q && /(장비|무기) 뽑기/.test(q.textContent)) { dr = 1; setTimeout(() => { dr = 0; }, 0); } }; for (const k of ['pointerdown', 'pointerup', 'touchend', 'click']) W.addEventListener(k, yes, true); } }

@@ -27,7 +27,8 @@
   const draw = () => { if (box && box.classList.contains('on')) paint(); };
   let wt; const place = () => { const t = D.getElementById('clsTab'); if (!t || !t.offsetWidth) return; if (wt !== t) { wt = t; new MutationObserver(() => { try { place(); } catch (e) {} }).observe(t, { childList: true }); t.addEventListener('click', e => { if (e.target.closest('.pdPzb')) { e.stopPropagation(); ask(); } }, true); }
     const n = [...t.querySelectorAll('[data-c]')].filter(e => e.offsetWidth).length, ok = n > 1 && ((SV.idle.lv || 1) >= 10 || PS.some(Boolean)); let b = t.querySelector('.pdPzb'); if (!ok) { if (b) b.remove(); return; } if (!b) { b = D.createElement('div'); b.className = 'pdPzb'; b.textContent = '편성'; } if (t.firstElementChild !== b) t.prepend(b); };
-  setInterval(() => { try { place(); } catch (e) { X.err = String(e); } }, 900);
+  /* 회장님 지시(12-26 18:42): 홈에 「편성」 단추를 두지 않는다. X.bar = 1 로 켜야만 보인다 */
+  setInterval(() => { try { if (X.bar) place(); } catch (e) { X.err = String(e); } }, 900);
   X.ps = () => PS; X.load = load; X.keep = keep;
 
   /* ── 막혔을 때 한 줄 ── */
