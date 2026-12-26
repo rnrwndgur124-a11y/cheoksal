@@ -20,6 +20,8 @@ ${H}#clsTab>[data-c]{flex:1 1 0!important;min-width:0!important;padding:0!import
 ${H}#clsTab>[data-c]::before{font-size:15.5px!important;${FF};font-weight:700!important}${H}#clsTab>.c0::before{content:"전사"}${H}#clsTab>.c2::before{content:"궁수"}${H}#clsTab>.c1::before{content:"법사"}
 ${H}#clsTab>[data-c].on{color:#ffe2a0!important;border-color:#e7c47a!important;background:rgba(46,38,24,.86)!important}
 ${H}#clsTab>.pdauto{flex:0 0 auto!important;padding:0 5px 0 9px!important;font-size:14.5px!important;letter-spacing:-.4px;white-space:nowrap}
+/* 토벌·탑의 「실시간 기여도」는 왼쪽 아래로(회장님 12-26 20:13) */
+${H}#pdDkC{top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;left:calc(8px + env(safe-area-inset-left,0px))!important}
 /* 창이 열려 있으면 필살기 화면이 창을 덮지 않는다 */
 ${H}#app.pdwin #pdUltCut,${H.trim()}.pdwin #pdHc{display:none!important}
 /* 합성·분해·확률·구매 확인·백귀야행 창도 다른 창과 같은 모양 */
