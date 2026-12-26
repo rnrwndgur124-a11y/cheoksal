@@ -21986,5 +21986,9 @@ img.gi.ki{border-radius:16%;object-fit:contain}img.gi.kult{box-shadow:0 0 0 2px 
   const go = () => { try { if (el.style.display !== 'none' || !el.classList.contains('on') || typeof pdSay !== 'function') return; const t = (el.textContent || '').trim(); if (!t || /^(하트를 먹었다|떡을 먹었다)/.test(t)) return; const now = Date.now(); if (t === lastT && now - lastAt < 1500) return; lastT = t; lastAt = now; pdSay(t, 2600); } catch (e) {} };
   new MutationObserver(go).observe(el, { attributes: true, attributeFilter: ['class'], childList: true, characterData: true, subtree: true }); } catch (e) {} })();
 </script>
+<script>
+/* 12-27 결제 단추를 빠르게 두 번 누르면 결제 요청이 두 번 나갔다(시험 pay7) → 요청을 보낸 뒤 2.5초 동안은 다시 보내지 않는다 */
+(function () { try { if (!MV.payBuy || MV.payBuy._once) return; const f0 = MV.payBuy; let last = 0; const f = function (key) { try { if (MV.payOn && MV.payOn()) { const now = Date.now(); if (now - last < 2500) return; last = now; } } catch (e) {} return f0.apply(this, arguments); }; f._once = 1; MV.payBuy = f; } catch (e) {} })();
+</script>
 </body>
 </html>
