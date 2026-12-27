@@ -429,7 +429,7 @@ box-shadow:inset 0 0 90px 20px rgba(10,6,4,.55),inset 0 0 160px 60px rgba(120,10
 
 
 </head>
-<body><div id="pdStart" style="--mt:url(a/e5e91ba55a84.jpg);position:fixed;inset:0;z-index:99995;background:#1b2a4a var(--mt) center top/cover no-repeat;font-family:Jua,sans-serif;overflow:hidden"><div id="pdStLoad" style="position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:min(60%,520px);text-align:center;color:#fff;text-shadow:0 2px 0 #27324c,0 0 8px rgba(0,0,0,.6);font-size:16px"><div style="height:16px;border-radius:9px;background:rgba(20,30,50,.75);border:2px solid #fff;overflow:hidden;box-shadow:0 3px 0 rgba(20,30,50,.6)"><div id="pdStBar" style="height:100%;width:4%;background:linear-gradient(#ffe37a,#ffb52e);transition:width .4s"></div></div><div id="pdStTip" style="margin-top:7px">불러오는 중...</div></div></div>
+<body><div id="pdStart" style="--mt:url(a/e5e91ba55a84.jpg);position:fixed;inset:0;z-index:99995;background:#1b2a4a var(--mt) center top/cover no-repeat;font-family:Jua,sans-serif;overflow:hidden"><div id="pdStLoad" style="position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:min(60%,520px);text-align:center;color:#fff;text-shadow:0 2px 0 #27324c,0 0 8px rgba(0,0,0,.6);font-size:16px"><div style="height:16px;border-radius:9px;background:rgba(20,30,50,.75);border:2px solid #fff;overflow:hidden;box-shadow:0 3px 0 rgba(20,30,50,.6)"><div id="pdStBar" style="height:100%;width:4%;background:linear-gradient(#ffe37a,#ffb52e);transition:width .4s"></div></div></div></div>
 <div id="app">
 <canvas id="gl"></canvas><canvas id="ov"></canvas>
 <div id="loading"><div class="kart"></div><button id="kMute" class="mute" aria-label="소리"></button><div class="kshade"></div><div class="kbot"><div class="lbar" id="lbarW"><i id="lpf"></i><span id="lpt">0%</span></div><p id="lmsg">요괴 행렬이 다가오는 중…</p><div class="klog hidden" id="klog"><p class="klt">기록을 지키려면 로그인하세요</p><button class="kb main" id="kLogin">계정으로 로그인</button><button class="kb" id="kGuest">게스트로 하기</button></div><div class="kbtns hidden" id="kbtns"><button class="kb main" id="kGo">출정하기</button></div><p class="kacct" id="kacct"></p><p class="kver">v1.0</p></div></div>
@@ -15542,8 +15542,7 @@ try { MV._qSide = new T.Quaternion(); } catch (e) {}
   document.head.appendChild(st);
   S.addEventListener('pointerdown', ev => ev.stopPropagation()); S.addEventListener('click', ev => ev.stopPropagation());
   const load = document.getElementById('pdStLoad'), bar = document.getElementById('pdStBar'), tip = document.getElementById('pdStTip');
-  const TIPS = ['싸움은 저절로 해요. 엽전이 모이면 아래에서 강화하세요.', '같은 등급 장비 8개를 합치면 한 등급 위 장비가 돼요.', '왼쪽 아래 + 칸을 누르면 배울 수 있는 스킬이 바로 들어가요.', '「도전」에서 3분을 버티면 곡옥을 받아요.'];
-  if (tip) tip.textContent = TIPS[Math.floor(Math.random() * TIPS.length)];
+  /* 12-27 14:34 회장님 "로딩 중인 창에 뭘 뜨게 왜 해 놔": 불러오는 화면의 도움말(「도전」에서 3분을 버티면… 등)을 없앴다 */
   const ver = document.createElement('div'); ver.className = 'pdsv'; ver.textContent = VER; S.appendChild(ver);
   let pct = 4, stage = 'load', t0 = Date.now(); const layer = document.createElement('div'); S.appendChild(layer);
   const ready = () => { try { const G = window.__G && window.__G(); return !!(G && G.idle && typeof scene !== 'undefined' && scene === 'play' && !document.getElementById('qkCover')); } catch (e) { return false; } };
