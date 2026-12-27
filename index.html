@@ -16083,7 +16083,7 @@ try { MV._qSide = new T.Quaternion(); } catch (e) {}
       rw('쿠폰', '쿠폰 글자를 넣고 받기를 눌러요', '<span class="pdin"><input maxlength="20" data-cp="1" placeholder="쿠폰 입력"><div class="pdbt" data-a="cpn">받기</div></span>') +
       rw('문의하기', MAIL, '<div class="pdbt" data-a="mail">주소 복사</div>') + rw('이용약관', '', '<div class="pdbt" data-a="docA">보기</div>') + rw('개인정보 처리방침', '', '<div class="pdbt" data-a="docB">보기</div>') +
       rw('판 번호', '', '<span class="pdvr">' + ver() + '</span>'); };
-  const draw = () => { const TB = [['snd', '소리'], ['scr', '화면'], ['ntf', '알림'], ['acc', '계정'], ['etc', '기타']].filter(t => !(window.__ONE && (t[0] === 'acc' || t[0] === 'ntf'))); /* 12-27 13:32 회장님 "이런 게 왜 필요해 · 필요없는 거 다 지워" */ if (!TB.some(t => t[0] === tab)) tab = 'snd';
+  const draw = () => { const TB = [['snd', '소리'], ['scr', '화면'], ['ntf', '알림'], ['acc', '계정'], ['etc', '기타']].filter(t => !((window.__ONE || window.__tossBack) && (t[0] === 'acc' || t[0] === 'ntf'))); /* 12-27 13:32 회장님 "이런 게 왜 필요해 · 필요없는 거 다 지워" */ if (!TB.some(t => t[0] === tab)) tab = 'snd';
     POP.firstChild.innerHTML = '<h2>설정<span data-x="1">✕</span></h2><div class="pdsm"><div class="pdsl">' + TB.map(t => '<div data-tb="' + t[0] + '"' + (t[0] === tab ? ' class="on"' : '') + '>' + t[1] + '</div>').join('') + '</div><div class="pdsr">' + body() + '</div></div>';
     POP.querySelectorAll('input[data-v]').forEach(r => { r.oninput = () => { S()[r.dataset.v] = (+r.value) / 100; }; r.onchange = () => { sv(); if (r.dataset.v === 'vs') bip(); }; }); };
   const close = () => { sv(); POP.classList.remove('on'); doc = null; };
