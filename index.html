@@ -5738,8 +5738,7 @@ function startRun(si) { if (typeof AWK !== 'undefined' && AWK.dim) { HEMI.intens
   if (HERO) SC.remove(HERO.g);
   const c = CLS[G.cls].col; HERO = makePerson(c, 1.75); if (HERO) { SC.add(HERO.g); HERO.play('Idle'); if (MD.hero) { HERO.g.rotation.order = 'XYZ'; HERO.g.rotation.x = -.5; } }
   scene = 'play'; showHud(1); hideAll(); bgm('play'); magUI();
-  toast(st.n + ' · ' + (st.len ? fmtT(st.len) + ' 버티고 두령을 쓰러뜨려라' : '끝까지 버텨라'), 2600);
-  if (!SV.seenHelp) { SV.seenHelp = 1; save(); setTimeout(() => toast('끌어서 움직이세요 · 공격은 자동', 3200), 2800); }
+  /* 12-27 14:31 회장님 "뭔 버텨라 하면서 뜨는데 그게 뭐냐": 옛 서바이벌 게임 때의 시작 안내(버텨라 · 끌어서 움직이세요)를 없앴다 */ SV.seenHelp = 1;
   SV.runs++; save();
 }
 
