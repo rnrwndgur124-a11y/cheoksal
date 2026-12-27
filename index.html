@@ -13686,7 +13686,7 @@ try { MV.APPREL = (window.__ONE || (location.host === 'kkoma.local' || location.
     if (st) { try {
       if (scene !== 'play' && scene !== 'pause' && scene !== 'lvup' && scene !== 'over') open();
       else { const w = wantSrc(); let ready = 1; if (w) { const im = groundMat && groundMat.map && groundMat.map.image; ready = !!(im && im.src && im.src.length === w.length && im.src === w); }
-        if (ready) st.ok++; if (st.ok >= 3 || performance.now() - st.t0 > 2500) open(); }
+        /* 12-27 방치 사냥길은 이 바닥 그림(3D)을 쓰지 않아서, 기다려도 준비될 일이 없는 그림을 최대 시간까지 기다리며 화면이 2~4초 까맣게 나왔다 → 사냥길이면 바로 걷는다 */ { const G9 = window.__G(); if (G9 && G9.idle && performance.now() - st.t0 > 120) ready = st.ok = 9; } if (ready) st.ok++; if (st.ok >= 3 || performance.now() - st.t0 > 2500) open(); }
     } catch (e) { open(); } }
     return r; };
   const _up = update; update = function () { if (MV._curt9 && scene === 'play') return; return _up.apply(this, arguments); };
