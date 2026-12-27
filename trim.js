@@ -4,6 +4,7 @@
   const P = 'background:#1a181a!important;border:1.5px solid rgba(255,255,255,.16)!important;border-radius:14px!important;box-shadow:0 14px 50px rgba(0,0,0,.7)!important';
   const YL = 'background:linear-gradient(180deg,#ffe9a8,#e9b94c)!important;color:#3a2508!important;border:1px solid #fff0c2!important;text-shadow:none!important', GR = 'background:linear-gradient(180deg,#4b454b,#353035)!important;color:#f4eee4!important;border:1px solid #857a84!important;text-shadow:none!important', TL = 'background:linear-gradient(180deg,#8fd6df,#4c9aa6)!important;color:#0d2a30!important;border:1px solid #bfeaf0!important;text-shadow:none!important', RD = 'background:linear-gradient(180deg,#d85a48,#a83428)!important;color:#fff!important;border:1px solid #f0a094!important;text-shadow:none!important';
   const st = D.createElement('style'); st._dk = 1; st._mp = 1; st.textContent = `
+${H}#idleHud .ipf .inick{flex:0 0 auto!important;overflow:visible!important}${H}#idleHud .ipf.pdLg .icp em{font-size:.82em!important;letter-spacing:-.4px!important}${H}#idleHud .ipf.pdXl .icp em{font-size:.7em!important;letter-spacing:-.6px!important}
 ${all(OLD, s => H + s + ',' + H + s + ' *')},${H}.itp::after{${FF}}
 ${H}.itp::after{font-weight:600!important;letter-spacing:-.2px}
 ${H}#pdRS>div{font-weight:700!important;letter-spacing:-.4px}
@@ -89,4 +90,5 @@ ${H}#bagPop .pdtabs.pdfit>div{padding-left:7px!important;padding-right:7px!impor
   /* 장비 뽑기: 레전드리 2%(회장님 지시). 원래 유니크 9%·레전드리 1%인 것을, 뽑기 창에서 뽑을 때만 유니크 9개 가운데 1개를 레전드리로 바꿔 유니크 8%·레전드리 2%로 맞춘다 */
   { const n0 = W.newItem; let dr = 0; if (typeof n0 === 'function') { W.newItem = function (s, r) { if (dr && r === 3 && Math.random() < 1 / 9) { const a = [...arguments]; a[1] = 4; X.up = (X.up || 0) + 1; return n0.apply(this, a); } return n0.apply(this, arguments); };
       const yes = e => { const b = e.target && e.target.closest && e.target.closest('#pdBuyQ [data-yes]'); if (!b) return; const q = D.getElementById('pdBuyQ2'); if (q && /(장비|무기) 뽑기/.test(q.textContent)) { dr = 1; setTimeout(() => { dr = 0; }, 0); } }; for (const k of ['pointerdown', 'pointerup', 'touchend', 'click']) W.addEventListener(k, yes, true); } }
+  /* 12-27 전투력이 억을 넘으면 이름이 「국…」으로 잘렸다 → 긴 숫자는 조금 작게 */ setInterval(() => { try { D.querySelectorAll('#idleHud .ipf').forEach(c => { const e = c.querySelector('.icp em'), n = e ? e.textContent.trim().length : 0; c.classList.toggle('pdLg', n >= 11 && n < 13); c.classList.toggle('pdXl', n >= 13); }); } catch (e) {} }, 700);
 })();

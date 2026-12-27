@@ -5,6 +5,8 @@
   const plus = it => { const l = (it.st || 0) * 49 + (it.lv || 1); return l >= 50 ? 50 : l - 1; }, num = (s, r, p) => PART[s] ? Math.round((BASE[r] || 0) * PART[s] * (1 + p * .03)) : 0, of = it => it ? num(it.s, it.r || 0, plus(it)) : 0; X.of = of; X.num = num;
   /* 12-27 찾은 것: 50강을 찍고 게임을 껐다 켜면 불러오는 쪽이 옛 돌파 규칙대로 「노란 별 1개 + 1강」으로 바꿔 버려서, 방어구 체력이 +0 값으로 줄고 강화 한도가 99로 풀렸다(껐다 켤 때마다 더 오름). 세기가 똑같은 「50강」으로 되돌리고 한도는 50에 고정한다. 이미 50을 넘긴 장비는 깎지 않고 거기서 멈춘다. 끄기: MV.E50 = 0 */
   const fix50 = () => { try { if (MV.E50 === 0 || !SV || !Array.isArray(SV.inv)) return; for (const it of SV.inv) if (it && it.st === 1 && (it.lv || 1) === 1) { it.lv = 50; delete it.st; } } catch (e) { X.err = String(e); } }; X.fix50 = fix50; fix50(); setInterval(fix50, 3000);
+  /* 12-27 찾은 것: 새로 주운 장비 번호(SV.newIt)는 옛 첫 화면에서만 비워지는데 그 화면이 이제 안 나와서, 사냥할수록 끝없이 쌓여 저장이 무거워졌다. 가방에 남은 것 중 최근 60개만 둔다 */
+  const trimNew = () => { try { const L = SV && SV.newIt; if (!Array.isArray(L) || L.length < 90) return; const has = new Set((SV.inv || []).map(i => i.id)); SV.newIt = L.filter(id => has.has(id)).slice(-60); } catch (e) { X.err = String(e); } }; trimNew(); setInterval(trimNew, 20000);
   { const c0 = MV.enhCap; if (c0) MV.enhCap = it => MV.E50 === 0 ? c0(it) : Math.max(50, ((it && it.st) || 0) * 49 + ((it && it.lv) || 1)); }
   const nx1 = it => plus({ lv: Math.min(50, (it.lv || 1) + 1) });
   let idx = null, inv0 = null, len0 = -1; const find = id => { if (!id) return null; if (typeof id === 'object') return id; if (inv0 !== SV.inv || len0 !== SV.inv.length || !idx) { idx = new Map(SV.inv.map(i => [i.id, i])); inv0 = SV.inv; len0 = SV.inv.length; } const it = idx.get(id); if (it) return it; idx = null; return SV.inv.find(i => i.id === id) || null; };
