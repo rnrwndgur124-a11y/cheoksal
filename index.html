@@ -18190,7 +18190,8 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
   const RDB = [{ n: '화염 뿔 마귀', d: '불을 두른 뿔 달린 마귀 · 2초마다 불꽃을 터뜨려요', k: 'rb_1', iv: 2, hf: .034 /* 12-23 16:35 자동 싸움 회의: 챗지피티 1.28 유지 · 제미나이 1.45 → 가운데 1.36(= .034) */ }, { n: '돌장승 거신', d: '팔 여럿 달린 거대 석상 · 느리지만 한 방이 아파요', k: 'rb_2', iv: 3.2, hf: .03875 /* 16:35 회의(둘 다 같은 답): 한 방 2.2배 → 1.55배. 권장 전투력인데 체력 8~14%만 남던 것 */ }, { n: '삼두 해태왕', d: '머리 셋 달린 거대 해태 · 세 머리가 번갈아 빠르게 물어요', k: 'rb_3', iv: 1.1, hf: .02325 /* 16:35 회의: 0.68배 → 챗지피티 0.95 · 제미나이 0.92 → 0.93배. 너무 쉬웠다(권장인데 체력 85% 남음) */ } /* 16:52 회장님 "지네는 징그럽다" → 삼두 해태왕 */];
   MV.TWN = TWN; MV.RDB = RDB;
   const TW = () => (SV.tw = SV.tw || { f: 0 }), RD = () => { const d = new Date().toDateString(); if (!SV.rd || SV.rd.d !== d) SV.rd = { d, n: 0, best: (SV.rd && SV.rd.best) || {} }; return SV.rd; };
-  const twRec = n => Math.round((MV.twBase || 10000) * Math.pow(MV.twGr || 1.12, n - 1)), twRew = n => { const b = 20 + n; /* 12-23 11:11 곡옥 공급 과잉: 20+4×층 → 20+층. 50층 누적 7,500 → 2,775 */ return { gem: n % 10 === 0 ? b * 3 : b, gold: twRec(n) * 3 }; };
+  /* 12-27 10:46 회장님 "풀강 기준이 맥스 · 그 전에 잡을 보스들도 투력 만들고 · 한계의 탑도 하드모드 넣어서 투력 올려놔": 일반 50층이 258만에서 끝나는데 국이연 맥스(신화 50강 + 빨간 별 10, 레벨 50)는 4억 2,888만 → 하드 1층 300만 ~ 50층 4억 2천만. MV._twH 가 1이면 하드 */
+  const twRec = n => MV._twH ? (v => { const k = Math.pow(10, Math.floor(Math.log10(v)) - 2); return Math.round(v / k) * k; })(3e6 * Math.pow(140, (n - 1) / 49)) : Math.round((MV.twBase || 10000) * Math.pow(MV.twGr || 1.12, n - 1)), twRew = n => { const b = (MV._twH ? 30 : 20) + n; /* 12-23 11:11 곡옥 공급 과잉: 20+4×층 → 20+층. 50층 누적 7,500 → 2,775 */ return { gem: n % 10 === 0 ? b * 3 : b, gold: twRec(n) * 3 }; };
   MV.twRec = twRec; MV.twRew = twRew;
   const CP = () => { try { return MV.cpNow ? MV.cpNow() : (+(String((document.querySelector('#idleHud .icp em') || {}).textContent || '0').replace(/[^0-9]/g, '')) || 1000); } catch (e) { return 1000; } };
   /* 싸움 판 */
@@ -18251,7 +18252,7 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
         else { const dn = q < .3 ? ease(q / .3) : 1; y += sz * .38 * (1 - dn); x += .7 * (1 - dn) - 2.4 * Math.sin(Math.min(1, q / .45) * Math.PI) ; rot = -.12 * (1 - dn) + .14 * (q > .3 && q < .7 ? Math.sin((q - .3) / .4 * Math.PI) : 0); if (q > .3) { const sq = Math.max(0, 1 - (q - .3) / .5); sy *= 1 - .18 * sq; sx *= 1 + .14 * sq; } }
         try { const fx = x - (A.size || 4) * .25 * fl; if (C.k === 'slam' && q > .3 && !C.d1) { C.d1 = 1; MV.dirt(fx - .6, e.z, 16, 1.1); } else if (C.k === 'wide' && q > .45 && !C.d1) { C.d1 = 1; MV.dirt(fx - 1.2, e.z, 10, .9); } else if (C.k === 'charge' && q < .6 && Math.random() < .55) MV.dirt(x, e.z, 2, .6); } catch (x9) {}
         if (q >= 1) A.act = null; }
-      const AN = A.an; let asp = 1, ak = 1.08; /* 12-22 20:27 회장님 "보스가 형태를 잃었다": 가만히 있을 때는 원래 보스 그림 그대로 두고, 공격을 준비하거나 공격하는 동안에만 동작 그림으로 바꾼다. 동작 그림 크기도 원래 그림과 같은 키가 되게 맞춘다 */ if (AN && AN.image && AN.image.width && (W || C)) { try { ak = (AN.image.height / 3) / (.8 * (A.tower ? 300 : 340)); } catch (x9) {} let fr = 0, fc = 0; if (W) { const p = Math.max(0, 1 - W.t / (W.T || .9)); if (W.k === 'charge') { fr = 2; fc = 0; } else { fr = 0; fc = Math.min(3, Math.floor(p * 4.2)); } } if (C) { const q = Math.min(1, C.t / C.T); if (C.k === 'charge') { fr = 2; fc = q < .2 ? 1 : q < .6 ? 2 : 3; } else { fr = 1; fc = Math.min(3, Math.floor(q * 4.6)); } }
+      const AN = A.an; let asp = 1, ak = 1.08; /* 12-22 20:27 회장님 "보스가 형태를 잃었다": 가만히 있을 때는 원래 보스 그림 그대로 두고, 공격을 준비하거나 공격하는 동안에만 동작 그림으로 바꾼다. 동작 그림 크기도 원래 그림과 같은 키가 되게 맞춘다 */ if (AN && AN.image && AN.image.width && (W || C)) { try { ak = (AN.image.height / 3) / ((MV.BOSSFH && MV.BOSSFH[A.img]) /* 12-27 픽셀랩 도트 보스: 그림판 속 서 있는 몸 높이(픽셀)를 표로 받는다 */ || .8 * (A.tower ? 300 : 340)); } catch (x9) {} let fr = 0, fc = 0; if (W) { const p = Math.max(0, 1 - W.t / (W.T || .9)); if (W.k === 'charge') { fr = 2; fc = 0; } else { fr = 0; fc = Math.min(3, Math.floor(p * 4.2)); } } if (C) { const q = Math.min(1, C.t / C.T); if (C.k === 'charge') { fr = 2; fc = q < .2 ? 1 : q < .6 ? 2 : 3; } else { fr = 1; fc = Math.min(3, Math.floor(q * 4.6)); } }
         if (SP.material.map !== AN) { SP.material.map = AN; SP.material.needsUpdate = true; } AN.offset.set(fc / 4, 1 - (fr + 1) / 3); asp = (AN.image.width / 4) / (AN.image.height / 3); rot *= .15; y *= .45; sx = 1 + (sx - 1) * .4; sy = 1 + (sy - 1) * .5; }
       else if (A.st0 && SP.material.map !== A.st0) { SP.material.map = A.st0; SP.material.needsUpdate = true; }
       if (A.enr) red = Math.max(red, .22 + .08 * Math.sin(now / 160));
@@ -18266,7 +18267,7 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
   /* 12-23 10:35 회장님 "권장 전투력이 있는데 걍 녹는다 · 보스레이드랑 탑 3명으로 맞춰서 안 했지": 보스 체력을 권장 전투력×고정값이 아니라 지금 셋이 실제로 내는 화력(MV.partyPow, 바위에서 맞춘 값)에서 셈한다.
      내 전투력이 권장과 같으면 sec초쯤 걸리고, 권장의 65%쯤이면 60초 안에 못 잡는다. 끄기: MV.ARHP3 = 0 */
   const arHp = (rec, cp, sec, old) => { try { /* 12-23 14:25 바위와 같은 까닭·같은 처방(챗지피티·제미나이 둘 다 "탑·토벌도 고정 체력으로 통일"): 보스 체력을 내 화력에 맞춰 늘리던 것(세질수록 보스도 단단해짐)을 층·난이도별 고정값으로. 값은 오늘 아침 맞춘 이어 달리기 계정과 같게(탑 = 권장×7.36, 토벌 = 권장×4.9). 예전 방식: MV.ARFIX = 0 */ if (MV.ARFIX === 1 /* 14:35 기본은 끔(아침 방식 유지) */ && MV.ARHP3 !== 0) return Math.max(100, Math.round(rec * (MV.ARF || .225 /* 14:35 .2726(아침 값 그대로)로 재니 권장 근처 46층이 44.7초(동료를 30%로 낮춘 뒤라 느려짐) → 36초쯤 되게 .225. 탑 = 권장×6.1, 토벌 = 권장×4.05 */) * sec)); if (MV.ARHP3 === 0 || !MV.partyPow) return old; const pw = MV.partyPow(); if (!(pw > 0)) return old; { let v9 = pw * (MV.ROCKC || .15) / .87 * (rec / Math.max(1, cp)) * sec; /* 12-23 14:40 바위와 같은 까닭: 셈한 화력(평타 기준)보다 실제로 훨씬 세게 치는 계정(회장님 계정은 1.5배)은 탑·토벌도 권장보다 높은 곳을 녹인다 → 도전에서 잰 실제 피해 곡선이 있으면 그걸로 셈한 값과 견줘 큰 쪽을 쓴다(약한 계정은 아침 값 그대로). 끄기 MV.ARFIT = 0 */ try { if (MV.ARFIT === 1 /* 14:55 기본 끔: 미달 벌점(MV.recPen)으로 대신한다 */ && MV.rockLearned && MV.rockLearned() && MV.partyCp) { const pc = MV.partyCp(); if (pc > 0) v9 = Math.max(v9, (rec / Math.max(1, cp)) * pc * MV.rockGAt(sec * .93)); } } catch (x) {} /* 14:55 전투력 미달 벌점: 국이연 전투력이 권장보다 낮으면 보스 체력 ÷ (전투력÷권장)³ */ try { if (MV.recPen) v9 /= MV.recPen(cp, rec, MV.ARPOW || 2); } catch (x) {} return Math.max(100, Math.round(v9)); } } catch (e) { return old; } };
-  MV.towerGo = (n) => { const rec = twRec(n), cp = CP(); const ok = MV.arenaGo({ tower: 1, img: 'tb_' + n, title: '한계의 탑 ' + n + '층 · ' + TWN[n - 1], intro: n + '층 보스가 나타났어요! 60초 안에 쓰러뜨리세요', hp: arHp(rec, cp, MV.TWSEC || 27, Math.round(rec * (MV.TWHP || 6.5))), iv: 2, hf: .025, hk: Math.min(3, Math.pow(rec / Math.max(1, cp), 2)), size: 4.2 + Math.min(1.8, n * .036), t: 60,
+  MV.towerGo = (n) => { const rec = twRec(n), cp = CP(); const ok = MV.arenaGo({ tower: 1, img: 'tb_' + n, title: '한계의 탑 ' + (MV._twH ? '하드 ' : '') + n + '층 · ' + TWN[n - 1], intro: n + '층 보스가 나타났어요! 60초 안에 쓰러뜨리세요', hp: arHp(rec, cp, MV.TWSEC || 27, Math.round(rec * (MV.TWHP || 6.5))), iv: 2, hf: .025, hk: Math.min(3, Math.pow(rec / Math.max(1, cp), 2)), size: 4.2 + Math.min(1.8, n * .036), t: 60,
       onEnd: (w) => { if (w) { const T = TW(), first = T.f < n; if (first) { T.f = n; const r = twRew(n); SV.gem = (SV.gem || 0) + r.gem; SV.gold = (SV.gold || 0) + r.gold; try { save(); } catch (e) {} try { sfx('chest'); } catch (e) {}
             win('pdArW', '<h3>' + n + '층 정복!</h3><p>' + TWN[n - 1] + ((c9 => (c9 >= 0xAC00 && c9 <= 0xD7A3 && (c9 - 0xAC00) % 28) ? '을' : '를')(String(TWN[n - 1]).charCodeAt(String(TWN[n - 1]).length - 1))) + ' 쓰러뜨렸어요</p><div class="rw"><span>곡옥 <b>+' + r.gem + '</b></span><span>엽전 <b>+' + fmt(r.gold) + '</b></span></div>' + (n < 50 ? '<div class="pdbtn" data-nx="1">' + (n + 1) + '층 도전</div> ' : '') + '<div class="pdbtn" data-cl="1" style="background:linear-gradient(#7a8494,#4a5262);color:#fff">사냥터로</div>', (e, W) => { if (e.target.closest('[data-nx]')) { W.remove(); setTimeout(() => MV.towerGo(n + 1), 300); } }); } }
         else { try { toast(n + '층 실패 · 더 강해져서 다시 도전해요', 2400); sfx('hurt'); } catch (e) {} } } }); if (!ok) { try { toast('지금은 도전할 수 없어요 · 두령전이나 다른 도전이 끝난 뒤 해 주세요', 2400); } catch (e) {} } };
@@ -18275,7 +18276,7 @@ MV.ch4Own = () => !!((SV.idle || {}).ch4 || (SV.pk9 || {}).pkCh4); /* 도전 보
   /* 17:22 회장님 "보스별로 이지 노말 하드 이렇게 나눠": 보스마다 세 단계, 단계마다 권장 전투력. 칸(10칸) 기준은 권장 전투력에 맞춰 고정(권장 전투력이면 6칸쯤, 강할수록 더 채움) · 보상은 이지 1배 · 노말 2배 · 하드 4배 */
   const DF = [['이지', 1, .8], ['노말', 2, 1.4], ['하드', 4, 2.2]], RREC = [[20000, 80000, 300000], [50000, 200000, 800000], [120000, 500000, 2000000]];
   MV.RREC = RREC; let selD = 0;
-  MV.raidDot = () => { try { const R = RD(), T = TW(), cp = CP(); const a = (SV.idle && SV.idle.cmpA) ? Math.max(0, RMAX() - R.n) : 0, t = (T.f < 50 && cp >= twRec(T.f + 1)) ? 1 : 0; return a || t ? (a ? '토벌 ' + a : '') + (a && t ? ' · ' : '') + (t ? '탑 ' + (T.f + 1) + '층' : '') : ''; } catch (e) { return ''; } }; /* 메뉴 레이드 칸에 할 수 있는 것 표시 */
+  MV.raidDot = () => { try { const R = RD(), T0 = TW(), cp = CP(), hd = T0.f >= 50 ? 1 : 0, T = hd ? (SV.twh || { f: 0 }) : T0, h0 = MV._twH; let rq = 0; try { MV._twH = hd; rq = T.f < 50 ? twRec(T.f + 1) : 0; } finally { MV._twH = h0; } const a = (SV.idle && SV.idle.cmpA) ? Math.max(0, RMAX() - R.n) : 0, t = (rq && cp >= rq) ? 1 : 0; return a || t ? (a ? '토벌 ' + a : '') + (a && t ? ' · ' : '') + (t ? (hd ? '하드 탑 ' : '탑 ') + (T.f + 1) + '층' : '') : ''; } catch (e) { return ''; } }; /* 메뉴 레이드 칸에 할 수 있는 것 표시 */
   MV.raidOpen = () => { const R = RD(), left = Math.max(0, RMAX() - R.n), cp = CP();
     const html = () => '<span class="pdax" data-cl="1">닫기</span><h3>보스 토벌</h3><p>셋이서 거대 보스를 60초 안에 쓰러뜨려요 · 못 쓰러뜨리면 보상이 없어요<br>' + (MV.ARAUTO === 0 ? '국이연은 ◀ ▶ 로 움직여 빨간 공격을 피할 수 있어요' : '셋이 함께 자동으로 싸워요 · 보스의 공격은 셋이 함께 맞아요') + '</p>' +
       '<div class="dfs">' + DF.map((d, k) => '<i data-df="' + k + '" class="' + (k === selD ? 'on' : '') + '">' + d[0] + '<small>보상 ' + d[1] + '배</small></i>').join('') + '</div><div class="rg">' +
@@ -19988,6 +19989,7 @@ try { Object.assign(window.GLB || (window.GLB = {}), {"bg_tower": "bgt/tower.web
     '#pdDkB .bts{display:flex;justify-content:center;gap:12px;margin-top:12px}#pdDkB .bts i{font-style:normal;cursor:pointer;min-width:150px;padding:9px 16px 6px;border-radius:999px;font-size:19px;color:#fff;background:linear-gradient(#7a8494,#4a5262);border:2px solid #e8edf5;box-shadow:0 3px 0 #1c2230}#pdDkB .bts i.go{background:linear-gradient(#67bccf,#3a7f92);border-color:#c6eef6}#pdDkB .bts i.off{filter:grayscale(1);opacity:.5;cursor:default}';
   document.head.appendChild(st);
 
+  { const s8 = document.createElement('style'); s8._dk = 1; s8._mp = 1; s8.textContent = '.pdkTab.pdhd i{cursor:pointer}.pdkTab.pdhd i.lk{opacity:.5}.pdkTab.pdhd i.hd{background:linear-gradient(#d8483c,#8d1f1c)!important;color:#fff!important;border-color:#ffb0a0!important}.pdhdT{color:#ff7a66}body.pdtwH::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:54;background:radial-gradient(ellipse at 50% 46%,transparent 58%,rgba(190,20,20,.42) 130%)}'; document.head.appendChild(s8); }
   const mk = (id, cls, on) => { const o = document.getElementById(id); if (o) o.remove(); const W = document.createElement('div'); W.id = id; if (cls) W.className = cls; (document.getElementById('app') || document.body).appendChild(W);
     for (const en of ['pointerdown', 'pointerup', 'mousedown', 'touchstart']) W.addEventListener(en, e => e.stopPropagation()); W.addEventListener('click', e => { e.stopPropagation(); try { on && on(e, W); } catch (x) { console.log('dk2 click ' + x); } }); return W; };
   const rm = id => { const o = document.getElementById(id); if (o) o.remove(); };
@@ -20001,34 +20003,37 @@ try { Object.assign(window.GLB || (window.GLB = {}), {"bg_tower": "bgt/tower.web
   const BUFS = [{ k: 'w', n: '전사 피해량 증가' }, { k: 'a', n: '궁수 피해량 증가' }, { k: 'm', n: '마법사 피해량 증가' }, { k: 'd', n: '받는 피해 감소' }]; /* 챗지피티 안의 치명타 확률 · 필살기 피해는 뺌: 싸움 중 능력치가 매 순간 다시 셈해져 탑 안에서만 확실히 걸 방법이 없었다(재 보니 치명타가 그대로였다) */
   const weekBuf = () => { const w = WEEK(), n = BUFS.length, out = []; for (let i = 1; i < n; i++) out.push(BUFS[(w + i) % n]); return out; }; /* 회의: 매주 직전 주와 다른 조합 → 주마다 빠지는 것이 하나씩 돌아간다 */
   MV.twWeekBuf = weekBuf;
-  const TW = () => { const T = (SV.tw = SV.tw || { f: 0 }), w = WEEK(); if (T.wk !== w) { T.wk = w; T.wkF = T.f || 0; T.wkC = 0; } return T; };
+  const TW = () => { const T = MV._twH ? (SV.twh = SV.twh || { f: 0 }) : (SV.tw = SV.tw || { f: 0 }), w = WEEK(); if (T.wk !== w) { T.wk = w; T.wkF = T.f || 0; T.wkC = 0; } return T; };
   const wkRew = T => { let g = 0, y = 0; for (let n = 1; n <= (T.wkF || 0); n++) { const r = MV.twRew(n); g += r.gem; y += r.gold; } return { gem: Math.floor(g * (MV.twWkGem == null ? .1 : MV.twWkGem)), gold: y }; };
-  let twSel = 0, twAuto = 0, twHelp = 0;
+  let twSel = 0, twAuto = 0, twHelp = 0, twHd = null; /* 하드 모드: 일반 50층을 다 깨면 열린다. 층수는 SV.twh 에 따로 */
+  const hdOpen = () => !!(MV.HDALL || (SV.tw && SV.tw.f >= 50)), hdSet = h => { twHd = MV._twH = h ? 1 : 0; };
+  const gearLv = v => v < 1.5e6 ? '' : '<br>이 보스에 맞는 장비 · ' + (v <= 7e6 ? '유니크 강화' : v <= 1.06e7 ? '유니크 풀강' : v <= 4.1e7 ? '레전드리 강화' : v <= 6.3e7 ? '레전드리 풀강' : v <= 2.79e8 ? '신화 강화' : '신화 풀강');
   const twDraw = W => { const T = TW(), next = Math.min(50, (T.f || 0) + 1), done = (T.f || 0) >= 50, cp = CP(); if (!twSel || twSel > Math.min(50, next + 0)) twSel = done ? 50 : next; const n = twSel, rec = MV.twRec(n), r = MV.twRew(n), sc = (MV.TWS || {})[n] || {}, el = sc.el || 'none', cleared = n <= (T.f || 0), sg = sigs(sc), wk = wkRew(T), bf = weekBuf();
     let fl = ''; for (let F = 1; F <= 50; F++) { if (F > next) { fl += '<div class="pdkF lk">' + F + '층 · 잠김</div>'; continue; } const im = GL()['tb_' + F]; fl += '<div class="pdkF' + (F === n ? ' sel' : '') + (F <= (T.f || 0) ? ' ok' : '') + '" data-f="' + F + '">' + (im ? '<img src="' + im + '" alt="">' : '') + '<div>' + F + '층<small>' + MV.TWN[F - 1] + '</small></div><u>' + (F <= (T.f || 0) ? '정복' : '도전') + '</u></div>'; }
     const bi = GL()['tb_' + n];
-    W.innerHTML = '<div class="pdkH"><span class="pdkBk" data-dkx="1">‹</span>한계의 탑<span class="pdkQ" data-q="1">?</span><span class="pdkCp">내 전투력 ' + fm(cp) + ' · 최고 ' + (T.f || 0) + '층</span></div>' +
+    W.innerHTML = '<div class="pdkH"><span class="pdkBk" data-dkx="1">‹</span>한계의 탑<span class="pdkQ" data-q="1">?</span><span class="pdkTab pdhd"><i data-hd="0" class="' + (MV._twH ? '' : 'on') + '">일반</i><i data-hd="1" class="' + (MV._twH ? 'on hd' : hdOpen() ? '' : 'lk') + '">하드</i></span><span class="pdkCp">내 전투력 ' + fm(cp) + ' · 최고 ' + (T.f || 0) + '층</span></div>' +
       '<div class="pdkL">' + fl + '</div>' +
-      '<div class="pdkM">' + (bi ? '<img src="' + bi + '" alt="">' : '') + (sg.length ? '<em>보스 특기 · ' + sg.join(' · ') + '</em>' : '') + '</div>' +
-      '<div class="pdkR"><h3>' + n + '층 ' + MV.TWN[n - 1] + '<span class="pdkE" style="color:' + EC[el] + ';border-color:' + EC[el] + '">' + (EK[el] || '무') + ' 속성</span></h3>' +
+      '<div class="pdkM">' + (bi ? '<img src="' + bi + '" alt="">' : '') + (sg.length || gearLv(rec) ? '<em>' + (sg.length ? '보스 특기 · ' + sg.join(' · ') : '') + gearLv(rec) + '</em>' : '') + '</div>' +
+      '<div class="pdkR"><h3>' + (MV._twH ? '<b class="pdhdT">하드</b> ' : '') + n + '층 ' + MV.TWN[n - 1] + '<span class="pdkE" style="color:' + EC[el] + ';border-color:' + EC[el] + '">' + (EK[el] || '무') + ' 속성</span></h3>' +
         '<div class="pdkI"><span>제한 시간</span><b>01:00</b></div><div class="pdkI"><span>권장 전투력 <b>' + fm(rec) + '</b></span><span>내 전투력 <b class="' + (cp >= rec ? 'good' : 'bad') + '">' + fm(cp) + '</b></span></div>' +
         '<div class="pdkS">보상 · 처음 깰 때 한 번' + (n % 10 === 0 ? ' · 10층마다 곡옥 3배' : '') + '</div><div class="pdkW' + (cleared ? ' dim' : '') + '"><span>' + gemI() + '곡옥 ' + r.gem + '</span><span>' + goldI() + '엽전 ' + fm(r.gold) + '</span>' + (cleared ? '<small>이미 받았어요</small>' : '') + '</div>' +
         '<div class="pdkS">이번 주 다시 받는 보상</div><div class="pdkW">' + ((T.wkF || 0) > 0 ? '<small>지난주까지 깬 ' + T.wkF + '층 몫<br>곡옥 ' + wk.gem + ' · 엽전 ' + fm(wk.gold) + '</small><div class="pdkBt' + (T.wkC ? ' off' : '') + '" data-wk="1" style="margin-left:auto">' + (T.wkC ? '받았어요' : '한 번에 받기') + '</div>' : '<small>이번 주에 깬 층은 다음 주 월요일부터<br>매주 한 번 다시 받아요</small>') + '</div>' +
         '<div class="pdkS">이번 주 강화 효과 · 탑 안에서만</div>' + bf.map(b => '<div class="pdkU">' + b.n + '</div>').join('') +
         '<div class="pdkCk' + (twAuto ? ' on' : '') + '" data-au="1"><i></i>다음 층 자동 진행</div>' +
         '<div class="pdkGo' + (n > next ? ' off' : '') + '" data-go="1">' + (cleared ? '다시 싸워 보기<small>이미 깬 층 · 보상 없음</small>' : n > next ? '아래층부터 깨세요' : '입장하기') + '</div></div>' +
-      (twHelp ? '<div class="pdkHelp" data-q="1">층마다 다른 보스를 60초 안에 쓰러뜨리면 다음 층이 열려요. 진량화 · 문다람과 셋이 자동으로 싸워요.<br>보상은 층마다 처음 깰 때 한 번 받아요.<br>매주 월요일 0시에 새 주가 시작돼요. 지난주까지 깬 층 몫을 한 번에 다시 받고(곡옥은 10분의 1), 강화 효과 3가지가 바뀌어요.<br>지면 사냥터는 그대로예요.</div>' : '');
+      (twHelp ? '<div class="pdkHelp" data-q="1">층마다 다른 보스를 60초 안에 쓰러뜨리면 다음 층이 열려요. 진량화 · 문다람과 셋이 자동으로 싸워요.<br>보상은 층마다 처음 깰 때 한 번 받아요.<br>매주 월요일 0시에 새 주가 시작돼요. 지난주까지 깬 층 몫을 한 번에 다시 받고(곡옥은 10분의 1), 강화 효과 3가지가 바뀌어요.<br>일반 50층을 모두 깨면 <b>하드</b>가 열려요. 보스가 더 빠르고 아프게 때리고, 50층은 신화 장비를 끝까지 키워야 깰 수 있어요.<br>지면 사냥터는 그대로예요.</div>' : '');
     try { const c = W.querySelector('.pdkF.sel'); if (c && !W._sc) { W._sc = 1; W.querySelector('.pdkL').scrollTop = Math.max(0, c.offsetTop - 120); } else if (W._st != null) W.querySelector('.pdkL').scrollTop = W._st; } catch (e) {} };
-  const twOpen = () => { twHelp = 0; const W = mk('pdDkT', 'pdDk', (e, W) => { const t = e.target; try { W._st = W.querySelector('.pdkL').scrollTop; } catch (x) {}
+  const twOpen = () => { twHelp = 0; if (twHd == null) twHd = (hdOpen() && SV.twh && SV.twh.f > 0) ? 1 : 0; MV._twH = twHd; if (MV._twH && !hdOpen()) hdSet(0); const W = mk('pdDkT', 'pdDk', (e, W) => { const t = e.target; MV._twH = twHd; try { W._st = W.querySelector('.pdkL').scrollTop; } catch (x) {}
+      const hd = t.closest('[data-hd]'); if (hd) { const h = +hd.dataset.hd; if (h === (MV._twH ? 1 : 0)) return; if (h && !hdOpen()) { say('일반 50층을 모두 깨면 하드가 열려요 · 지금 ' + ((SV.tw || {}).f || 0) + '층', 2200); snd('hurt'); return; } hdSet(h); twSel = 0; W._sc = 0; W._st = null; snd('ui'); twDraw(W); return; }
       if (t.closest('[data-dkx]')) { snd('ui'); W.remove(); return; } if (t.closest('[data-q]')) { twHelp = !twHelp; snd('ui'); twDraw(W); return; }
       const f = t.closest('[data-f]'); if (f) { twSel = +f.dataset.f; snd('ui'); twDraw(W); return; }
       if (t.closest('[data-au]')) { twAuto = twAuto ? 0 : 1; snd('ui'); twDraw(W); return; }
       if (t.closest('[data-wk]')) { const T = TW(); if (T.wkC || !(T.wkF > 0)) return; const r = wkRew(T); T.wkC = 1; SV.gem = (SV.gem || 0) + r.gem; SV.gold = (SV.gold || 0) + r.gold; sv(); snd('chest'); say('이번 주 탑 보상을 받았어요 · 곡옥 ' + r.gem + ' · 엽전 ' + fm(r.gold), 2600); twDraw(W); return; }
       if (t.closest('[data-go]')) { const T = TW(), next = Math.min(50, (T.f || 0) + 1); if (twSel > next) return; snd('ui'); twGo(twSel); return; } });
     if (GL().bg_tower) W.style.backgroundImage = 'url(' + GL().bg_tower + ')'; twDraw(W); };
-  const twGo = n => { const c = MV._dk2 = { kind: 'tower', n, buf: weekBuf().map(b => b.k), dm: {}, el: 0, t0: performance.now() };
+  const twGo = n => { const c = MV._dk2 = { kind: 'tower', n, hd: MV._twH = twHd ? 1 : 0, buf: weekBuf().map(b => b.k), dm: {}, el: 0, t0: performance.now() };
     try { MV.towerGo(n); } catch (e) { console.log('dk2 tw ' + e); } if (!c.on) { if (MV._dk2 === c) MV._dk2 = null; say(MV._down ? '국이연이 쓰러져 있어요 · 일어난 뒤에 도전해요' : '지금은 도전할 수 없어요 · 두령전이나 다른 도전이 끝난 뒤 해 주세요', 2400); return false; } critOn(c, 1);
-    rm('pdDkT'); rm('pdDkB'); hideMini(); note('한계의 탑', n + '층 · ' + MV.TWN[n - 1]); return true; };
+    rm('pdDkT'); rm('pdDkB'); hideMini(); document.body.classList.toggle('pdtwH', !!c.hd); note('한계의 탑' + (c.hd ? ' · 하드' : ''), n + '층 · ' + MV.TWN[n - 1]); return true; };
   /* 12-24 11:35 보스전 영상 회의(9.7 · 9.5 → "결과 창 위로 천궁 낙화가 뜬다. 두령이 죽는 즉시 뒤따르는 필살기는 취소, 남은 그림은 0.15초 안에 지워라"):
      싸움이 끝나는 순간 ① 줄 서 있던 동료 필살기를 막고(MV._ultStop) ② 떠 있는 필살기 그림 · 어둠 · 번쩍임 · 검기를 바로 지운다. 필살기가 다 끝나면 풀린다. 예전: MV.ULTSTOP = 0 */
   const ultStop = () => { try { if (MV.ULTSTOP === 0) return; /* 필살기가 이어지는 중이었을 때만 뒤따르는 동료 필살기를 6초 막는다(5차: 막음을 일찍 풀어 4초 뒤 결과 창 위로 뇌전 부적이 떴다) */ MV._ultStop = MV._ultHold ? performance.now() + 6000 : 0; document.body.classList.add('pdultx'); try { MV._wv && (MV._wv.length = 0); MV.pxDimOff && MV.pxDimOff(); MV._hfx && (MV._hfx.length = 0); } catch (x) {} try { const cv = document.getElementById('gl'); if (cv) cv.style.filter = ''; } catch (x) {}
@@ -20036,17 +20041,17 @@ try { Object.assign(window.GLB || (window.GLB = {}), {"bg_tower": "bgt/tower.web
     let n = 0; const iv = setInterval(() => { try { n++; const cv = document.getElementById('gl'); if (cv && cv.style.filter) cv.style.filter = ''; if (n > 100) clearInterval(iv); } catch (x) { clearInterval(iv); } }, 60); } catch (e) {} };
   try { const st = document.createElement('style'); st._dk = 1; st._mp = 1; st.textContent = 'body.pdultx #pdUltCut,body.pdultx #pdUltDim,body.pdultx #pdUltFl{display:none!important}body.pdultx #bigN{visibility:hidden}body.pdultx .pdfly{display:none!important}'; document.head.appendChild(st); } catch (e) {}
   const gBack = c => { const f = () => { try { if (c.g0 != null && !MV._dk2) SV.idle.ult.g = c.g0; } catch (x) {} }; f(); setTimeout(f, 120); };
-  const twEnd = (c, w) => { ultStop(); if (MV._dk2 === c) MV._dk2 = null; gBack(c); critOn(c, 0); const n = c.n, T = TW(); let rw = null, first = 0;
+  const twEnd = (c, w) => { MV._twH = c.hd; document.body.classList.remove('pdtwH'); ultStop(); if (MV._dk2 === c) MV._dk2 = null; gBack(c); critOn(c, 0); const n = c.n, T = TW(); let rw = null, first = 0;
     if (w) { if ((T.f || 0) < n) { first = 1; T.f = n; rw = MV.twRew(n); SV.gem = (SV.gem || 0) + rw.gem; SV.gold = (SV.gold || 0) + rw.gold; } sv(); snd('chest'); } else snd('hurt');
     const canNext = w && n < 50, auto = canNext && twAuto && !MV._down;
-    band({ sm: '한계의 탑 ' + n + '층', ti: w ? MV.TWN[n - 1] + ' 정복!' : MV.TWN[n - 1] + '에게 졌어요', tm: w ? '걸린 시간 ' + mmss(c.el) : '', gr: w ? '' : '실패', fail: !w,
-      rw: rw ? '<span>' + gemI() + '곡옥 +' + rw.gem + '</span><span>' + goldI() + '엽전 +' + fm(rw.gold) + '</span>' : '', nt: w ? (first ? '' : '이미 깬 층이라 보상은 없어요') : '더 강해져서 다시 도전해요 · 사냥터는 그대로예요',
+    band({ sm: '한계의 탑 ' + (c.hd ? '하드 ' : '') + n + '층', ti: w ? MV.TWN[n - 1] + ' 정복!' : MV.TWN[n - 1] + '에게 졌어요', tm: w ? '걸린 시간 ' + mmss(c.el) : '', gr: w ? '' : '실패', fail: !w,
+      rw: rw ? '<span>' + gemI() + '곡옥 +' + rw.gem + '</span><span>' + goldI() + '엽전 +' + fm(rw.gold) + '</span>' : '', nt: w ? (first ? (!c.hd && n === 50 ? '<b>하드 모드가 열렸어요!</b>' : '') : '이미 깬 층이라 보상은 없어요') : '더 강해져서 다시 도전해요 · 사냥터는 그대로예요',
       bts: (w ? (canNext ? '<i class="go" data-b="next">' + (n + 1) + '층 도전</i>' : '') : '<i class="go" data-b="re">다시 도전</i>') + '<i data-b="list">탑 목록</i><i data-b="out">나가기</i>', auto: auto ? 1.5 : 0, autoTx: (n + 1) + '층으로 올라가요',
       on: b => { if (b === 'next') { twSel = n + 1; if (!twGo(n + 1)) twOpen(); } else if (b === 're') { if (!twGo(n)) twOpen(); } else if (b === 'list') { twSel = Math.min(50, (TW().f || 0) + 1); twOpen(); } } }); };
 
   /* ── 레이드(보스 토벌) ── */
-  const R45 = [[1e6, 3e6], [2.5e6, 7.5e6], [6e6, 1.8e7]], GMUL = [1, 2, 4, 5, 6];
-  const REC = (i, s) => s < 3 ? MV.RREC[i][s] : R45[i][s - 3], GEM = s => s < 3 ? (MV.RDGEM || 15) * [1, 2, 4][s] : 60;
+  const R45 = [[1e6, 3e6, 1e7, 2.2e7, 5e7, 1.2e8, 2.8e8], [2.5e6, 7.5e6, 1.8e7, 4e7, 9e7, 2e8, 3.5e8], [6e6, 1.8e7, 3.5e7, 6.2e7, 1.5e8, 2.75e8, 4.2e8]], GMUL = [1, 2, 4, 5, 6, 6, 6, 6, 6, 6], RSMAX = 9; /* 12-27 6~10단계: 유니크 풀강 → 레전드리 풀강(삼두 해태왕 7단계) → 신화 풀강(10단계 4억 2천만)까지 잡을 보스를 채움 */
+  const REC = (i, s) => s < 3 ? MV.RREC[i][s] : R45[i][s - 3], GEM = s => s < 3 ? (MV.RDGEM || 15) * [1, 2, 4][s] : 60 + 10 * Math.max(0, s - 4);
   const GR = [['S', 15, 1.5, 1.1], ['A', 22, 1.3, 1.05], ['B', 35, 1.15, 1], ['C', 50, 1.05, 1], ['D', 61, 1, 1]]; /* 12-24 11:35 필살기 50% 시작으로 바꾸고 다시 잼(권장 전투력 6판: 19.7~30.8초, 평균 24초) → 챗지피티: 권장이면 B가 기본이게 A 25→22 · B 40→35초, 배수는 그대로 */ /* 12-24 09:25 재측정(권장 전투력 · 깨끗한 입장 10번: 23.7~36.5초, 평균 32.7) → 챗지피티: 권장 전투력이면 B가 맞다, B 35→40 · C 45→50초 */
   const rdRew = (i, s, gi, tk) => ({ gem: Math.floor(GEM(s) * GR[gi][3]) * tk, gold: Math.round(REC(i, s) * 14 * GMUL[s] * GR[gi][2]) * tk });
   MV.rdRew2 = rdRew; MV.rdGrades = GR;
@@ -20059,9 +20064,9 @@ try { Object.assign(window.GLB || (window.GLB = {}), {"bg_tower": "bgt/tower.web
     if (rdT > Math.max(1, K.n)) rdT = Math.max(1, Math.min(3, K.n)); const use = Math.min(rdT, K.n), rw = rdRew(rdB, rdS, rdG, 1), im = GL()[b.k];
     W.innerHTML = '<div class="pdkH"><span class="pdkBk" data-dkx="1">‹</span>보스 토벌<span class="pdkQ" data-q="1">?</span><span class="pdkTab"><i class="on">레이드</i></span><span class="pdkCp">제한 시간 01:00 · 오늘 남은 입장 ' + left + ' / ' + ENT() + '</span></div>' +
       '<div class="pdkL">' + B.map((x, i) => '<div class="pdkF' + (i === rdB ? ' sel' : '') + '" data-rb="' + i + '">' + (GL()[x.k] ? '<img src="' + GL()[x.k] + '" alt="">' : '') + '<div>' + x.n + '<small>' + (EK[((MV.TWRS || {})[x.k] || {}).el] || '무') + ' 속성</small></div></div>').join('') + '</div>' +
-      '<div class="pdkM">' + (im ? '<img src="' + im + '" alt="">' : '') + '<em>' + b.d + (sg.length ? '<br>보스 특기 · ' + sg.join(' · ') : '') + '</em></div>' +
+      '<div class="pdkM">' + (im ? '<img src="' + im + '" alt="">' : '') + '<em>' + b.d + (sg.length ? '<br>보스 특기 · ' + sg.join(' · ') : '') + gearLv(rec) + '</em></div>' +
       '<div class="pdkR"><h3>' + b.n + '<span class="pdkE" style="color:' + EC[el] + ';border-color:' + EC[el] + '">' + (EK[el] || '무') + ' 속성</span></h3>' +
-        '<div class="pdkSt"><i data-st="-1" class="' + (rdS <= 0 ? 'off' : '') + '">◀</i><span>' + (rdS + 1) + '단계</span><i data-st="1" class="' + (rdS >= 4 ? 'off' : '') + '">▶</i></div>' +
+        '<div class="pdkSt"><i data-st="-1" class="' + (rdS <= 0 ? 'off' : '') + '">◀</i><span>' + (rdS + 1) + '단계</span><i data-st="1" class="' + (rdS >= RSMAX ? 'off' : '') + '">▶</i></div>' +
         '<div class="pdkI"><span>권장 전투력 <b>' + fm(rec) + '</b></span><span>내 전투력 <b class="' + (cp >= rec ? 'good' : 'bad') + '">' + fm(cp) + '</b></span></div>' +
         '<div class="pdkS">보상 · 빨리 쓰러뜨릴수록 높은 등급</div><div class="pdkG">' + GR.map((g, k) => '<i data-g="' + k + '" class="' + (k === rdG ? 'on' : '') + '">' + g[0] + '</i>').join('') + '</div>' +
         '<div class="pdkW"><span>' + gemI() + '곡옥 ' + rw.gem + '</span><span>' + goldI() + '엽전 ' + fm(rw.gold) + '</span><small>' + (rdG === 0 ? '15초 안에' : GR[rdG][0] + ' · ' + (rdG === 4 ? 60 : GR[rdG][1]) + '초 안에') + '<br>티켓 1장 기준</small></div>' +
@@ -20073,7 +20078,7 @@ try { Object.assign(window.GLB || (window.GLB = {}), {"bg_tower": "bgt/tower.web
   const rdOpen = () => { rdHelp = 0; const W = mk('pdDkR', 'pdDk', (e, W) => { const t = e.target;
       if (t.closest('[data-dkx]')) { snd('ui'); W.remove(); return; } if (t.closest('[data-q]')) { rdHelp = !rdHelp; snd('ui'); rdDraw(W); return; }
       const b = t.closest('[data-rb]'); if (b) { rdB = +b.dataset.rb; snd('ui'); rdDraw(W); return; }
-      const s = t.closest('[data-st]'); if (s) { const v = rdS + (+s.dataset.st); if (v < 0 || v > 4) return; rdS = v; snd('ui'); rdDraw(W); return; }
+      const s = t.closest('[data-st]'); if (s) { const v = rdS + (+s.dataset.st); if (v < 0 || v > RSMAX) return; rdS = v; snd('ui'); rdDraw(W); return; }
       const g = t.closest('[data-g]'); if (g) { rdG = +g.dataset.g; snd('ui'); rdDraw(W); return; }
       const k = t.closest('[data-tk]'); if (k) { if (+k.dataset.tk > TK().n) return; rdT = +k.dataset.tk; snd('ui'); rdDraw(W); return; }
       if (t.closest('[data-go]')) { if (RD().n >= ENT()) { say('오늘 입장을 다 했어요 · 내일 다시 와요', 2200); snd('hurt'); return; } snd('ui'); if (!rdGo(rdB, rdS, rdT)) rdDraw(W); return; } });
@@ -20089,7 +20094,7 @@ try { Object.assign(window.GLB || (window.GLB = {}), {"bg_tower": "bgt/tower.web
     band({ sm: b.n + ' ' + (c.s + 1) + '단계', ti: w ? '토벌 보상' : '토벌 실패', tm: w ? '걸린 시간 ' + mmss(sec) : '', gr: w ? GR[gi][0] : '실패', fail: !w, cap: w ? '결과' : '',
       rw: rw ? '<span>' + gemI() + '곡옥 +' + rw.gem + '</span><span>' + goldI() + '엽전 +' + fm(rw.gold) + '</span>' : '',
       nt: (w ? (used > 0 ? '티켓 ' + used + '장 사용 · 남은 티켓 ' + TK().n + '장' : '연습이라 보상은 없어요 · 티켓은 매일 ' + TKDAY() + '장씩 채워져요') + (rec9 ? (prev ? '<br><b>새 기록!</b> 전 기록 ' + GR[prev.g][0] + ' · ' + prev.t + '초' : '<br><b>첫 기록!</b>') : (prev ? '<br>최고 기록 ' + GR[prev.g][0] + ' · ' + prev.t + '초' : '')) : '60초 안에 쓰러뜨리지 못했어요 · 보상이 없고 티켓은 그대로예요'), ct,
-      bts: '<i class="go' + (left > 0 ? '' : ' off') + '" data-b="re">다시 도전</i>' + (w && c.s < 4 ? '<i class="' + (left > 0 ? '' : 'off') + '" data-b="next">다음 단계</i>' : '') + '<i data-b="list">보스 목록</i><i data-b="out">나가기</i>',
+      bts: '<i class="go' + (left > 0 ? '' : ' off') + '" data-b="re">다시 도전</i>' + (w && c.s < RSMAX ? '<i class="' + (left > 0 ? '' : 'off') + '" data-b="next">다음 단계</i>' : '') + '<i data-b="list">보스 목록</i><i data-b="out">나가기</i>',
       on: bt => { if (bt === 're' || bt === 'next') { if (RD().n >= ENT()) { say('오늘 입장을 다 했어요', 1800); return false; } rdB = c.i; rdS = bt === 'next' ? c.s + 1 : c.s; if (!rdGo(rdB, rdS, rdT)) rdOpen(); } else if (bt === 'list') { rdB = c.i; rdS = c.s; rdOpen(); } } }); };
 
   /* 결과 띠 */
@@ -20124,7 +20129,7 @@ try { Object.assign(window.GLB || (window.GLB = {}), {"bg_tower": "bgt/tower.web
   const _to = MV.towerOpen, _ro = MV.raidOpen;
   MV.towerOpen = function () { if (MV.DK2 === 0) return _to.apply(this, arguments); snd('ui'); twOpen(); };
   MV.raidOpen = function () { if (MV.DK2 === 0) return _ro.apply(this, arguments); snd('ui'); rdOpen(); };
-  MV.dk2 = { twOpen, rdOpen, twGo, rdGo, TK, TW, wkRew };
+  MV.dk2 = { twOpen, rdOpen, twGo, rdGo, TK, TW, wkRew, hdSet, REC };
 } catch (e) { console.log('dk2 ' + e); } })();
 
 /* ═════════ 2026-12-24 01:49 회장님 "우리 화면 밑에 부분 좀 맘에 안 들거든 · 홈 화면 하단 · 모바일 게임 유튜브 하단 보고 참고해서 챗지피티랑 토론하고 완벽하게 · 촌스럽게 하지 말고":
@@ -22008,8 +22013,8 @@ img.gi.ki{border-radius:16%;object-fit:contain}img.gi.kult{box-shadow:0 0 0 2px 
     shape: { 1: [1, 1.45], 2: [1, 1.3, 1.7], 3: [.95, 1.3, 1.8], 4: [.9, 1.3, 1.9], 5: [.9, 1.15, 1.45, 1.95], 6: [.9, 1.15, 1.45, 2] },
     g: { 1: .88, 2: .94, 3: 1, 4: 1, 5: 1.03, 6: 1.05 } /* 층 전체 피해: 예전 값의 몇 배인가. 아래층은 조금 순하게, 위층은 조금 세게 */,
     iv: { 1: [1, .7], 2: [1, .85, .7], 3: [1, .85, .68], 4: [1, .82, .66], 5: [1, .88, .76, .64], 6: [1, .88, .76, .62] },
-    sec: { 1: 26.5, 2: 26, 3: 26, 4: 26, 5: 25.5, 6: 25.5 } /* 새 기술의 은신·묶기 때문에 1~2.5초 길어진 만큼 보스 체력을 조금 줄인다(재 본 값) */, once: { 3: .34, 4: .36, 6: .08 }, hfMax: 1, burst: .38, bt: .08,
-    fk: { 7: .8, 21: .93, 37: .92, 39: .88, 46: .88 } /* 50층을 두 번씩 재서 같은 구간 평균보다 유난히 아픈 층만 낮춘다 */ }, MV.TWPHCF || {});
+    sec: { 1: 26.5, 2: 26, 3: 26, 4: 26, 5: 25.5, 6: 25.5 } /* 새 기술의 은신·묶기 때문에 1~2.5초 길어진 만큼 보스 체력을 조금 줄인다(재 본 값) */, once: { 3: .34, 4: .36, 6: .08 }, hdG: [1.4, 3.1] /* 하드 1층 → 50층 피해 배수: 풀강 방어구는 최대 체력이 커서 한 방이 덜 아프므로 위로 갈수록 세게(실제 풀강 계정으로 잼) */, hdIv: .85, hfMax: 1, burst: .38, bt: .08,
+    sf: { 4: .85, 8: .92, 21: .9, 24: .86, 25: .93, 29: .89, 30: .82, 32: .91, 35: .88, 38: .92, 47: .95, 48: .94 } /* 12-27 실제 입장 길로 재서 유난히 긴 층만 보스 체력을 줄인다 */, fk: { 7: .7, 21: .82, 30: .9, 37: .92, 39: .88, 46: .88, 47: .87 } /* 50층을 두 번씩 재서 같은 구간 평균보다 유난히 아픈 층만 낮춘다 */ }, MV.TWPHCF || {});
   /* 층마다: p = 뒤 마당들 [뜨는 말, 순서표(b = 첫 마당 순서표)], once = 중간에 한 번 쓰는 큰 기술 */
   const D = {
     1: { p: [['붉은 도깨비가 방망이를 고쳐 쥐었다!', b => [b[2], b[0], b[2], b[1]]]] },
@@ -22134,8 +22139,8 @@ img.gi.ki{border-radius:16%;object-fit:contain}img.gi.kult{box-shadow:0 0 0 2px 
   /* 마당이 바뀔 때: 초당 피해 · 간격 · (마지막 마당이면) 붉어짐 */
   const phase = (A) => { const sc = A.scr, n = A.twN || 0, t = TIER(n), pi = Math.min(A.pi || 0, sc.ph.length - 1); A.phSet = pi; if (A.iv0 == null) A.iv0 = sc.iv || A.iv || 2;
     if (pi > 0 && pi === sc.ph.length - 1) A.enr = 1;
-    const ivK = (CF.iv[t] || [])[pi] || 1, k = ks(sc, n)[pi] || 1; A.iv = A.iv0 * ivK;
-    A.nrm = one(sc, n, sc.ph[pi].rot, A.iv0 * ivK) * k / (A.enr ? 1.25 : 1);
+    const ivK = (CF.iv[t] || [])[pi] || 1, hd = A.hd9 == null ? (A.hd9 = MV._twH ? 1 : 0) : A.hd9 /* 하드: 더 자주, 더 아프게 */, k = (ks(sc, n)[pi] || 1) * (hd ? CF.hdG[0] + (CF.hdG[1] - CF.hdG[0]) * (n - 1) / 49 : 1), iq = ivK * (hd ? CF.hdIv : 1); A.iv = A.iv0 * iq;
+    A.nrm = one(sc, n, sc.ph[pi].rot, A.iv0 * iq) * k / (A.enr ? 1.25 : 1);
     if (pi > 0) { let r = 0; const nm = sc.ph[pi].nm || '', L = sc.ph.length, two = /마당/.test(nm), lab = two ? nm.split(' · ')[0] : (L === 2 ? '분노' : pi === L - 1 ? '마지막 마당' : ['', '둘째 마당', '셋째 마당', '넷째 마당'][pi] || ''), nar = two ? (nm.split(' · ')[1] || nm) : nm;
       /* 말하는 보스는 제 목소리로 한마디 하고(boss.js), 화면 가운데에 보스 얼굴과 함께 뜬다. 그게 꺼져 있으면 위쪽 알림 칸에 글만 */
       try { if (MV.bossPhase) r = MV.bossPhase(pi, nar, lab) || 0; } catch (x) {}
@@ -22153,7 +22158,7 @@ img.gi.ki{border-radius:16%;object-fit:contain}img.gi.kult{box-shadow:0 0 0 2px 
     /* 말하는 보스는 나타날 때 첫 대사를 한다 → 안내 글에도 그 대사를 넣는다(탑·토벌) */
     try { if (o && MV.bossSayQ && MV.BOSSSAY !== 0) { const k = String(o.img || ''), n = +k.replace('tb_', ''), id = o.tower ? 'tw' + n : (/^rb_/.test(k) ? k : ''), q = id ? MV.bossSayQ(id, 0) : ''; if (q) { const nm = o.tower ? (MV.TWN || [])[n - 1] : String(o.title || '').replace('보스 토벌 · ', ''); o.intro = (nm ? nm + ' ' : '') + '「' + q + '」 · 60초 안에 쓰러뜨리세요'; } } } catch (e) {}
     return ag.apply(this, arguments); };
-  const tg = MV.towerGo; MV.towerGo = function (n) { const s0 = MV.TWSEC; try { if (MV.TWPH !== 0 && S[n] && S[n].own) MV.TWSEC = (s0 || 27) * ((CF.sec[TIER(n)] || 27) / 27); return tg.apply(this, arguments); } finally { MV.TWSEC = s0; } };
+  const tg = MV.towerGo; MV.towerGo = function (n) { const s0 = MV.TWSEC; try { if (MV.TWPH !== 0 && S[n] && S[n].own) MV.TWSEC = (s0 || 27) * ((CF.sec[TIER(n)] || 27) / 27) * ((CF.sf || {})[n] || 1); return tg.apply(this, arguments); } finally { MV.TWSEC = s0; } };
 } catch (e) { console.log('twph ' + e); } })();
 </script>
 </body>

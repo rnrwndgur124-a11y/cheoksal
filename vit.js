@@ -2,7 +2,10 @@
 (() => { 'use strict'; const W = window, D = document; if (!W.MV || !MV.flow || W.__vit) return; const X = W.__vit = { on: 1, k: 1 };
   const BASE = [15, 30, 60, 110, 180, 280], PART = { armor: 1.5, helm: 1.2, legs: 1.2, hand: .7, shoes: .7, shin: .7 };
   /* 강화 단계: 저장값 1 이 +0, 다 올린 50 은 50강 */
-  const plus = it => { const l = it.lv || 1; return l >= 50 ? 50 : l - 1; }, num = (s, r, p) => PART[s] ? Math.round((BASE[r] || 0) * PART[s] * (1 + p * .03)) : 0, of = it => it ? num(it.s, it.r || 0, plus(it)) : 0; X.of = of; X.num = num;
+  const plus = it => { const l = (it.st || 0) * 49 + (it.lv || 1); return l >= 50 ? 50 : l - 1; }, num = (s, r, p) => PART[s] ? Math.round((BASE[r] || 0) * PART[s] * (1 + p * .03)) : 0, of = it => it ? num(it.s, it.r || 0, plus(it)) : 0; X.of = of; X.num = num;
+  /* 12-27 찾은 것: 50강을 찍고 게임을 껐다 켜면 불러오는 쪽이 옛 돌파 규칙대로 「노란 별 1개 + 1강」으로 바꿔 버려서, 방어구 체력이 +0 값으로 줄고 강화 한도가 99로 풀렸다(껐다 켤 때마다 더 오름). 세기가 똑같은 「50강」으로 되돌리고 한도는 50에 고정한다. 이미 50을 넘긴 장비는 깎지 않고 거기서 멈춘다. 끄기: MV.E50 = 0 */
+  const fix50 = () => { try { if (MV.E50 === 0 || !SV || !Array.isArray(SV.inv)) return; for (const it of SV.inv) if (it && it.st === 1 && (it.lv || 1) === 1) { it.lv = 50; delete it.st; } } catch (e) { X.err = String(e); } }; X.fix50 = fix50; fix50(); setInterval(fix50, 3000);
+  { const c0 = MV.enhCap; if (c0) MV.enhCap = it => MV.E50 === 0 ? c0(it) : Math.max(50, ((it && it.st) || 0) * 49 + ((it && it.lv) || 1)); }
   const nx1 = it => plus({ lv: Math.min(50, (it.lv || 1) + 1) });
   let idx = null, inv0 = null, len0 = -1; const find = id => { if (!id) return null; if (typeof id === 'object') return id; if (inv0 !== SV.inv || len0 !== SV.inv.length || !idx) { idx = new Map(SV.inv.map(i => [i.id, i])); inv0 = SV.inv; len0 = SV.inv.length; } const it = idx.get(id); if (it) return it; idx = null; return SV.inv.find(i => i.id === id) || null; };
   const sum = eq => { let n = 0; for (const s in PART) n += of(find(eq && eq[s])); return Math.round(n * X.k); };
