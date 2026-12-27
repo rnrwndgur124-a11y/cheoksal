@@ -25,7 +25,7 @@
   const css = D.createElement('style'); css._dk = 1; css._mp = 1; css.textContent = `#pdSet .pdrw{padding-left:12px!important;padding-right:10px!important}
 html:not(#_):not(#_):not(#_) body #pdSet .pdrw:has([data-a="reset"]){display:none!important}
 #pdSv{position:fixed;inset:0;z-index:2147480100;display:none;align-items:center;justify-content:center;background:rgba(8,6,10,.72);color:#f4eee4;font-family:inherit}#pdSv.on{display:flex}
-#pdSv .w{width:min(560px,94vw);max-height:94vh;overflow:auto;border-radius:14px;background:#262326;border:1px solid #5a525a}
+#pdSv .w{width:min(560px,94%);max-height:94%;overflow:auto;border-radius:14px;background:#262326;border:1px solid #5a525a}
 #pdSv .h{display:flex;align-items:center;padding:8px 8px 8px 18px;background:linear-gradient(180deg,#3a3437,#2c282b);border-bottom:1px solid #4c454b;font-size:19px;font-weight:800}#pdSv .h i{flex:1}#pdSv .h u{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1d1a1d;border:1px solid #7a7078;text-decoration:none;cursor:pointer}
 #pdSv .c{padding:14px 18px 16px;font-size:15.5px;line-height:1.5;word-break:keep-all}#pdSv .n{margin:10px 0;padding:12px;border-radius:10px;background:#171417;border:1px solid #6a6069;text-align:center;font-size:25px;font-weight:800;letter-spacing:2px;color:#ffe2a0;user-select:text;-webkit-user-select:text}
 #pdSv input{width:100%;box-sizing:border-box;margin:10px 0;padding:12px;border-radius:10px;background:#171417;border:1px solid #857a84;color:#fff;font:800 20px/1.2 inherit;text-align:center;letter-spacing:1px;text-transform:uppercase}
