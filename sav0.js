@@ -2,7 +2,7 @@
    사본은 두 곳에 둔다: localStorage 「pd_bk」(바로 읽힘) · IndexedDB 「pdbk」(localStorage 가 통째로 지워졌을 때).
    이용자가 설정에서 「진행 상황 초기화」를 두 번 눌러 지운 때에는 되살리지 않고 사본도 지운다. */
 /* 화면 맨 위 알림 한 줄. 게임의 알림(toast)은 화면을 깔끔하게 하려고 꺼 두어서, 꼭 봐야 하는 말은 이것으로 보인다 */
-window.pdSay = (t, ms) => { const D = document; let e = D.getElementById('pdSay'); if (!e) { e = D.createElement('div'); e.id = 'pdSay'; e.style.cssText = 'position:fixed;left:50%;top:17%;transform:translate(-50%,-8px);z-index:2147483200;max-width:86vw;padding:9px 20px;border-radius:22px;background:rgba(24,20,24,.94);border:1px solid #c9a34a;color:#fff4d2;font-weight:800;font-size:15.5px;line-height:1.35;text-align:center;word-break:keep-all;pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;box-shadow:0 4px 14px rgba(0,0,0,.5)'; (D.body || D.documentElement).appendChild(e); } const f = D.getElementById('pdGd'); if (f && !e.__f) { e.__f = 1; e.style.fontFamily = getComputedStyle(f).fontFamily; } e.textContent = t; e.style.opacity = 1; e.style.transform = 'translate(-50%,0)'; clearTimeout(e.__t); e.__t = setTimeout(() => { e.style.opacity = 0; e.style.transform = 'translate(-50%,-8px)'; }, ms || 2400); };
+window.pdSay = (t, ms) => { const D = document; let e = D.getElementById('pdSay'); if (!e) { e = D.createElement('div'); e.id = 'pdSay'; e.style.cssText = 'position:fixed;left:50%;top:17%;transform:translate(-50%,-8px);z-index:2147483200;max-width:86vw;padding:9px 20px;border-radius:22px;background:rgba(24,20,24,.94);border:1px solid #c9a34a;color:#fff4d2;font-weight:800;font-size:15.5px;line-height:1.35;text-align:center;word-break:keep-all;pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;box-shadow:0 4px 14px rgba(0,0,0,.5)'; (D.body || D.documentElement).appendChild(e); } /* 4초 이상 보이는 말(결제·기록)은 다른 알림이 덮지 못한다 */ const n9 = Date.now(); if ((ms || 0) < 4000 && e.__hold > n9) return; e.__hold = (ms || 0) >= 4000 ? n9 + ms : 0; const f = D.getElementById('pdGd'); if (f && !e.__f) { e.__f = 1; e.style.fontFamily = getComputedStyle(f).fontFamily; } e.textContent = t; e.style.opacity = 1; e.style.transform = 'translate(-50%,0)'; clearTimeout(e.__t); e.__t = setTimeout(() => { e.style.opacity = 0; e.style.transform = 'translate(-50%,-8px)'; }, ms || 2400); };
 (() => {
   const W = window, L = W.localStorage, MAIN = 'bgy_save_v2', BK = 'pd_bk', own = k => k === BK || k === 'pd_dprc' || /^pd_bk/.test(k), mine = k => /^(bgy_|pd_)/.test(k) && !own(k);
   const S = W.__sav = { note: [], MAIN, BK };
@@ -17,6 +17,14 @@ window.pdSay = (t, ms) => { const D = document; let e = D.getElementById('pdSay'
   const ig = k => db().then(d => new Promise((y, n) => { const q = d.transaction('s').objectStore('s').get(k); q.onsuccess = () => y(q.result); q.onerror = () => n(q.error); })), is = (k, v) => db().then(d => new Promise((y, n) => { const t = d.transaction('s', 'readwrite'); v === null ? t.objectStore('s').delete(k) : t.objectStore('s').put(v, k); t.oncomplete = () => y(1); t.onerror = () => n(t.error); }));
   Object.assign(S, { ok, rank, pack, slim, put, good, ig, is, wipe: () => { L.removeItem(BK); return Promise.all(['live', 'now', 'd0', 'd1'].map(k => is(k, null))).catch(() => {}); } });
   const lock = () => { const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k) { if (this === L && (k === MAIN || k === BK)) return; return set.apply(this, arguments); }; };
+  /* 저장 지키기 ④ (12-27 회장님 "기록 날라가거나 그런 거 절대 없어야 한다"): 게임 안의 어떤 코드도 기록을 지우거나 훨씬 낮은 기록으로 덮어쓰지 못한다.
+     지우기(removeItem·clear)는 무시한다. 레벨이 갑자기 크게 떨어졌거나 깨진 기록은 적지 않고 원래 것을 지킨다(sav.js 가 원래 기록으로 다시 켠다). 폰 저장 칸이 꽉 차면 사본을 비우고 꼭 적는다 */
+  const P = Storage.prototype, set0 = P.setItem, rem0 = P.removeItem, clr0 = P.clear, KEEP = k => k === MAIN || k === BK || /^bgy_(sv2_bak|wipe|reset)/.test(k); let top = 0; S.blocked = 0; S.free = 0;
+  const lvl = t => { const s = ok(t); return s ? +s.idle.lv || 1 : 0; }; S.seal = () => { top = Math.max(top, lvl(L.getItem(MAIN)));
+    P.removeItem = function (k) { if (this === L && !S.free && KEEP(String(k))) { S.blocked0 = (S.blocked0 || 0) + 1; return; } return rem0.apply(this, arguments); };
+    P.clear = function () { if (this === L && !S.free) { S.blocked0 = (S.blocked0 || 0) + 1; return; } return clr0.apply(this, arguments); };
+    P.setItem = function (k, v) { if (this !== L || k !== MAIN) return set0.apply(this, arguments); if (!S.free) { const n = lvl(String(v)); if (!n || (top >= 5 && n < top * .7)) { S.blocked++; return; } top = Math.max(top, n); } else top = lvl(String(v));
+      try { return set0.call(this, k, v); } catch (e) { S.full = (S.full || 0) + 1; for (const x of ['bgy_sv2_bak2', 'bgy_sv2_bak', BK]) { try { rem0.call(this, x); return set0.call(this, k, v); } catch (e2) {} } throw e; } }; };
   const raw = L.getItem(MAIN); let b = null; try { b = good(JSON.parse(L.getItem(BK) || 'null')); } catch (e) {}
   if (!ok(raw)) {
     if (b) { put(b); S.note.push('ls'); S.back = { t: b.t, how: 'ls' }; }
@@ -25,11 +33,12 @@ window.pdSay = (t, ms) => { const D = document; let e = D.getElementById('pdSay'
   }
   /* 저장 지키기 ③: 폰은 localStorage 를 1분에 한 번쯤만 실제로 적는다. 앱을 바로 끄면 그 사이에 한 일(뽑기 결과까지)이 사라진다.
      그래서 IndexedDB 「live」에 몇 초마다 똑같이 남기고(sav.js), 켤 때 차례 번호(pd_n)를 견주어 live 가 더 새것이면 그것으로 한 번 다시 켠다 */
-  else { const n0 = +L.getItem('pd_n') || 0, lv0 = (ok(raw).idle.lv || 1); ig('live').then(p => { const g = good(p); if (!g) return; const n1 = +g.k.pd_n || 0, s1 = ok(g.k[MAIN]); if (n1 <= n0 || (!g.f && (s1.idle.lv || 1) < lv0) || sessionStorage.getItem('pd_lv_try') === String(n1)) return; sessionStorage.setItem('pd_lv_try', String(n1)); S.stop = 1; put(g); lock(); location.reload(); }).catch(() => {}); if (sessionStorage.getItem('pd_lv_try')) S.note.push('live'); }
+  else { const n0 = +L.getItem('pd_n') || 0, lv0 = (ok(raw).idle.lv || 1); ig('live').then(p => { const g = good(p); if (!g) return; const n1 = +g.k.pd_n || 0, s1 = ok(g.k[MAIN]); if (n1 <= n0 || (!g.f && (s1.idle.lv || 1) < lv0) || sessionStorage.getItem('pd_lv_try') === String(n1)) return; sessionStorage.setItem('pd_lv_try', String(n1)); S.stop = 1; S.free = 1; put(g); lock(); location.reload(); }).catch(() => {}); if (sessionStorage.getItem('pd_lv_try')) S.note.push('live'); }
+  S.seal();
   /* 불러오는 화면의 도움말 하나가 지금 단추 자리와 다르다 */
   let n = 0; const tm = setInterval(() => { const e = document.getElementById('pdStTip'); if (e && /왼쪽 아래 \+ 칸/.test(e.textContent)) e.textContent = e.textContent.replace('왼쪽 아래 + 칸', '오른쪽 아래 + 칸'); if (++n > 200) clearInterval(tm); }, 150);
   /* 다른 기록으로 갈아 끼우기: 넣은 다음 게임이 옛 기록을 덮어쓰지 못하게 막고 다시 켠다 */
-  S.swap = p => { const q = { t: p.t, k: Object.assign({}, p.k) }; q.k.pd_n = String(Math.max(+L.getItem('pd_n') || 0, +q.k.pd_n || 0) + 1); put(q); L.setItem(BK, JSON.stringify(q)); lock(); let go = 0; const re = () => { if (!go) { go = 1; location.reload(); } }; is('live', Object.assign(slim(q), { f: 1 })).then(re, re); /* f: 이용자가 직접 고른 기록이라 레벨이 낮아도 그대로 쓴다 */ setTimeout(re, 800); };
+  S.swap = p => { const q = { t: p.t, k: Object.assign({}, p.k) }; q.k.pd_n = String(Math.max(+L.getItem('pd_n') || 0, +q.k.pd_n || 0) + 1); S.free = 1; put(q); try { L.setItem(BK, JSON.stringify(q)); } catch (e) {} lock(); let go = 0; const re = () => { if (!go) { go = 1; location.reload(); } }; is('live', Object.assign(slim(q), { f: 1 })).then(re, re); /* f: 이용자가 직접 고른 기록이라 레벨이 낮아도 그대로 쓴다 */ setTimeout(re, 800); };
 })();
 /* 이용 통계 ①: 켜자마자 한 번 센다. 불러오는 중에 나간 사람도 보이게(레벨 0으로 남는다). 이용 번호는 기록(SV.pdu) 안에도 두어, 폰 저장이 덜 남아도 같은 사람을 새 사람으로 세지 않는다 */
 (() => { try { const W = window, L = W.localStorage, jp = t => { try { return JSON.parse(t); } catch (e) { return null; } }, two = n => String(n).padStart(2, '0'), d0 = new Date(), day = d0.getFullYear() + '-' + two(d0.getMonth() + 1) + '-' + two(d0.getDate());
