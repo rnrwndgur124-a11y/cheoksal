@@ -3,6 +3,16 @@
    이용자가 설정에서 「진행 상황 초기화」를 두 번 눌러 지운 때에는 되살리지 않고 사본도 지운다. */
 /* 화면 맨 위 알림 한 줄. 게임의 알림(toast)은 화면을 깔끔하게 하려고 꺼 두어서, 꼭 봐야 하는 말은 이것으로 보인다 */
 /* 12-27 14:34 회장님 "로딩 중인 창에 뭘 뜨게 왜 해 놔 · 얻는 것도 로딩창 없어지면 나오게": 시작 화면(#pdStart)이 떠 있는 동안 ① 시작 화면을 맨 위에 두고 ② 싸움을 멈춰 두어 얻는 것·레벨 오름이 뒤에서 지나가지 않게 하고 ③ 알림 말은 모았다가 화면이 걷힌 뒤 하나씩 보여 준다 */
+/* 12-28 19:41 회장님 "처음에 게임 시작할 때 브금만 나오게 · 칼질 소리가 왜 나와 · 화면 켜지고 나오게": 시작 화면(#pdStart)이 떠 있는 동안 효과음·목소리는 소리문을 닫아 둔다(배경음악은 audio 태그라 그대로 나온다). 싸움터가 보이면 0.25초에 걸쳐 연다.
+   소리가 아직 잠긴 때(폰은 처음 손을 대기 전까지 잠겨 있다)에 쌓인 효과음이 손을 대는 순간 한꺼번에 터지는 것도 막는다 */
+(() => { try { const W = window, D = document, P = W.AudioNode && W.AudioNode.prototype; if (!P || !P.connect) return; const con = P.connect, M = new Map(), off = c => !!(W.OfflineAudioContext && c instanceof W.OfflineAudioContext); let open = 0, seen = 0; const t0 = Date.now();
+  const gate = c => { let g = M.get(c); if (!g) { g = c.createGain(); g.gain.value = 0; con.call(g, c.destination); M.set(c, g); } return g; };
+  P.connect = function (d) { try { const c = this.context; if (!open && c && d === c.destination && !off(c)) { const a = Array.prototype.slice.call(arguments); a[0] = gate(c); return con.apply(this, a); } } catch (e) {} return con.apply(this, arguments); };
+  const go = () => { if (open) return; open = 1; P.connect = con; M.forEach((g, c) => { try { g.gain.setValueAtTime(0, c.currentTime); g.gain.linearRampToValueAtTime(1, c.currentTime + .25); } catch (e) { try { g.gain.value = 1; } catch (x) {} } }); };
+  const hush = n => { try { const c = n.context; if (c && c.state !== 'running' && !n.loop && !off(c)) n.disconnect(); } catch (e) {} };
+  for (const K of ['AudioBufferSourceNode', 'OscillatorNode']) { const Q = W[K] && W[K].prototype; if (!Q || !Q.start) continue; const st0 = Q.start; Q.start = function () { hush(this); return st0.apply(this, arguments); }; }
+  const tm = setInterval(() => { const e = D.getElementById('pdStart'), n = Date.now(); if (e) { seen = n; if (n - t0 < 180000) return; } else if (!seen && D.readyState === 'loading' && n - t0 < 8000) return; else if (seen && n - seen < 300) return; clearInterval(tm); go(); }, 100);
+  W.__sg = () => ({ open, n: M.size, v: [...M.values()].map(g => +g.gain.value.toFixed(2)) }); } catch (e) {} })();
 (() => { const W = window, D = document, st = D.createElement('style'); st._dk = 1; st._mp = 1; st.textContent = '#pdStart{z-index:2147483647!important}'; (D.head || D.documentElement).appendChild(st); const L = W.__ld = { q: [], on: 1 }; let held = 0, seen = 0, t0 = 0;
   const tm = setInterval(() => { const e = D.getElementById('pdStart'); if (e) seen = 1; if (!e && !seen && Date.now() - (t0 || (t0 = Date.now())) < 8000 && D.readyState === 'loading') return; let G = null; try { G = W.__G && W.__G(); } catch (x) {}
     if (e) { if (G && G.idle && !G.paused) { G.paused = 1; held = G; } return; }
