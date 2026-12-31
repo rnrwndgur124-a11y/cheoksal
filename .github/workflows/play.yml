@@ -1,0 +1,18 @@
+name: play
+on: { push: { branches: [play-upload] } }
+permissions: { contents: read, id-token: write }
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/839442563443/locations/global/workloadIdentityPools/github-kkoma/providers/github
+          service_account: kkoma-upload@gen-lang-client-0803401347.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+      - env: { GTOK: "${{ steps.a.outputs.access_token }}" }
+        run: python3 -I play.py $(cat job.txt)
