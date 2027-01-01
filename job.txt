@@ -1,1 +1,1 @@
-up kkoma.aab 1.0.29 notes.json completed
+up kkoma.aab 1.0.30 notes.json completed
