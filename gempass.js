@@ -1,6 +1,6 @@
-/* 01-02 18:44 회장님 "곡옥 패스 만들어서 1800원에올리자": 사는 순간 곡옥 300개 + 30일 동안 날마다 50개 = 모두 1,800개. 저절로 다시 결제되지 않는다(한 번 사면 30칸). 못 들어온 날의 칸은 사라지지 않고 다음 날 이어서 받는다.
+/* 01-02 18:44 회장님 "곡옥 패스 만들어서 1800원에올리자": 사는 순간 곡옥 300개 + 30일 동안 날마다 50개 = 모두 1,800개(값은 2,200원). 저절로 다시 결제되지 않는다(한 번 사면 30칸). 못 들어온 날의 칸은 사라지지 않고 다음 날 이어서 받는다.
    상품 번호 gempass(소모형). 기록 SV.gp = { l 남은 칸, d 마지막 받은 날, n 산 횟수 }. 스토어에 상품이 열리기 전에는 상점에 나오지 않는다(MV.GPASS = 1 이면 보임, 시험판에서는 늘 보임). 끄기 MV.GPASS = 0 */
-(() => { 'use strict'; const W = window, D = document; let MV; try { MV = W.MV; if (W.__gpass || !MV || typeof SV === 'undefined') return; } catch (e) { return; } const X = W.__gpass = { err: '', F: 300, E: 50, N: 30, P: '₩1,800' };
+(() => { 'use strict'; const W = window, D = document; let MV; try { MV = W.MV; if (W.__gpass || !MV || typeof SV === 'undefined') return; } catch (e) { return; } const X = W.__gpass = { err: '', F: 300, E: 50, N: 30, P: '₩2,200' /* 01-03 00:45 회장님 「곡옥패스 2200원에해」 */ };
   const TRY = /^\/try\//.test(location.pathname), day = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), S = () => SV.gp = SV.gp && typeof SV.gp === 'object' ? SV.gp : { l: 0, d: 0, n: 0 }, keep = () => { try { save(); } catch (e) {} }, gi = () => (W.GLB || {}).uiic_13 || '', num = n => Math.floor(n).toLocaleString('ko-KR');
   const live = X.live = () => MV.GPASS !== 0 && (TRY || MV.GPASS === 1);
   /* 결제가 끝나면(index.html 의 지급 함수가 부른다) */ X.add = () => { const s = S(); s.l = (s.l || 0) + X.N; s.n = (s.n || 0) + 1; s.d = 0; SV.gem = (SV.gem || 0) + X.F; setTimeout(daily, 1600); return `곡옥 ${X.F}개 + 날마다 ${X.E}개씩 ${X.N}일`; };

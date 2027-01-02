@@ -2,3 +2,16 @@
 (() => { 'use strict'; const W = window, D = document; let MV; try { MV = W.MV; if (W.__att7 || !MV || typeof SV === 'undefined') return; } catch (e) { return; } const X = W.__att7 = { err: '' }; let q = 0; const day = () => new Date().toDateString();
   setInterval(() => { try { if (MV.ATT7 === 0 || D.hidden || SV.attP === day()) return; if (!MV.attCan || !MV.attCan()) return; const I = SV.idle || {}, first = !(SV.att && SV.att.d > 0); const ok = scene === 'play' && !MV._arena && !MV._rockOn && !MV._down && SV.tutDone && (!first || (I.pt || 0) >= 160 /* 01-02 첫 동료(2분)가 오는 장면을 가리지 않게 */) && !(MV.winOpen && MV.winOpen()) && !D.querySelector('#pdStart,#pdMs.on,#pdGf1.on,#pdGf3,#awayPop,#pdNk1.on,#pdRate.on,#pdM4.on,.pdDk,#pdDkB,#pdDkT,#pdSt9,#pdRkW,#pdUpd.on,#pdHuntCv,#pdJoin,#pdP1,#pdGr,#pdHall.on,#pdShop.on,#pdMyth.on'); q = ok ? q + 1 : 0; if (q < 3) return; q = 0; SV.attP = day(); MV.attOpen(); } catch (e) { X.err = String(e); } }, 1000);
 })();
+/* 01-03 00:45 회장님 "출석체크 제대로 출석된거 체크해놔 잘 누가봐도알수있게": 받은 날마다 큰 붉은 도장(ui/att_ok.webp) + 아래 초록 띠 「받음」, 오늘 받은 날은 금빛 「오늘 받음」, 오늘 받을 날은 붉은 「오늘 받기」. 막 받으면 도장이 쾅 찍힌다 */
+(() => { 'use strict'; try { const H = 'html' + ':not(#_)'.repeat(26) + ' body #pdAtt .pdaD', I = '!important', st = document.createElement('style'); st._dk = 1; st._mp = 1; st._jo = 1;
+  st.textContent = `${H}{position:relative${I};padding-bottom:20px${I}}
+${H}.got{opacity:1${I};background:#2c3a2a${I};border:2px solid #5fb56a${I};box-shadow:none${I}}${H}.got:after{content:none${I};display:none${I}}
+${H}.got>img,${H}.got>i{opacity:.35${I}}${H}.got>em{opacity:1${I};position:absolute${I};left:5px${I};top:2px${I};z-index:5;color:#fff${I};text-shadow:0 1px 2px #000,0 0 3px #000${I}}
+${H} s.pdOk{position:absolute${I};left:50%${I};top:46%${I};height:84%${I};aspect-ratio:1;transform:translate(-50%,-50%);text-decoration:none${I};pointer-events:none;z-index:3}${H} s.pdOk img{width:100%${I};height:100%${I};object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));margin:0${I}}
+${H} q{quotes:none;position:absolute${I};left:0${I};right:0${I};bottom:0${I};z-index:4;text-align:center;font:400 14px/19px Jua,"Noto Sans KR",sans-serif${I};color:#fff${I};background:#2f8f43${I};pointer-events:none;white-space:nowrap;overflow:hidden}${H} q:before,${H} q:after{content:none${I}}
+${H}.got.tdy{background:#4a3a14${I};border:3px solid #ffd75e${I};box-shadow:0 0 12px rgba(255,215,94,.75)${I}}${H}.tdy q{background:#ffd75e${I};color:#3a1a05${I}}
+${H} q.nw{background:#d8321c${I};color:#fff${I}}${H}.now{border:3px solid #ffe08a${I}}
+html body #pdAtt.pdStp .pdaD.tdy s.pdOk{animation:pdStp .42s cubic-bezier(.2,1.5,.5,1) both}@keyframes pdStp{0%{transform:translate(-50%,-50%) scale(2.6);opacity:0}55%{transform:translate(-50%,-50%) scale(.86);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}`;
+  document.head.appendChild(st); const im = new Image(); im.src = 'ui/att_ok.webp';
+  document.addEventListener('click', e => { try { const b = e.target.closest && e.target.closest('#pdAtt [data-ag]'); if (!b) return; const P = document.getElementById('pdAtt'); P.classList.add('pdStp'); setTimeout(() => P.classList.remove('pdStp'), 900); } catch (x) {} }, true);
+} catch (e) { console.log('att stamp', e); } })();
