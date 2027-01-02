@@ -22,7 +22,7 @@ window.pdSay = (t, ms) => { if (window.__ld && window.__ld.on) { window.__ld.q.p
   const W = window, L = W.localStorage, MAIN = 'bgy_save_v2', BK = 'pd_bk', own = k => k === BK || k === 'pd_dprc' || /^pd_bk/.test(k), mine = k => /^(bgy_|pd_)/.test(k) && !own(k);
   const S = W.__sav = { note: [], MAIN, BK };
   const ok = t => { if (!t) return null; try { const s = JSON.parse(t); return s && typeof s === 'object' && s.idle && typeof s.idle === 'object' ? s : null; } catch (e) { return null; } };
-  const rank = s => s && s.idle ? (+s.idle.st || 0) * 1000 + Math.min(999, +s.idle.lv || 0) : -1;
+  const rank = s => s && s.idle ? Math.max(+s.idle.st || 0, +s.idle.stTop || 0 /* 지도에서 앞 챕터를 골라도 기록은 가장 멀리 간 곳으로 견준다 */) * 1000 + Math.min(999, +s.idle.lv || 0) : -1;
   const pack = () => { const k = {}; for (let i = 0; i < L.length; i++) { const n = L.key(i); if (n && mine(n)) k[n] = L.getItem(n); } return { t: Date.now(), k }; };
   const slim = p => { const k = {}; for (const n in p.k) if (!/^bgy_sv2_bak/.test(n)) k[n] = p.k[n]; return { t: p.t, k }; };
   const put = p => { for (const n in p.k) if (mine(n)) L.setItem(n, p.k[n]); };

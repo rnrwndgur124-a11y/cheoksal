@@ -1,5 +1,5 @@
 /* 12-31 17:33 회장님 "전투력은 다빼 안보이게" · 17:34 "오로지 검으로 어디까지 갔는지가 중요한거야": 전투력 숫자를 화면에서 모두 뺀다(속셈은 그대로 쓴다). 왼쪽 위에는 내 검 강수, 권장 전투력 자리에는 권장 검 강수. 되돌리기 MV.NOPOW = 0
-   2027-01-01 10:46 회장님 "왼쪽상단 전투력은 보이게해야지 개인이 · 공개적으로 안보이지 나한텐 보이게해야지": 왼쪽 위와 내 캐릭터 창에는 내 전투력이 보인다(그 자리의 검 강수는 긴 이름이 칸을 넘어 뺐다. 아래 「내 검」 단추에 그대로 있다). 순위·다른 사람 프로필·권장 칸에는 그대로 안 보인다 */
+   2027-01-01 10:46 회장님 "왼쪽상단 전투력은 보이게해야지 개인이 · 공개적으로 안보이지 나한텐 보이게해야지": 왼쪽 위와 내 캐릭터 창에는 내 전투력이 보인다(그 자리의 검 강수는 긴 이름이 칸을 넘어 뺐다. 아래 「대장간」 단추에 그대로 있다). 순위·다른 사람 프로필·권장 칸에는 그대로 안 보인다 */
 (() => { 'use strict'; const W = window, D = document; let MV; try { MV = W.MV; if (W.__npw || !MV || typeof SV === 'undefined' || MV.NOPOW === 0) return; } catch (e) { return; } const X = W.__npw = { err: '' }, H = 'html' + ':not(#_)'.repeat(19) + ' body ', F = 'Jua,"Noto Sans KR",sans-serif';
   const st = D.createElement('style'); st._dk = 1; st._mp = 1; st.textContent = `${H}#idleHud .pdSwL{display:none!important}${H}#pdCpF{display:none!important}${H}#idleHud .pdSwL{margin-left:auto;font:400 15px/1.1 ${F};color:#ffd45e;white-space:nowrap;text-shadow:0 1px 0 #000}`; D.head.appendChild(st);
   const lb = X.lb = l => { const S = W.__msw; return l < 50 ? l + '강' : S.FORM[S.fm(l)] + ' ' + S.lvN(l) + '강'; }, ml = () => { const i = W.__msw && W.__msw.my(); return i ? i.ml : 1; }; MV.swMe = () => { try { return lb(ml()); } catch (e) { return '-'; } };
